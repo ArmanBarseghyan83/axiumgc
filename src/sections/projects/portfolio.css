@@ -1,15 +1,9 @@
-/* ==============================
+/* ==================================
    PROJECTS SECTION
-============================== */
+================================== */
 
 #projects {
-  --projects-navy: var(--color-background);
-  --projects-gold: var(--color-primary);
-
   width: 100%;
-  height: auto;
-  min-height: 0;
-
   margin: 0;
   padding: 0;
 
@@ -19,11 +13,11 @@
   scroll-margin-top: 4rem;
 }
 
-/* ==============================
+/* ==================================
    PROJECTS HERO
-============================== */
+================================== */
 
-.projects-hero {
+#projects .projects-hero {
   width: 100%;
   min-height: 25rem;
 
@@ -39,11 +33,6 @@
       90deg,
       var(--color-background) 0%,
       var(--color-background) 15%,
-      color-mix(
-        in srgb,
-        var(--color-background) 85%,
-        transparent
-      ) 0%,
       color-mix(
         in srgb,
         var(--color-background) 45%,
@@ -63,17 +52,16 @@
   background-repeat: no-repeat;
 }
 
-.projects-hero-content {
+#projects .projects-hero-content {
   width: 100%;
   max-width: 40rem;
+
   color: var(--color-white);
 }
 
-/* ==============================
-   SECTION LABEL
-============================== */
+/* HERO LABEL */
 
-.projects-label {
+#projects .projects-label {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -86,16 +74,15 @@
   color: var(--color-white);
 }
 
-.projects-label::after {
+#projects .projects-label::after {
   content: '';
   width: 4rem;
   height: 2px;
+
   background-color: var(--color-primary);
 }
 
-/* ==============================
-   HERO HEADING
-============================== */
+/* HERO HEADING */
 
 #projects .projects-hero h2 {
   font-size: clamp(2.5rem, 5vw, 4.5rem);
@@ -108,7 +95,7 @@
   margin: 0 0 0.8rem;
 }
 
-.projects-hero h2 span {
+#projects .projects-hero h2 span {
   color: var(--color-primary);
 }
 
@@ -123,11 +110,11 @@
   margin: 0;
 }
 
-/* ==============================
+/* ==================================
    HERO BUTTONS
-============================== */
+================================== */
 
-.projects-hero-cta {
+#projects .projects-hero-cta {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -136,13 +123,12 @@
   margin-top: 1.8rem;
 }
 
-.projects-btn {
+#projects .projects-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   gap: 0.8rem;
-
   padding: 0.85rem 1.6rem;
 
   font-size: 0.95rem;
@@ -155,25 +141,27 @@
   transition: 0.3s ease;
 }
 
-.projects-btn-primary {
+#projects .projects-btn-primary {
   background-color: var(--color-primary);
   color: var(--color-background);
 }
 
-.projects-btn-primary:hover {
+#projects .projects-btn-primary:hover {
   background-color: var(--color-primary);
   color: var(--color-background);
+
   transform: translateY(-2px);
 }
 
-.projects-btn-outline {
+#projects .projects-btn-outline {
   background-color: transparent;
   color: var(--color-white);
+
   border-color: var(--color-white);
 }
 
-.projects-btn-outline:hover {
-  background: color-mix(
+#projects .projects-btn-outline:hover {
+  background-color: color-mix(
     in srgb,
     var(--color-primary) 10%,
     transparent
@@ -185,9 +173,9 @@
   transform: translateY(-2px);
 }
 
-/* ==============================
+/* ==================================
    PROJECTS GALLERY
-============================== */
+================================== */
 
 #projects .projects-gallery {
   width: 100%;
@@ -202,11 +190,11 @@
   scroll-margin-top: 4rem;
 }
 
-/* ==============================
-   CATEGORY BUTTONS
-============================== */
+/* ==================================
+   CATEGORY FILTER BUTTONS
+================================== */
 
-.projects-categories {
+#projects .projects-categories {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -216,7 +204,7 @@
   margin-bottom: 1.5rem;
 }
 
-.projects-category-btn {
+#projects .projects-category-btn {
   flex: 1 1 10rem;
   max-width: 16rem;
 
@@ -236,15 +224,15 @@
   transition: 0.3s ease;
 }
 
-.projects-category-btn:hover,
-.projects-category-btn.active {
+#projects .projects-category-btn:hover,
+#projects .projects-category-btn.active {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-background);
 }
 
-.projects-category-btn:focus-visible,
-.projects-btn:focus-visible {
+#projects .projects-category-btn:focus-visible,
+#projects .projects-btn:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 4px;
 }
@@ -255,22 +243,24 @@
 
   font-size: 0.8rem;
   text-align: left;
+
   color: var(--color-tone-626b76);
 }
 
-/* ==============================
+/* ==================================
    PROJECTS CAROUSEL
-============================== */
+================================== */
 
 #projects .projects-carousel {
   width: 100%;
   min-width: 0;
 
-  height: auto !important;
-  min-height: 0 !important;
+  height: auto;
+  min-height: 0;
 
   --swiper-theme-color: var(--color-primary);
   --swiper-pagination-color: var(--color-primary);
+
   --swiper-pagination-bullet-inactive-color:
     var(--color-background);
 }
@@ -278,99 +268,38 @@
 #projects .projects-carousel .swiper {
   width: 100%;
 
-  height: auto !important;
-  min-height: 0 !important;
+  height: auto;
+  min-height: 0;
 
   margin: 0;
-  padding: 0 0 1.8rem;
+  padding: 0 0 2rem;
 
   overflow: hidden;
   touch-action: pan-y;
 }
 
 #projects .projects-carousel .swiper-wrapper {
-  height: auto !important;
-  min-height: 0 !important;
-
-  align-items: stretch;
+  height: auto;
+  min-height: 0;
 }
 
 #projects .projects-carousel .swiper-slide {
   height: 19rem;
+
   min-height: 0;
   min-width: 0;
 }
 
-/* ==============================
-   CAROUSEL NAVIGATION ARROWS
-============================== */
-
-#projects .projects-carousel .swiper-button-prev,
-#projects .projects-carousel .swiper-button-next {
-  width: 42px;
-  height: 42px;
-
-  top: calc((100% - 1.8rem) / 2);
-  margin-top: -21px;
-
-  border-radius: 50%;
-
-  background: var(--color-background);
-  color: var(--color-light-text);
-
-  border: 1px solid var(--color-primary);
-
-  transition: background-color 0.3s ease,
-              color 0.3s ease;
-}
-
-#projects .projects-carousel .swiper-button-prev:hover,
-#projects .projects-carousel .swiper-button-next:hover {
-  background: var(--color-primary);
-  color: var(--color-background);
-}
-
-#projects .projects-carousel .swiper-button-prev svg,
-#projects .projects-carousel .swiper-button-next svg {
-  width: 16px;
-  height: 16px;
-}
-
-#projects .projects-carousel .swiper-button-prev::after,
-#projects .projects-carousel .swiper-button-next::after {
-  font-size: 16px;
-}
-
-/* ==============================
-   PAGINATION DOTS
-============================== */
-
-#projects .projects-carousel .swiper-pagination {
-  bottom: 0.2rem;
-}
-
-#projects .projects-carousel .swiper-pagination-bullet:focus-visible,
-#projects .projects-carousel .swiper-button-prev:focus-visible,
-#projects .projects-carousel .swiper-button-next:focus-visible {
-  outline: 2px solid var(--color-background);
-  outline-offset: 3px;
-}
-
-#projects .projects-carousel .swiper-button-lock,
-#projects .projects-carousel .swiper-pagination-lock {
-  display: none;
-}
-
-/* ==============================
+/* ==================================
    INDIVIDUAL PROJECT CARD
-============================== */
+================================== */
 
-.project-card {
+#projects .project-card {
   position: relative;
 
   width: 100%;
-  min-width: 0;
   height: 100%;
+  min-width: 0;
 
   border-radius: 10px;
   overflow: hidden;
@@ -378,7 +307,9 @@
   background-color: var(--color-background);
 }
 
-.project-card img {
+/* PROJECT IMAGE */
+
+#projects .project-card img {
   display: block;
 
   width: 100%;
@@ -390,15 +321,32 @@
   transition: transform 0.5s ease;
 }
 
-.project-card:hover img {
-  transform: scale(1.04);
+/* DESKTOP HOVER EFFECT */
+
+@media (hover: hover) and (pointer: fine) {
+
+  #projects .project-card:hover img {
+    transform: scale(1.05);
+  }
+
 }
 
-/* ==============================
-   DARK IMAGE GRADIENT
-============================== */
+/* MOBILE TOUCH EFFECT */
 
-.project-card::after {
+@media (hover: none), (pointer: coarse) {
+
+  #projects .project-card.is-pressed img {
+    transform: scale(1.06);
+    transition-duration: 0.18s;
+  }
+
+}
+
+/* ==================================
+   DARK GRADIENT OVER IMAGE
+================================== */
+
+#projects .project-card::after {
   content: '';
 
   position: absolute;
@@ -406,32 +354,31 @@
 
   background: linear-gradient(
     to top,
-    color-mix(
-      in srgb,
-      var(--color-background) 100%,
-      transparent
-    ) 0%,
+    var(--color-background) 0%,
+
     color-mix(
       in srgb,
       var(--color-background) 92%,
       transparent
     ) 12%,
+
     color-mix(
       in srgb,
       var(--color-background) 35%,
       transparent
     ) 30%,
+
     transparent 65%
   );
 
   pointer-events: none;
 }
 
-/* ==============================
-   TEXT AND ICON OVER IMAGE
-============================== */
+/* ==================================
+   PROJECT CARD TEXT AND ICON
+================================== */
 
-.project-overlay {
+#projects .project-overlay {
   position: absolute;
 
   bottom: 0;
@@ -448,7 +395,7 @@
   z-index: 1;
 }
 
-.project-icon {
+#projects .project-icon {
   display: flex;
   align-items: center;
 
@@ -458,7 +405,7 @@
   font-size: 2rem;
 }
 
-.project-info {
+#projects .project-info {
   min-width: 0;
 }
 
@@ -483,24 +430,121 @@
   text-align: left;
 }
 
-.projects-empty {
-  text-align: center;
+/* FEATURED PROJECT */
+
+#projects .project-featured .project-info h3 {
+  font-size: 1.6rem;
+}
+
+#projects .project-featured .project-icon {
+  font-size: 2.5rem;
+}
+
+/* ==================================
+   CAROUSEL NAVIGATION ARROWS
+================================== */
+
+#projects .projects-carousel .swiper-button-prev,
+#projects .projects-carousel .swiper-button-next {
+  width: 42px;
+  height: 42px;
+
+  top: calc((100% - 2rem) / 2);
+  margin-top: -21px;
+
+  border-radius: 50%;
+
+  background-color: var(--color-background);
+  color: var(--color-light-text);
+
+  border: 1px solid var(--color-primary);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#projects .projects-carousel .swiper-button-prev:hover,
+#projects .projects-carousel .swiper-button-next:hover {
+  background-color: var(--color-primary);
   color: var(--color-background);
+}
+
+#projects .projects-carousel .swiper-button-prev svg,
+#projects .projects-carousel .swiper-button-next svg {
+  width: 16px;
+  height: 16px;
+}
+
+#projects .projects-carousel .swiper-button-prev::after,
+#projects .projects-carousel .swiper-button-next::after {
+  font-size: 16px;
+}
+
+/* ==================================
+   CAROUSEL PAGINATION
+================================== */
+
+#projects .projects-carousel .swiper-pagination {
+  bottom: 0.35rem;
+}
+
+#projects .projects-carousel .swiper-pagination-bullet {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 10px;
+
+  opacity: 0.25;
+
+  transition:
+    width 0.3s ease,
+    opacity 0.3s ease;
+}
+
+#projects .projects-carousel .swiper-pagination-bullet-active {
+  width: 20px;
+  opacity: 1;
+
+  background-color: var(--color-primary);
+}
+
+#projects .projects-carousel .swiper-pagination-bullet:focus-visible,
+#projects .projects-carousel .swiper-button-prev:focus-visible,
+#projects .projects-carousel .swiper-button-next:focus-visible {
+  outline: 2px solid var(--color-background);
+  outline-offset: 3px;
+}
+
+/* HIDE UNNECESSARY CONTROLS */
+
+#projects .projects-carousel .swiper-button-lock,
+#projects .projects-carousel .swiper-pagination-lock {
+  display: none;
+}
+
+/* EMPTY CATEGORY */
+
+#projects .projects-empty {
+  text-align: center;
+
+  color: var(--color-background);
+
   padding: 2rem;
 }
 
-/* ==============================
-   RESPONSIVENESS - TABLETS
-============================== */
+/* ==================================
+   TABLET RESPONSIVENESS
+================================== */
 
 @media screen and (max-width: 1024px) {
 
-  .projects-hero {
+  #projects .projects-hero {
     min-height: 23rem;
     padding: 3rem 5%;
   }
 
-  .projects-hero-content {
+  #projects .projects-hero-content {
     max-width: 34rem;
   }
 
@@ -512,22 +556,25 @@
     height: 17rem;
   }
 
-  .projects-categories {
+  #projects .projects-categories {
     gap: 0.7rem;
   }
 
-  .projects-category-btn {
+  #projects .projects-category-btn {
     font-size: 0.85rem;
   }
+
 }
 
-/* ==============================
-   RESPONSIVENESS - MOBILE
-============================== */
+/* ==================================
+   MOBILE RESPONSIVENESS
+================================== */
 
-@media screen and (max-width: 600px) {
+@media screen and (max-width: 599.98px) {
 
-  .projects-hero {
+  /* MOBILE HERO */
+
+  #projects .projects-hero {
     min-height: 25rem;
 
     padding: 2.5rem 6%;
@@ -538,36 +585,41 @@
       linear-gradient(
         90deg,
         var(--color-background) 0%,
+
         color-mix(
           in srgb,
           var(--color-background) 95%,
           transparent
         ) 20%,
+
         color-mix(
           in srgb,
           var(--color-background) 75%,
           transparent
         ) 35%,
+
         color-mix(
           in srgb,
           var(--color-background) 25%,
           transparent
         ) 65%,
+
         color-mix(
           in srgb,
           var(--color-background) 5%,
           transparent
         ) 100%
       ),
+
       url('../../assets/projects-hero.png');
   }
 
-  .projects-label {
+  #projects .projects-label {
     font-size: 0.8rem;
     letter-spacing: 2px;
   }
 
-  .projects-label::after {
+  #projects .projects-label::after {
     width: 2.5rem;
   }
 
@@ -579,75 +631,123 @@
     font-size: 0.9rem;
   }
 
-  .projects-hero-cta {
+  #projects .projects-hero-cta {
     flex-direction: column;
     align-items: stretch;
 
     gap: 0.8rem;
   }
 
-  .projects-btn {
+  #projects .projects-btn {
     width: 100%;
-
     padding: 0.9rem 1rem;
 
     font-size: 0.85rem;
   }
 
+  /* FULL WIDTH MOBILE GALLERY */
+
   #projects .projects-gallery {
-    padding: 1.5rem 4% 1.5rem;
+    width: 100%;
+    max-width: none;
+
+    margin: 0;
+    padding: 1.5rem 0 1.25rem;
   }
 
-  .projects-categories {
+  /* KEEP MARGINS FOR FILTER BUTTONS */
+
+  #projects .projects-categories {
+    width: 92%;
+
+    margin-left: auto;
+    margin-right: auto;
+
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
 
     gap: 0.6rem;
   }
 
-  .projects-category-btn {
+  #projects .projects-category-btn {
     width: 100%;
     max-width: none;
+    min-height: 44px;
 
     font-size: 0.8rem;
     padding: 0.7rem 0.4rem;
-    min-height: 44px;
   }
 
-  .projects-category-btn:first-child {
+  #projects .projects-category-btn:first-child {
     grid-column: 1 / -1;
   }
 
+  #projects .projects-gallery-note {
+    width: 92%;
+    margin: 0 auto 1rem;
+  }
+
+  /* EDGE-TO-EDGE MOBILE CAROUSEL */
+
+  #projects .projects-carousel {
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+  }
+
   #projects .projects-carousel .swiper {
-    padding-bottom: 1.5rem;
+    width: 100%;
+
+    margin: 0;
+
+    padding-left: 0;
+    padding-right: 0;
+
+    overflow: hidden;
   }
 
   #projects .projects-carousel .swiper-slide {
     height: 17rem;
   }
 
+  /* HIDE ARROWS ON MOBILE */
+
   #projects .projects-carousel .swiper-button-prev,
   #projects .projects-carousel .swiper-button-next {
     display: none;
   }
 
-  .project-overlay {
+  /* MOBILE CARD CONTENT */
+
+  #projects .project-overlay {
     padding: 1rem;
   }
+
+  #projects .project-featured .project-info h3 {
+    font-size: 1.15rem;
+  }
+
+  #projects .project-featured .project-icon {
+    font-size: 2rem;
+  }
+
 }
 
-/* ==============================
-   REDUCED MOTION
-============================== */
+/* ==================================
+   REDUCED MOTION ACCESSIBILITY
+================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
-  #projects *,
-  #projects *::after {
+  #projects .project-card img,
+  #projects .projects-carousel .swiper-pagination-bullet {
     transition: none;
   }
 
-  .project-card:hover img {
+  #projects .project-card:hover img,
+  #projects .project-card.is-pressed img {
     transform: none;
   }
+
 }

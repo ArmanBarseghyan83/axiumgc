@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import {
   FaArrowRight,
@@ -25,6 +25,12 @@ import data from './data';
 import './services.css';
 
 const Services = () => {
+  const [pressedCard, setPressedCard] = useState(null);
+
+  const clearPressedCard = () => {
+    setPressedCard(null);
+  };
+
   return (
     <section id="services">
 
@@ -77,32 +83,52 @@ const Services = () => {
               A11y,
               Keyboard,
             ]}
-            slidesPerView={1.15}
-            spaceBetween={14}
+
+            slidesPerView={1.28}
+            spaceBetween={12}
+
+            centeredSlides={true}
+            centeredSlidesBounds={false}
+
+            loop={false}
             speed={450}
             watchOverflow
+
             navigation
+
             pagination={{
               clickable: true,
-              dynamicBullets: true,
+              dynamicBullets: false,
             }}
+
             keyboard={{
               enabled: true,
               onlyInViewport: true,
             }}
+
+            onSliderMove={clearPressedCard}
+            onTouchEnd={clearPressedCard}
+
             breakpoints={{
+
               600: {
                 slidesPerView: 2,
                 spaceBetween: 18,
+                centeredSlides: false,
               },
+
               1024: {
                 slidesPerView: 3,
                 spaceBetween: 18,
+                centeredSlides: false,
               },
+
               1200: {
                 slidesPerView: 4,
                 spaceBetween: 20,
+                centeredSlides: false,
               },
+
             }}
           >
 
@@ -110,7 +136,21 @@ const Services = () => {
 
               <SwiperSlide key={item.id}>
 
-                <article className="axium-service-card">
+                <article
+                  className={`axium-service-card ${
+                    pressedCard === item.id
+                      ? 'is-pressed'
+                      : ''
+                  }`}
+
+                  onTouchStart={() =>
+                    setPressedCard(item.id)
+                  }
+
+                  onTouchEnd={clearPressedCard}
+                  onTouchCancel={clearPressedCard}
+                  onTouchMove={clearPressedCard}
+                >
 
                   <div className="axium-service-image">
 
@@ -123,13 +163,6 @@ const Services = () => {
                   </div>
 
                   <div className="axium-service-details">
-
-                    <div
-                      className="axium-service-icon"
-                      aria-hidden="true"
-                    >
-                      {item.icon}
-                    </div>
 
                     <h3>{item.title}</h3>
 

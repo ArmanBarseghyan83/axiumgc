@@ -28,6 +28,10 @@ const Portfolio = () => {
   const [activeCategory, setActiveCategory] =
     useState('All Projects');
 
+  const [pressedCard, setPressedCard] = useState(null);
+
+  const clearPressedCard = () => setPressedCard(null);
+
   const filteredProjects =
     activeCategory === 'All Projects'
       ? data
@@ -45,7 +49,6 @@ const Portfolio = () => {
           className="projects-hero-content"
           data-aos="fade-in"
         >
-
           <div className="projects-label">
             OUR PROJECTS
           </div>
@@ -120,7 +123,6 @@ const Portfolio = () => {
             className="projects-carousel"
             data-aos="fade-in"
           >
-
             <Swiper
               key={activeCategory}
               modules={[
@@ -129,38 +131,66 @@ const Portfolio = () => {
                 A11y,
                 Keyboard,
               ]}
-              slidesPerView={1.12}
-              spaceBetween={14}
+
+              slidesPerView={1.28}
+              spaceBetween={12}
+
+              centeredSlides={true}
+              centeredSlidesBounds={false}
+
+              loop={false}
               speed={450}
               watchOverflow
               navigation
+
               pagination={{
                 clickable: true,
-                dynamicBullets: true,
+                dynamicBullets: false,
               }}
+
               keyboard={{
                 enabled: true,
                 onlyInViewport: true,
               }}
+
+              onSliderMove={clearPressedCard}
+              onTouchEnd={clearPressedCard}
+
               breakpoints={{
                 600: {
                   slidesPerView: 2,
                   spaceBetween: 16,
+                  centeredSlides: false,
                 },
+
                 1024: {
                   slidesPerView: 3,
                   spaceBetween: 20,
+                  centeredSlides: false,
                 },
               }}
             >
-
               {filteredProjects.map((project) => {
                 const Icon = project.icon;
 
                 return (
                   <SwiperSlide key={project.id}>
 
-                    <article className="project-card">
+                    <article
+                      className={`project-card ${
+                        pressedCard === project.id
+                          ? 'is-pressed'
+                          : ''
+                      }`}
+
+                      onTouchStart={() =>
+                        setPressedCard(project.id)
+                      }
+
+                      onTouchMove={clearPressedCard}
+                      onTouchEnd={clearPressedCard}
+                      onTouchCancel={clearPressedCard}
+                    >
 
                       <img
                         src={project.image}
@@ -189,7 +219,6 @@ const Portfolio = () => {
                   </SwiperSlide>
                 );
               })}
-
             </Swiper>
           </div>
         )}

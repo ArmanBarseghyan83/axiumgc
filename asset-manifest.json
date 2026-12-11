@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/axiumgc/static/css/main.a754f226.css",
-    "main.js": "/axiumgc/static/js/main.3550c363.js",
+    "main.css": "/axiumgc/static/css/main.6bda1def.css",
+    "main.js": "/axiumgc/static/js/main.3d1d1c50.js",
     "static/media/foundation.png": "/axiumgc/static/media/foundation.f754bdcc8bff41829fee.png",
     "static/media/concrete.png": "/axiumgc/static/media/concrete.b2cfd07bb16684936650.png",
     "static/media/project-foundation.png": "/axiumgc/static/media/project-foundation.07811740eea00fb0bff2.png",
@@ -23,11 +23,11 @@
     "static/media/about-team.png": "/axiumgc/static/media/about-team.0e0c5564843af4773594.png",
     "static/media/logo6.PNG": "/axiumgc/static/media/logo6.8e919ecaeb61868fbdd1.PNG",
     "index.html": "/axiumgc/index.html",
-    "main.a754f226.css.map": "/axiumgc/static/css/main.a754f226.css.map",
-    "main.3550c363.js.map": "/axiumgc/static/js/main.3550c363.js.map"
+    "main.6bda1def.css.map": "/axiumgc/static/css/main.6bda1def.css.map",
+    "main.3d1d1c50.js.map": "/axiumgc/static/js/main.3d1d1c50.js.map"
   },
   "entrypoints": [
-    "static/css/main.a754f226.css",
-    "static/js/main.3550c363.js"
+    "static/css/main.6bda1def.css",
+    "static/js/main.3d1d1c50.js"
   ]
 }

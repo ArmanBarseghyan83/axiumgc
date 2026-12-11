@@ -102,7 +102,6 @@ const Testimonials = () => {
           Quality craftsmanship. Trusted relationships. Built on a commitment to
           excellence.
         </p>
-        <p className="testimonials-demo-note">Sample testimonials — for demonstration only.</p>
       </div>
 
       {/* TESTIMONIAL CAROUSEL */}
@@ -125,7 +124,7 @@ const Testimonials = () => {
           }}
           autoplay={{
             enabled: !isPaused,
-            delay: 4500,
+            delay: 2700,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}

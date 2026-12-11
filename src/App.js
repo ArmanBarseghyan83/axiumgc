@@ -19,7 +19,7 @@ import ChatAssistant from "./components/ChatAssistant";
 
 const App = () => {
   useEffect(() => {
-    AOS.init({ duration: 700, easing: "ease-out-cubic", offset: 45,
+    AOS.init({ duration: 1000, easing: "ease-out-cubic", offset: 45,
       once: false, mirror: false });
     AOS.refresh();
   }, []);

@@ -1,10 +1,20 @@
+/* ==============================
+   SERVICES SECTION
+============================== */
+
 #services {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+
   margin: 0;
   padding: 0;
-  width: 100%;
+
   background: var(--color-tone-f5f3f0);
   color: var(--color-background);
+
   font-family: 'Montserrat', sans-serif;
+
   scroll-margin-top: 4rem;
 }
 
@@ -12,9 +22,11 @@
   box-sizing: border-box;
 }
 
-/* ================= HERO ================= */
+/* ==============================
+   SERVICES HERO
+============================== */
 
-.services-hero {
+#services .services-hero {
   width: 100%;
   min-height: 28rem;
 
@@ -27,10 +39,26 @@
     linear-gradient(
       90deg,
       var(--color-background) 0%,
-      color-mix(in srgb, var(--color-background) 95%, transparent) 20%,
-      color-mix(in srgb, var(--color-background) 75%, transparent) 35%,
-      color-mix(in srgb, var(--color-background) 25%, transparent) 65%,
-      color-mix(in srgb, var(--color-background) 5%, transparent) 100%
+      color-mix(
+        in srgb,
+        var(--color-background) 95%,
+        transparent
+      ) 20%,
+      color-mix(
+        in srgb,
+        var(--color-background) 75%,
+        transparent
+      ) 35%,
+      color-mix(
+        in srgb,
+        var(--color-background) 25%,
+        transparent
+      ) 65%,
+      color-mix(
+        in srgb,
+        var(--color-background) 5%,
+        transparent
+      ) 100%
     ),
     url('../../assets/services-hero.png');
 
@@ -39,17 +67,23 @@
   background-repeat: no-repeat;
 }
 
-.services-hero-content {
+#services .services-hero-content {
   max-width: 46rem;
   color: var(--color-white);
 }
 
-.services-label {
+/* ==============================
+   HERO LABEL
+============================== */
+
+#services .services-label {
   display: flex;
   align-items: center;
+
   gap: 1rem;
 
   color: var(--color-white);
+
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0.18rem;
@@ -57,268 +91,637 @@
   margin-bottom: 1rem;
 }
 
-.services-label::after {
+#services .services-label::after {
   content: '';
+
   width: 4rem;
   height: 2px;
-  background: var(--color-primary, var(--color-primary));
+
+  background: var(--color-primary);
 }
 
-.services-hero h2 {
+/* ==============================
+   HERO TEXT
+============================== */
+
+#services .services-hero h2 {
   color: var(--color-white);
+
   font-size: clamp(2rem, 3.8vw, 3.8rem);
   font-weight: 800;
   line-height: 1.05;
+
   text-align: left;
   margin: 0 0 1rem;
 }
 
-.services-hero h2 span {
+#services .services-hero h2 span {
   display: block;
-  color: var(--color-primary, var(--color-primary));
+  color: var(--color-primary);
 }
 
-.services-hero p {
+#services .services-hero p {
   max-width: 34rem;
+
   color: var(--color-white);
+
   font-size: 1.1rem;
   font-weight: 400;
   line-height: 1.5;
+
   margin: 0 0 1.4rem;
 }
 
-.services-quote {
+/* ==============================
+   REQUEST A QUOTE BUTTON
+============================== */
+
+#services .services-quote {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
 
+  gap: 0.8rem;
   padding: 0.9rem 1.8rem;
 
-  background: var(--color-primary, var(--color-primary));
+  background: var(--color-primary);
   color: var(--color-background);
 
   font-weight: 700;
+
   border-radius: 6px;
   text-decoration: none;
 
-  transition: background 0.3s ease;
+  transition: transform 0.3s ease;
 }
 
-.services-quote:hover {
+#services .services-quote:hover {
   background: var(--color-primary);
   color: var(--color-background);
+
+  transform: translateY(-2px);
 }
 
-/* ================= CARDS ================= */
+/* ==============================
+   SERVICES CONTAINER
+============================== */
 
-.services-container {
+#services .services-container {
   width: 93%;
+  max-width: 1600px;
+
+  height: auto;
+  min-height: 0;
+
   margin: 0 auto;
   padding: 1.5rem 0;
 }
 
-.services-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.3rem;
+/* ==============================
+   SERVICES CAROUSEL
+============================== */
+
+#services .services-carousel {
+  width: 100%;
+  min-width: 0;
+
+  height: auto !important;
+  min-height: 0 !important;
+
+  --swiper-theme-color: var(--color-primary);
+  --swiper-pagination-color: var(--color-primary);
+  --swiper-pagination-bullet-inactive-color:
+    var(--color-background);
 }
 
-.axium-service-card {
+#services .services-carousel .swiper {
+  width: 100%;
+
+  height: auto !important;
+  min-height: 0 !important;
+
+  margin: 0;
+  padding: 0.3rem 0 1.8rem;
+
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+#services .services-carousel .swiper-wrapper {
+  height: auto !important;
+  min-height: 0 !important;
+
+  align-items: stretch;
+}
+
+#services .services-carousel .swiper-slide {
+  display: flex;
+
+  height: auto !important;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ==============================
+   INDIVIDUAL SERVICE CARD
+============================== */
+
+#services .axium-service-card {
+  position: relative;
+
   display: flex;
   flex-direction: column;
 
-  background: var(--color-tone-faf9f7);
+  width: 100%;
+  min-width: 0;
+
+  background: var(--color-white);
+
   border: 1px solid var(--color-tone-e8e4df);
-  border-radius: 16px;
+  border-radius: 10px;
+
   overflow: hidden;
 
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-background) 8%, transparent);
+  box-shadow: 0 3px 10px
+    color-mix(
+      in srgb,
+      var(--color-background) 6%,
+      transparent
+    );
 
   transition:
-    transform 0.3s ease,
+    border-color 0.3s ease,
     box-shadow 0.3s ease;
 }
 
-.axium-service-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-background) 12%, transparent);
-}
+/* ==============================
+   LARGE SERVICE IMAGE
+============================== */
 
-.axium-service-card img {
-  display: block;
+#services .axium-service-image {
+  position: relative;
+
   width: 100%;
-  height: 13rem;
-  object-fit: cover;
+  height: 16rem;
+
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
-.axium-service-details {
+#services .axium-service-image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.6s ease;
+}
+
+/* GOLD ACCENT UNDER IMAGE */
+
+#services .axium-service-image::after {
+  content: '';
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: var(--color-primary);
+
+  pointer-events: none;
+}
+
+/* ==============================
+   CARD CONTENT
+============================== */
+
+#services .axium-service-details {
   display: flex;
   flex-direction: column;
+
   flex: 1;
-  padding: 0.9rem 1.4rem 1.4rem;
+
+  padding: 1rem 1.1rem 0.85rem;
 }
 
-.axium-service-icon {
-  font-size: 2.4rem;
-  line-height: 1;
-  color: var(--color-primary, var(--color-primary));
-  margin-bottom: 0.65rem;
+/* REMOVE ICONS FROM SERVICE CARDS */
+
+#services .axium-service-icon {
+  display: none;
 }
 
-.axium-service-details h3 {
+/* ==============================
+   CARD TITLE
+============================== */
+
+#services .axium-service-details h3 {
   color: var(--color-background);
-  font-size: 1.35rem;
+
+  font-size: 1.15rem;
   font-weight: 750;
-  line-height: 1.2;
+  line-height: 1.3;
+
   text-align: left;
-  margin: 0 0 0.65rem;
+
+  margin: 0 0 0.6rem;
 }
 
-.axium-service-details p {
-  color: var(--color-tone-222);
-  font-size: 0.95rem;
+/* ==============================
+   CARD DESCRIPTION
+============================== */
+
+#services .axium-service-details p {
+  color: var(--color-tone-60656d);
+
+  font-size: 0.88rem;
   line-height: 1.5;
-  margin: 0 0 1rem;
+
+  text-align: left;
+
+  margin: 0 0 0.9rem;
 }
 
-.services-learn-more {
-  display: inline-flex;
+/* ==============================
+   LEARN MORE LINK
+============================== */
+
+#services .services-learn-more {
+  display: flex;
   align-items: center;
-  align-self: flex-start;
+  justify-content: space-between;
+
+  align-self: stretch;
+
   gap: 0.6rem;
 
   color: var(--color-background);
-  font-size: 0.95rem;
+
+  font-size: 0.88rem;
   font-weight: 700;
 
   margin-top: auto;
+  padding: 0.8rem 0 0.2rem;
+
+  border-top: 1px solid var(--color-tone-e8e4df);
+
   text-decoration: none;
+
+  transition: color 0.3s ease;
 }
 
-.services-learn-more svg {
-  color: var(--color-primary, var(--color-primary));
+#services .services-learn-more svg {
+  color: var(--color-primary);
+
+  font-size: 0.95rem;
+
   transition: transform 0.3s ease;
 }
 
-.services-learn-more:hover svg {
-  transform: translateX(5px);
+/* ==============================
+   CARD HOVER EFFECTS
+============================== */
+
+@media (hover: hover) {
+
+  #services .axium-service-card:hover {
+    border-color: var(--color-primary);
+
+    box-shadow: 0 5px 15px
+      color-mix(
+        in srgb,
+        var(--color-background) 10%,
+        transparent
+      );
+  }
+
+  #services .axium-service-card:hover img {
+    transform: scale(1.05);
+  }
+
+  #services .services-learn-more:hover {
+    color: var(--color-primary);
+  }
+
+  #services .services-learn-more:hover svg {
+    transform: translateX(4px);
+  }
 }
 
-/* ================= BOTTOM FEATURES ================= */
+/* ==============================
+   CAROUSEL NAVIGATION
+============================== */
 
-.services-features {
+#services .services-carousel .swiper-button-prev,
+#services .services-carousel .swiper-button-next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  top: 8.3rem;
+  margin-top: -20px;
+
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+
+  background: var(--color-background);
+  color: var(--color-light-text);
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+#services .services-carousel .swiper-button-prev:hover,
+#services .services-carousel .swiper-button-next:hover {
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+#services .services-carousel .swiper-button-prev svg,
+#services .services-carousel .swiper-button-next svg {
+  width: 15px;
+  height: 15px;
+}
+
+#services .services-carousel .swiper-button-prev::after,
+#services .services-carousel .swiper-button-next::after {
+  font-size: 15px;
+}
+
+/* ==============================
+   PAGINATION DOTS
+============================== */
+
+#services .services-carousel .swiper-pagination {
+  bottom: 0.25rem;
+}
+
+#services .services-carousel .swiper-pagination-bullet {
+  background: var(--color-background);
+  opacity: 0.2;
+}
+
+#services .services-carousel .swiper-pagination-bullet-active {
+  background: var(--color-primary);
+  opacity: 1;
+}
+
+#services .services-carousel .swiper-button-lock,
+#services .services-carousel .swiper-pagination-lock {
+  display: none;
+}
+
+/* ==============================
+   KEYBOARD ACCESSIBILITY
+============================== */
+
+#services .services-quote:focus-visible,
+#services .services-learn-more:focus-visible,
+#services .swiper-button-prev:focus-visible,
+#services .swiper-button-next:focus-visible,
+#services .swiper-pagination-bullet:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ==============================
+   BOTTOM FEATURES
+============================== */
+
+#services .services-features {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
 
-  margin-top: 2rem;
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+
+  margin-top: 1rem;
   padding: 1.3rem 0;
 
   border-top: 1px solid var(--color-tone-ccc);
   border-bottom: 1px solid var(--color-tone-ccc);
 }
 
-.services-feature {
+#services .services-feature {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
 
+  gap: 0.8rem;
   padding: 0 0.8rem;
+
   border-right: 1px solid var(--color-tone-ccc);
 }
 
-.services-feature:last-child {
+#services .services-feature:last-child {
   border-right: none;
 }
 
-.services-feature > svg {
+#services .services-feature > svg {
   flex-shrink: 0;
-  font-size: 2.4rem;
-  color: var(--color-primary, var(--color-primary));
+
+  font-size: 2rem;
+
+  color: var(--color-primary);
 }
 
-.services-feature h4 {
+#services .services-feature h4 {
   color: var(--color-background);
-  font-size: 1rem;
+
+  font-size: 0.95rem;
   font-weight: 700;
+  line-height: 1.3;
+
   margin: 0 0 0.3rem;
 }
 
-.services-feature p {
-  color: var(--color-tone-333);
+#services .services-feature p {
+  color: var(--color-tone-60656d);
+
   font-size: 0.8rem;
   line-height: 1.4;
+
   margin: 0;
 }
 
-/* ================= TABLET ================= */
+/* ==============================
+   TABLET RESPONSIVENESS
+============================== */
 
 @media screen and (max-width: 1024px) {
-  .services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  #services .services-container {
+    width: 92%;
   }
 
-  .services-features {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
-  }
-
-  .services-feature {
-    justify-content: flex-start;
-  }
-
-  .services-feature:nth-child(2) {
-    border-right: none;
-  }
-
-  .axium-service-card img {
-    height: 15rem;
-  }
-}
-
-/* ================= MOBILE ================= */
-
-@media screen and (max-width: 600px) {
-  .services-hero {
-    min-height: 25rem;
-    padding: 2.5rem 6%;
-    background-position: 65% center;
-  }
-
-  .services-hero h2 {
-    font-size: 2rem;
-  }
-
-  .services-hero p {
-    font-size: 0.95rem;
-  }
-
-  .services-label {
-    font-size: 0.8rem;
-  }
-
-  .services-container {
-    width: 90%;
-  }
-
-  .services-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .axium-service-card img {
+  #services .axium-service-image {
     height: 14rem;
   }
 
-  .services-features {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  #services .axium-service-details {
+    padding: 0.9rem 1rem 0.8rem;
   }
 
-  .services-feature {
-    border-right: none;
+  #services .services-carousel .swiper-button-prev,
+  #services .services-carousel .swiper-button-next {
+    top: 7.3rem;
+  }
+
+  #services .services-features {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 1.3rem;
+  }
+
+  #services .services-feature {
     justify-content: flex-start;
-    padding: 0.5rem 0;
+  }
+
+  #services .services-feature:nth-child(2) {
+    border-right: none;
+  }
+}
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media screen and (max-width: 600px) {
+
+  /* HERO */
+
+  #services .services-hero {
+    min-height: 25rem;
+
+    padding: 2.5rem 6%;
+
+    background-position: 65% center;
+  }
+
+  #services .services-hero h2 {
+    font-size: 2rem;
+  }
+
+  #services .services-hero p {
+    font-size: 0.95rem;
+  }
+
+  #services .services-label {
+    font-size: 0.8rem;
+  }
+
+  /* CONTAINER */
+
+  #services .services-container {
+    width: 92%;
+
+    padding: 1.1rem 0;
+  }
+
+  /* CAROUSEL */
+
+  #services .services-carousel .swiper {
+    padding: 0.2rem 0 1.7rem;
+  }
+
+  /* CARD IMAGE */
+
+  #services .axium-service-image {
+    height: 12.5rem;
+  }
+
+  /* COMPACT CARD CONTENT */
+
+  #services .axium-service-details {
+    padding: 0.85rem 0.9rem 0.7rem;
+  }
+
+  #services .axium-service-details h3 {
+    font-size: 1.05rem;
+    line-height: 1.3;
+
+    margin-bottom: 0.5rem;
+  }
+
+  #services .axium-service-details p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+
+    margin-bottom: 0.7rem;
+  }
+
+  #services .services-learn-more {
+    font-size: 0.85rem;
+
+    padding: 0.7rem 0 0.15rem;
+  }
+
+  /* HIDE ARROWS ON MOBILE */
+
+  #services .services-carousel .swiper-button-prev,
+  #services .services-carousel .swiper-button-next {
+    display: none;
+  }
+
+  /* BOTTOM FEATURES */
+
+  #services .services-features {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 1.2rem 0.8rem;
+
+    margin-top: 0.7rem;
+    padding: 1.1rem 0;
+  }
+
+  #services .services-feature {
+    align-items: flex-start;
+    justify-content: flex-start;
+
+    border-right: none;
+
+    gap: 0.55rem;
+    padding: 0;
+  }
+
+  #services .services-feature > svg {
+    font-size: 1.5rem;
+
+    margin-top: 0.15rem;
+  }
+
+  #services .services-feature h4 {
+    font-size: 0.82rem;
+  }
+
+  #services .services-feature p {
+    font-size: 0.72rem;
+    line-height: 1.4;
+  }
+}
+
+/* ==============================
+   REDUCED MOTION
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #services *,
+  #services *::after {
+    transition: none;
+  }
+
+  #services .axium-service-card:hover img {
+    transform: none;
   }
 }

@@ -331,17 +331,6 @@
 
 }
 
-/* MOBILE TOUCH EFFECT */
-
-@media (hover: none), (pointer: coarse) {
-
-  #projects .project-card.is-pressed img {
-    transform: scale(1.06);
-    transition-duration: 0.18s;
-  }
-
-}
-
 /* ==================================
    DARK GRADIENT OVER IMAGE
 ================================== */

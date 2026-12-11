@@ -422,11 +422,6 @@
     border-color: var(--color-primary);
   }
 
-  #services .axium-service-card.is-pressed img {
-    transform: scale(1.06);
-    transition-duration: 0.18s;
-  }
-
   #services .services-learn-more:active {
     color: var(--color-primary);
   }

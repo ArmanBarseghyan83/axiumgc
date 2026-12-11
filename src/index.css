@@ -238,3 +238,34 @@ html, body { overflow-x: clip; }
   html { scroll-behavior: auto; }
   [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* ==================================
+   GLOBAL MOBILE IMAGE ZOOM
+================================== */
+
+@media (hover: none), (pointer: coarse) {
+
+    #about .about-gallery-card img,
+    #services .axium-service-card img,
+    #projects .project-card img {
+        transition: transform 0.4s ease;
+    }
+
+    #about .about-gallery-card.is-zoomed img,
+    #services .axium-service-card.is-zoomed img,
+    #projects .project-card.is-zoomed img {
+        transform: scale(1.06);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #about .about-gallery-card.is-zoomed img,
+    #services .axium-service-card.is-zoomed img,
+    #projects .project-card.is-zoomed img {
+        transform: none;
+        transition: none;
+    }
+
+}

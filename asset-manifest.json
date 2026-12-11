@@ -1,0 +1,33 @@
+{
+  "files": {
+    "main.css": "/axiumgc/static/css/main.4a5e4951.css",
+    "main.js": "/axiumgc/static/js/main.b36fa5fa.js",
+    "static/media/foundation.png": "/axiumgc/static/media/foundation.f754bdcc8bff41829fee.png",
+    "static/media/concrete.png": "/axiumgc/static/media/concrete.b2cfd07bb16684936650.png",
+    "static/media/project-foundation.png": "/axiumgc/static/media/project-foundation.07811740eea00fb0bff2.png",
+    "static/media/service-adu.png": "/axiumgc/static/media/service-adu.9356b7ee87877bfb098d.png",
+    "static/media/project-construction.png": "/axiumgc/static/media/project-construction.d66f0457622cdf472e0a.png",
+    "static/media/project-adu.png": "/axiumgc/static/media/project-adu.1ba1c66a27784066f5eb.png",
+    "static/media/service-construction.png": "/axiumgc/static/media/service-construction.5297d4a1b22ed5f80cb4.png",
+    "static/media/project-residence.png": "/axiumgc/static/media/project-residence.9586f1007a4207bc543a.png",
+    "static/media/service-commercial.png": "/axiumgc/static/media/service-commercial.07327793c5c3a14ca2c0.png",
+    "static/media/image0 (2).png": "/axiumgc/static/media/image0 (2).e2916f90023df00af992.png",
+    "static/media/framing.png": "/axiumgc/static/media/framing.b92a37fdc7cbad31f40a.png",
+    "static/media/services-hero.png": "/axiumgc/static/media/services-hero.cf21d9eff0b414d82a2e.png",
+    "static/media/projects-hero.png": "/axiumgc/static/media/projects-hero.9e62d0cbf5acdbcd5ee1.png",
+    "static/media/about-hero.png": "/axiumgc/static/media/about-hero.85bbe6aeb70738c21cfe.png",
+    "static/media/project-commercial.png": "/axiumgc/static/media/project-commercial.2aff233acad7004a7149.png",
+    "static/media/project-remodeling.png": "/axiumgc/static/media/project-remodeling.184e8f551dab233cdaf7.png",
+    "static/media/contact-hero.png": "/axiumgc/static/media/contact-hero.f70ddea3227db8fb7e69.png",
+    "static/media/service-remodeling.png": "/axiumgc/static/media/service-remodeling.63283d064af7390a19e1.png",
+    "static/media/about-team.png": "/axiumgc/static/media/about-team.0e0c5564843af4773594.png",
+    "static/media/logo6.PNG": "/axiumgc/static/media/logo6.8e919ecaeb61868fbdd1.PNG",
+    "index.html": "/axiumgc/index.html",
+    "main.4a5e4951.css.map": "/axiumgc/static/css/main.4a5e4951.css.map",
+    "main.b36fa5fa.js.map": "/axiumgc/static/js/main.b36fa5fa.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.4a5e4951.css",
+    "static/js/main.b36fa5fa.js"
+  ]
+}

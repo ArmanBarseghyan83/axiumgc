@@ -4,9 +4,12 @@
 
 #projects {
   --projects-navy: var(--color-background);
-  --projects-gold: var(--color-primary, var(--color-primary));
+  --projects-gold: var(--color-primary);
 
   width: 100%;
+  height: auto;
+  min-height: 0;
+
   margin: 0;
   padding: 0;
 
@@ -36,9 +39,21 @@
       90deg,
       var(--color-background) 0%,
       var(--color-background) 15%,
-      color-mix(in srgb, var(--color-background) 85%, transparent) 0%,
-      color-mix(in srgb, var(--color-background) 45%, transparent) 30%,
-      color-mix(in srgb, var(--color-background) 5%, transparent) 80%,
+      color-mix(
+        in srgb,
+        var(--color-background) 85%,
+        transparent
+      ) 0%,
+      color-mix(
+        in srgb,
+        var(--color-background) 45%,
+        transparent
+      ) 30%,
+      color-mix(
+        in srgb,
+        var(--color-background) 5%,
+        transparent
+      ) 80%,
       transparent 100%
     ),
     url('../../assets/projects-hero.png');
@@ -54,7 +69,9 @@
   color: var(--color-white);
 }
 
-/* SECTION LABEL */
+/* ==============================
+   SECTION LABEL
+============================== */
 
 .projects-label {
   display: flex;
@@ -73,10 +90,12 @@
   content: '';
   width: 4rem;
   height: 2px;
-  background-color: var(--projects-gold);
+  background-color: var(--color-primary);
 }
 
-/* HERO HEADING */
+/* ==============================
+   HERO HEADING
+============================== */
 
 #projects .projects-hero h2 {
   font-size: clamp(2.5rem, 5vw, 4.5rem);
@@ -90,7 +109,7 @@
 }
 
 .projects-hero h2 span {
-  color: var(--projects-gold);
+  color: var(--color-primary);
 }
 
 #projects .projects-hero p {
@@ -137,7 +156,7 @@
 }
 
 .projects-btn-primary {
-  background-color: var(--projects-gold);
+  background-color: var(--color-primary);
   color: var(--color-background);
 }
 
@@ -154,9 +173,15 @@
 }
 
 .projects-btn-outline:hover {
-  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
-  border-color: var(--color-primary, var(--color-primary));
-  color: var(--color-primary, var(--color-primary));
+  background: color-mix(
+    in srgb,
+    var(--color-primary) 10%,
+    transparent
+  );
+
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+
   transform: translateY(-2px);
 }
 
@@ -164,17 +189,22 @@
    PROJECTS GALLERY
 ============================== */
 
-.projects-gallery {
+#projects .projects-gallery {
   width: 100%;
   max-width: 1600px;
 
+  height: auto;
+  min-height: 0;
+
   margin: 0 auto;
-  padding: 1.8rem 3% 3rem;
+  padding: 1.8rem 3% 2rem;
 
   scroll-margin-top: 4rem;
 }
 
-/* CATEGORY BUTTONS */
+/* ==============================
+   CATEGORY BUTTONS
+============================== */
 
 .projects-categories {
   display: flex;
@@ -208,14 +238,14 @@
 
 .projects-category-btn:hover,
 .projects-category-btn.active {
-  background-color: var(--projects-gold);
-  border-color: var(--projects-gold);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-background);
 }
 
 .projects-category-btn:focus-visible,
 .projects-btn:focus-visible {
-  outline: 3px solid var(--projects-gold);
+  outline: 3px solid var(--color-primary);
   outline-offset: 4px;
 }
 
@@ -229,27 +259,106 @@
 }
 
 /* ==============================
-   PROJECTS GRID
+   PROJECTS CAROUSEL
 ============================== */
 
-.projects-grid {
-  display: grid;
+#projects .projects-carousel {
+  width: 100%;
+  min-width: 0;
 
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-auto-rows: 19rem;
+  height: auto !important;
+  min-height: 0 !important;
 
-  gap: 1rem;
+  --swiper-theme-color: var(--color-primary);
+  --swiper-pagination-color: var(--color-primary);
+  --swiper-pagination-bullet-inactive-color:
+    var(--color-background);
 }
 
-/* Layout when All Projects is selected */
+#projects .projects-carousel .swiper {
+  width: 100%;
 
-.projects-grid-featured {
-  grid-template-columns: 1.4fr 1fr 1fr;
-  grid-auto-rows: 15rem;
+  height: auto !important;
+  min-height: 0 !important;
+
+  margin: 0;
+  padding: 0 0 1.8rem;
+
+  overflow: hidden;
+  touch-action: pan-y;
 }
 
-.projects-grid-featured .project-featured {
-  grid-row: span 2;
+#projects .projects-carousel .swiper-wrapper {
+  height: auto !important;
+  min-height: 0 !important;
+
+  align-items: stretch;
+}
+
+#projects .projects-carousel .swiper-slide {
+  height: 19rem;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* ==============================
+   CAROUSEL NAVIGATION ARROWS
+============================== */
+
+#projects .projects-carousel .swiper-button-prev,
+#projects .projects-carousel .swiper-button-next {
+  width: 42px;
+  height: 42px;
+
+  top: calc((100% - 1.8rem) / 2);
+  margin-top: -21px;
+
+  border-radius: 50%;
+
+  background: var(--color-background);
+  color: var(--color-light-text);
+
+  border: 1px solid var(--color-primary);
+
+  transition: background-color 0.3s ease,
+              color 0.3s ease;
+}
+
+#projects .projects-carousel .swiper-button-prev:hover,
+#projects .projects-carousel .swiper-button-next:hover {
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+#projects .projects-carousel .swiper-button-prev svg,
+#projects .projects-carousel .swiper-button-next svg {
+  width: 16px;
+  height: 16px;
+}
+
+#projects .projects-carousel .swiper-button-prev::after,
+#projects .projects-carousel .swiper-button-next::after {
+  font-size: 16px;
+}
+
+/* ==============================
+   PAGINATION DOTS
+============================== */
+
+#projects .projects-carousel .swiper-pagination {
+  bottom: 0.2rem;
+}
+
+#projects .projects-carousel .swiper-pagination-bullet:focus-visible,
+#projects .projects-carousel .swiper-button-prev:focus-visible,
+#projects .projects-carousel .swiper-button-next:focus-visible {
+  outline: 2px solid var(--color-background);
+  outline-offset: 3px;
+}
+
+#projects .projects-carousel .swiper-button-lock,
+#projects .projects-carousel .swiper-pagination-lock {
+  display: none;
 }
 
 /* ==============================
@@ -271,6 +380,7 @@
 
 .project-card img {
   display: block;
+
   width: 100%;
   height: 100%;
 
@@ -284,7 +394,9 @@
   transform: scale(1.04);
 }
 
-/* DARK IMAGE GRADIENT */
+/* ==============================
+   DARK IMAGE GRADIENT
+============================== */
 
 .project-card::after {
   content: '';
@@ -294,16 +406,30 @@
 
   background: linear-gradient(
     to top,
-    color-mix(in srgb, var(--color-background) 100%, transparent) 0%,
-    color-mix(in srgb, var(--color-background) 92%, transparent) 12%,
-    color-mix(in srgb, var(--color-background) 35%, transparent) 30%,
+    color-mix(
+      in srgb,
+      var(--color-background) 100%,
+      transparent
+    ) 0%,
+    color-mix(
+      in srgb,
+      var(--color-background) 92%,
+      transparent
+    ) 12%,
+    color-mix(
+      in srgb,
+      var(--color-background) 35%,
+      transparent
+    ) 30%,
     transparent 65%
   );
 
   pointer-events: none;
 }
 
-/* TEXT AND ICON OVER IMAGE */
+/* ==============================
+   TEXT AND ICON OVER IMAGE
+============================== */
 
 .project-overlay {
   position: absolute;
@@ -328,7 +454,7 @@
 
   flex-shrink: 0;
 
-  color: var(--projects-gold);
+  color: var(--color-primary);
   font-size: 2rem;
 }
 
@@ -357,14 +483,6 @@
   text-align: left;
 }
 
-#projects .project-featured .project-info h3 {
-  font-size: 1.6rem;
-}
-
-.project-featured .project-icon {
-  font-size: 2.5rem;
-}
-
 .projects-empty {
   text-align: center;
   color: var(--color-background);
@@ -376,6 +494,7 @@
 ============================== */
 
 @media screen and (max-width: 1024px) {
+
   .projects-hero {
     min-height: 23rem;
     padding: 3rem 5%;
@@ -385,18 +504,12 @@
     max-width: 34rem;
   }
 
-  .projects-gallery {
-    padding: 1.5rem 4% 2.5rem;
+  #projects .projects-gallery {
+    padding: 1.5rem 4% 2rem;
   }
 
-  .projects-grid,
-  .projects-grid-featured {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 17rem;
-  }
-
-  .projects-grid-featured .project-featured {
-    grid-row: span 2;
+  #projects .projects-carousel .swiper-slide {
+    height: 17rem;
   }
 
   .projects-categories {
@@ -413,6 +526,7 @@
 ============================== */
 
 @media screen and (max-width: 600px) {
+
   .projects-hero {
     min-height: 25rem;
 
@@ -422,13 +536,29 @@
 
     background-image:
       linear-gradient(
-      90deg,
-      var(--color-background) 0%,
-      color-mix(in srgb, var(--color-background) 95%, transparent) 20%,
-      color-mix(in srgb, var(--color-background) 75%, transparent) 35%,
-      color-mix(in srgb, var(--color-background) 25%, transparent) 65%,
-      color-mix(in srgb, var(--color-background) 5%, transparent) 100%
-    ),
+        90deg,
+        var(--color-background) 0%,
+        color-mix(
+          in srgb,
+          var(--color-background) 95%,
+          transparent
+        ) 20%,
+        color-mix(
+          in srgb,
+          var(--color-background) 75%,
+          transparent
+        ) 35%,
+        color-mix(
+          in srgb,
+          var(--color-background) 25%,
+          transparent
+        ) 65%,
+        color-mix(
+          in srgb,
+          var(--color-background) 5%,
+          transparent
+        ) 100%
+      ),
       url('../../assets/projects-hero.png');
   }
 
@@ -458,13 +588,14 @@
 
   .projects-btn {
     width: 100%;
+
     padding: 0.9rem 1rem;
 
     font-size: 0.85rem;
   }
 
-  .projects-gallery {
-    padding: 1.5rem 4% 2rem;
+  #projects .projects-gallery {
+    padding: 1.5rem 4% 1.5rem;
   }
 
   .projects-categories {
@@ -487,33 +618,30 @@
     grid-column: 1 / -1;
   }
 
-  .projects-grid,
-  .projects-grid-featured {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: 17rem;
-
-    gap: 1rem;
+  #projects .projects-carousel .swiper {
+    padding-bottom: 1.5rem;
   }
 
-  .projects-grid-featured .project-featured {
-    grid-row: span 1;
-    min-height: 0;
+  #projects .projects-carousel .swiper-slide {
+    height: 17rem;
+  }
+
+  #projects .projects-carousel .swiper-button-prev,
+  #projects .projects-carousel .swiper-button-next {
+    display: none;
   }
 
   .project-overlay {
     padding: 1rem;
   }
-
-  #projects .project-featured .project-info h3 {
-    font-size: 1.15rem;
-  }
-
-  .project-featured .project-icon {
-    font-size: 2rem;
-  }
 }
 
+/* ==============================
+   REDUCED MOTION
+============================== */
+
 @media (prefers-reduced-motion: reduce) {
+
   #projects *,
   #projects *::after {
     transition: none;

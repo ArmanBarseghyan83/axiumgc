@@ -1,6 +1,18 @@
-
 import React, { useState } from 'react';
 import { FiArrowRight } from 'react-icons/fi';
+
+import { Swiper, SwiperSlide } from 'swiper/react';
+import {
+  Navigation,
+  Pagination,
+  A11y,
+  Keyboard,
+} from 'swiper/modules';
+
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
+
 import data from './data';
 import './portfolio.css';
 
@@ -29,7 +41,10 @@ const Portfolio = () => {
       {/* PROJECTS HERO */}
 
       <div className="projects-hero">
-        <div className="projects-hero-content" data-aos="fade-in">
+        <div
+          className="projects-hero-content"
+          data-aos="fade-in"
+        >
 
           <div className="projects-label">
             OUR PROJECTS
@@ -75,8 +90,10 @@ const Portfolio = () => {
 
         {/* CATEGORY BUTTONS */}
 
-        <div className="projects-categories" data-aos="fade-in">
-
+        <div
+          className="projects-categories"
+          data-aos="fade-in"
+        >
           {categories.map((category) => (
             <button
               key={category}
@@ -90,65 +107,94 @@ const Portfolio = () => {
               {category}
             </button>
           ))}
-
         </div>
 
         <p className="projects-gallery-note">
           Illustrative project images
         </p>
 
-        {/* PROJECT CARDS */}
+        {/* PROJECTS CAROUSEL */}
 
-        <div
-          className={`projects-grid ${
-            activeCategory === 'All Projects'
-              ? 'projects-grid-featured'
-              : ''
-          }`}
-        >
+        {filteredProjects.length > 0 && (
+          <div
+            className="projects-carousel"
+            data-aos="fade-in"
+          >
 
-          {filteredProjects.map((project) => {
-            const Icon = project.icon;
+            <Swiper
+              key={activeCategory}
+              modules={[
+                Navigation,
+                Pagination,
+                A11y,
+                Keyboard,
+              ]}
+              slidesPerView={1.12}
+              spaceBetween={14}
+              speed={450}
+              watchOverflow
+              navigation
+              pagination={{
+                clickable: true,
+                dynamicBullets: true,
+              }}
+              keyboard={{
+                enabled: true,
+                onlyInViewport: true,
+              }}
+              breakpoints={{
+                600: {
+                  slidesPerView: 2,
+                  spaceBetween: 16,
+                },
+                1024: {
+                  slidesPerView: 3,
+                  spaceBetween: 20,
+                },
+              }}
+            >
 
-            return (
-              <article
-                key={project.id}
-                data-aos="fade-in"
-                className={`project-card ${
-                  project.featured &&
-                  activeCategory === 'All Projects'
-                    ? 'project-featured'
-                    : ''
-                }`}
-              >
+              {filteredProjects.map((project) => {
+                const Icon = project.icon;
 
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                />
+                return (
+                  <SwiperSlide key={project.id}>
 
-                <div className="project-overlay">
+                    <article className="project-card">
 
-                  <div
-                    className="project-icon"
-                    aria-hidden="true"
-                  >
-                    <Icon />
-                  </div>
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        loading="lazy"
+                      />
 
-                  <div className="project-info">
-                    <h3>{project.title}</h3>
-                    <p>{project.type}</p>
-                  </div>
+                      <div className="project-overlay">
 
-                </div>
+                        <div
+                          className="project-icon"
+                          aria-hidden="true"
+                        >
+                          <Icon />
+                        </div>
 
-              </article>
-            );
-          })}
+                        <div className="project-info">
+                          <h3>{project.title}</h3>
+                          <p>{project.type}</p>
+                        </div>
 
-        </div>
+                      </div>
+
+                    </article>
+
+                  </SwiperSlide>
+                );
+              })}
+
+            </Swiper>
+          </div>
+        )}
+
+        {/* EMPTY CATEGORY */}
 
         {filteredProjects.length === 0 && (
           <p className="projects-empty">

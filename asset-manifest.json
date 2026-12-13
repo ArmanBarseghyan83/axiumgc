@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/axiumgc/static/css/main.d99b86cb.css",
-    "main.js": "/axiumgc/static/js/main.d366c82b.js",
+    "main.js": "/axiumgc/static/js/main.aebec561.js",
     "static/media/project-foundation.png": "/axiumgc/static/media/project-foundation.07811740eea00fb0bff2.png",
     "static/media/service-adu.png": "/axiumgc/static/media/service-adu.9356b7ee87877bfb098d.png",
     "static/media/project-construction.png": "/axiumgc/static/media/project-construction.d66f0457622cdf472e0a.png",
@@ -22,10 +22,10 @@
     "static/media/about-blueprint.webp": "/axiumgc/static/media/about-blueprint.262d14cdffa01234dc5b.webp",
     "index.html": "/axiumgc/index.html",
     "main.d99b86cb.css.map": "/axiumgc/static/css/main.d99b86cb.css.map",
-    "main.d366c82b.js.map": "/axiumgc/static/js/main.d366c82b.js.map"
+    "main.aebec561.js.map": "/axiumgc/static/js/main.aebec561.js.map"
   },
   "entrypoints": [
     "static/css/main.d99b86cb.css",
-    "static/js/main.d366c82b.js"
+    "static/js/main.aebec561.js"
   ]
 }

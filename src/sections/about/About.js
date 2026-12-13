@@ -59,7 +59,7 @@ const AnimatedStat = ({ value, suffix, label }) => {
                 }
 
                 if (
-                    entry.intersectionRatio < 0.65 ||
+                    entry.intersectionRatio < 0.2 ||
                     started
                 ) {
                     return;
@@ -101,7 +101,7 @@ const AnimatedStat = ({ value, suffix, label }) => {
             {
                 root: null,
                 rootMargin: '-80px 0px -16px 0px',
-                threshold: [0, 0.65],
+                threshold: [0, 0.2],
             }
         );
 

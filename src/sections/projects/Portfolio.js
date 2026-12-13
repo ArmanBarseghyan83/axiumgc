@@ -112,10 +112,6 @@ const Portfolio = () => {
           ))}
         </div>
 
-        <p className="projects-gallery-note">
-          Illustrative project images
-        </p>
-
         {/* PROJECTS CAROUSEL */}
 
         {filteredProjects.length > 0 && (

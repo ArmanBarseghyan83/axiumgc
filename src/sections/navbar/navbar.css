@@ -9,6 +9,7 @@
   position: fixed;
   top: 0;
   left: 0;
+
   width: 100%;
   height: 4rem;
   z-index: 1000;
@@ -25,6 +26,11 @@
   align-items: center;
 
   font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.axium-navbar,
+.axium-navbar * {
+  box-sizing: border-box;
 }
 
 /* NAVBAR CONTAINER */
@@ -205,7 +211,7 @@ html {
 
 /* =========================================
    MOBILE AND TABLET
-   FLOATING GLASS NAVIGATION
+   RESPONSIVE FLOATING GLASS NAVIGATION
 ========================================= */
 
 @media screen and (max-width: 1024px) {
@@ -223,7 +229,16 @@ html {
     pointer-events: none;
   }
 
+  /* RESPONSIVE NAVBAR GRID */
+
   .axium-navbar .nav-container {
+    display: grid;
+
+    grid-template-columns:
+      minmax(0, 1fr) max-content;
+
+    align-items: center;
+
     padding: 0 clamp(10px, 2.5vw, 24px);
 
     gap: 8px;
@@ -231,7 +246,7 @@ html {
     pointer-events: none;
   }
 
-  /* TRANSLUCENT GLASS BUBBLES */
+  /* SHARED GLASS BUBBLE EFFECT */
 
   .axium-navbar .nav-logo,
   .axium-navbar .nav-link {
@@ -269,13 +284,13 @@ html {
       transform 0.2s ease;
   }
 
-  /* LARGER FLOATING LOGO CAPSULE */
+  /* =========================================
+     DARK NAVY LOGO CAPSULE
+  ========================================= */
 
   .axium-navbar .nav-logo {
-    width: clamp(125px, 39vw, 200px);
+    width: min(100%, 200px);
     min-width: 0;
-
-    flex: 0 1 auto;
 
     height: var(--nav-bubble);
 
@@ -286,9 +301,27 @@ html {
     overflow: hidden;
 
     filter: none;
+
+    background-color: color-mix(
+      in srgb,
+      var(--color-background) 92%,
+      transparent
+    );
+
+    background-image: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.12),
+      transparent 65%
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow:
+      0 3px 12px rgba(0, 0, 0, 0.16),
+      inset 0 1px 2px rgba(255, 255, 255, 0.30);
   }
 
-  /* ENLARGED LOGO IMAGE */
+  /* AXIUM LOGO IMAGE */
 
   .axium-navbar .nav-logo img {
     width: 100%;
@@ -296,7 +329,7 @@ html {
 
     object-fit: contain;
 
-    transform: scale(1.18);
+    transform: scale(1.08);
 
     filter: drop-shadow(
       0 1px 1px rgba(0, 0, 0, 0.40)
@@ -315,19 +348,22 @@ html {
   .axium-navbar .nav-menu {
     display: flex;
 
-    flex: 0 0 auto;
+    width: max-content;
 
     align-items: center;
     justify-content: flex-end;
 
     gap: var(--nav-gap);
+
+    margin: 0;
+    padding: 0;
   }
 
   .axium-navbar .nav-menu li {
     flex: 0 0 auto;
   }
 
-  /* LARGER NAVIGATION BUBBLES */
+  /* RESPONSIVE NAVIGATION BUBBLES */
 
   .axium-navbar .nav-link {
     display: flex;
@@ -360,16 +396,11 @@ html {
     color: var(--navbar-gold);
 
     -webkit-text-stroke:
-      0.35px color-mix(
-        in srgb,
-        var(--color-background) 65%,
-        transparent
-      );
+      0.55px rgba(12, 20, 36, 0.75);
 
     paint-order: stroke fill;
 
-    text-shadow:
-      0 1px 1px rgba(0, 0, 0, 0.40);
+    text-shadow: none;
   }
 
   /* GOLD NAVIGATION ICONS */
@@ -387,7 +418,7 @@ html {
     stroke-width: 1.8;
 
     filter: drop-shadow(
-      0 1px 1px rgba(0, 0, 0, 0.50)
+      0 0 0.45px rgba(12, 20, 36, 0.75)
     );
   }
 
@@ -430,7 +461,7 @@ html {
     scroll-margin-top: 4.75rem;
   }
 
-  /* POSITION HERO BEHIND GLASS NAVBAR */
+  /* POSITION HERO BEHIND NAVBAR */
 
   main > #home {
     margin-top: 0;
@@ -442,13 +473,13 @@ html {
 }
 
 /* =========================================
-   MOBILE PHONES
+   STANDARD MOBILE PHONES
 ========================================= */
 
 @media screen and (max-width: 480px) {
 
   .axium-navbar {
-    --nav-bubble: clamp(48px, 13.4vw, 60px);
+    --nav-bubble: clamp(44px, 13.4vw, 60px);
     --nav-gap: 6px;
   }
 
@@ -459,7 +490,8 @@ html {
   }
 
   .axium-navbar .nav-logo {
-    width: clamp(105px, 39vw, 185px);
+    width: 100%;
+    max-width: 185px;
 
     padding-inline: 4px;
   }
@@ -473,6 +505,48 @@ html {
   .axium-navbar .nav-section-icon {
     width: clamp(18px, 4.8vw, 22px);
     height: clamp(18px, 4.8vw, 22px);
+  }
+}
+
+/* =========================================
+   COMPACT MOBILE PHONES
+========================================= */
+
+@media screen and (max-width: 375px) {
+
+  .axium-navbar {
+    --nav-gap: 5px;
+
+    height: 4.25rem;
+  }
+
+  .axium-navbar .nav-container {
+    padding-inline: 8px;
+
+    gap: 6px;
+  }
+
+  .axium-navbar .nav-logo {
+    padding-inline: 4px;
+  }
+
+  .axium-navbar .nav-logo img {
+    transform: scale(1.04);
+  }
+
+  .axium-navbar .nav-link {
+    font-size: 9px;
+
+    gap: 3px;
+    padding: 4px 3px;
+  }
+
+  #home,
+  #about,
+  #services,
+  #projects,
+  #contact {
+    scroll-margin-top: 4.25rem;
   }
 }
 
@@ -492,15 +566,19 @@ html {
   .axium-navbar .nav-container {
     padding-inline: 8px;
 
-    gap: 6px;
+    gap: 5px;
   }
 
   .axium-navbar .nav-logo {
     padding-inline: 3px;
   }
 
+  .axium-navbar .nav-logo img {
+    transform: none;
+  }
+
   .axium-navbar .nav-link {
-    font-size: 8px;
+    font-size: 8.5px;
 
     gap: 3px;
     padding: 4px 2px;
@@ -517,6 +595,55 @@ html {
   #projects,
   #contact {
     scroll-margin-top: 4rem;
+  }
+}
+
+/* =========================================
+   EXTREMELY NARROW SCREENS
+   TWO-ROW FALLBACK
+========================================= */
+
+@media screen and (max-width: 299px) {
+
+  .axium-navbar {
+    --nav-bubble: 44px;
+    --nav-gap: 5px;
+
+    height: 7.5rem;
+  }
+
+  .axium-navbar .nav-container {
+    grid-template-columns: minmax(0, 1fr);
+
+    justify-items: center;
+    align-content: center;
+
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .axium-navbar .nav-logo {
+    width: 140px;
+    max-width: 100%;
+  }
+
+  .axium-navbar .nav-menu {
+    max-width: 100%;
+
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  #home,
+  #about,
+  #services,
+  #projects,
+  #contact {
+    scroll-margin-top: 7.5rem;
+  }
+
+  main > #home .axium-home-hero {
+    padding-top: 9rem;
   }
 }
 

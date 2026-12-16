@@ -246,13 +246,13 @@ html {
     pointer-events: none;
   }
 
-  /* SHARED GLASS BUBBLE EFFECT */
+  /* FROSTED GLASS BUBBLES */
 
   .axium-navbar .nav-logo,
   .axium-navbar .nav-link {
     position: relative;
 
-    background-color: rgba(255, 255, 255, 0.28);
+    background-color: rgba(255, 255, 255, 0.52);
 
     background-image: linear-gradient(
       145deg,
@@ -285,9 +285,7 @@ html {
       transform 0.2s ease;
   }
 
-  /* =========================================
-     SOFT SLATE-NAVY LOGO CAPSULE
-  ========================================= */
+  /* SLATE-NAVY LOGO CAPSULE */
 
   .axium-navbar .nav-logo {
     width: min(100%, 200px);
@@ -380,7 +378,7 @@ html {
 
     padding: 6px 4px;
 
-    color: var(--navbar-gold);
+    color: var(--color-background);
 
     font-size: 10px;
     font-weight: 700;
@@ -391,20 +389,16 @@ html {
     text-align: center;
   }
 
-  /* GOLD NAVIGATION LABELS */
+  /* CLEAN NAVY NAVIGATION LABELS */
 
   .axium-navbar .nav-link span {
-    color: var(--navbar-gold);
+    color: inherit;
 
-    -webkit-text-stroke:
-      0.55px rgba(12, 20, 36, 0.75);
-
-    paint-order: stroke fill;
-
+    -webkit-text-stroke: 0;
     text-shadow: none;
   }
 
-  /* GOLD NAVIGATION ICONS */
+  /* NAVY NAVIGATION ICONS */
 
   .axium-navbar .nav-section-icon {
     display: block;
@@ -412,15 +406,13 @@ html {
     width: 22px;
     height: 22px;
 
-    color: var(--navbar-gold);
+    color: inherit;
 
     flex-shrink: 0;
 
     stroke-width: 1.8;
 
-    filter: drop-shadow(
-      0 0 0.45px rgba(12, 20, 36, 0.75)
-    );
+    filter: none;
   }
 
   /* REMOVE DESKTOP UNDERLINE */
@@ -430,18 +422,18 @@ html {
   }
 
   /* =========================================
-     ACTIVE GOLD GLASS BUBBLE
+     ACTIVE CHAMPAGNE-GOLD BUBBLE
   ========================================= */
 
   .axium-navbar .nav-link.active,
   .axium-navbar .nav-link:active {
 
-    color: var(--navbar-gold);
+    color: var(--color-background);
 
     background-color: color-mix(
       in srgb,
       var(--navbar-gold) 38%,
-      rgba(255, 255, 255, 0.18)
+      rgba(255, 255, 255, 0.55)
     );
 
     border-color: var(--navbar-gold);

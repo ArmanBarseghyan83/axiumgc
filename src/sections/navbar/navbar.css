@@ -251,9 +251,13 @@ html {
     backdrop-filter:
       blur(28px) saturate(145%);
 
+    /* BALANCED TOP AND BOTTOM SHADING */
+
     box-shadow:
+      0 -2px 5px rgba(12, 20, 36, 0.13),
       0 3px 8px rgba(12, 20, 36, 0.12),
       0 1px 2px rgba(12, 20, 36, 0.10),
+      inset 0 5px 8px rgba(12, 20, 36, 0.11),
       inset 0 -5px 8px rgba(12, 20, 36, 0.10);
 
     pointer-events: auto;
@@ -267,8 +271,7 @@ html {
   }
 
   /* ==============================
-     REFINED GLASS REFLECTIONS
-     SOFTER WHITE HIGHLIGHTS
+     GLOSSY GLASS REFLECTIONS
   ================================= */
 
   .axium-navbar .nav-logo::before,
@@ -299,7 +302,7 @@ html {
         rgba(255, 255, 255, 0.70);
   }
 
-  /* SOFTER AXIUM LOGO REFLECTION */
+  /* AXIUM LOGO REFLECTION */
 
   .axium-navbar .nav-logo::before {
     opacity: 0.85;
@@ -443,8 +446,10 @@ html {
       );
 
     box-shadow:
+      0 -2px 5px rgba(12, 20, 36, 0.13),
       0 3px 8px rgba(12, 20, 36, 0.14),
       0 1px 2px rgba(12, 20, 36, 0.10),
+      inset 0 5px 8px rgba(12, 20, 36, 0.11),
       inset 0 -5px 8px rgba(12, 20, 36, 0.08);
   }
 

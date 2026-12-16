@@ -222,7 +222,7 @@ html {
 
   .axium-navbar .nav-logo,
   .axium-navbar .nav-link {
-    isolation: isolate;
+    isolation: isolate Time;
     position: relative;
     box-sizing: border-box;
 
@@ -271,7 +271,7 @@ html {
   }
 
   /* ==============================
-     GLOSSY GLASS REFLECTIONS
+     THIN GLOSSY GLASS REFLECTIONS
   ================================= */
 
   .axium-navbar .nav-logo::before,
@@ -289,16 +289,16 @@ html {
     opacity: 0.88;
 
     box-shadow:
-      inset 0 2px 1.5px -0.5px
+      inset 0 1.4px 1px -0.35px
         rgba(255, 255, 255, 0.98),
 
-      inset 0 -2px 1.5px -0.5px
+      inset 0 -1.4px 1px -0.35px
         rgba(255, 255, 255, 0.92),
 
-      inset 0 5px 7px -3px
+      inset 0 3.5px 5px -2.1px
         rgba(255, 255, 255, 0.82),
 
-      inset 0 -5px 7px -3px
+      inset 0 -3.5px 5px -2.1px
         rgba(255, 255, 255, 0.70);
   }
 

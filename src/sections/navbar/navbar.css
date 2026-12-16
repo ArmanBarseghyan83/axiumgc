@@ -13,6 +13,7 @@
   z-index: 1000;
 
   background: var(--color-background);
+
   border-bottom: 1px solid
     color-mix(in srgb, var(--color-white) 15%, transparent);
 
@@ -25,9 +26,7 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* ==============================
-   NAVBAR CONTAINER
-================================= */
+/* NAVBAR CONTAINER */
 
 .axium-navbar .nav-container {
   width: 100%;
@@ -42,15 +41,15 @@
   gap: 2rem;
 }
 
-/* ==============================
-   DESKTOP LOGO
-================================= */
+/* DESKTOP LOGO */
 
 .axium-navbar .nav-logo {
   width: 11rem;
   flex-shrink: 0;
+
   display: flex;
   align-items: center;
+
   filter: brightness(1.1);
 }
 
@@ -60,9 +59,7 @@
   height: auto;
 }
 
-/* ==============================
-   DESKTOP NAVIGATION
-================================= */
+/* DESKTOP NAVIGATION */
 
 .axium-navbar .nav-menu {
   display: flex;
@@ -91,7 +88,7 @@
   transition: color 0.25s ease;
 }
 
-/* DESKTOP ANIMATED UNDERLINE */
+/* DESKTOP UNDERLINE */
 
 .axium-navbar .nav-link::after {
   content: "";
@@ -128,20 +125,19 @@
   }
 }
 
-/* ==============================
-   REQUEST A QUOTE BUTTON
-================================= */
+/* REQUEST A QUOTE BUTTON */
 
 .axium-navbar .nav-quote-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
 
+  gap: 0.65rem;
   padding: 0.7rem 1.2rem;
 
   background: var(--navbar-gold);
   color: var(--color-background);
+
   border: 1px solid var(--navbar-gold);
   border-radius: 5px;
 
@@ -165,9 +161,7 @@
   flex-shrink: 0;
 }
 
-/* ==============================
-   ACCESSIBILITY
-================================= */
+/* ACCESSIBILITY */
 
 .axium-navbar a:focus-visible,
 .axium-navbar button:focus-visible {
@@ -179,9 +173,7 @@
   display: none;
 }
 
-/* ==============================
-   SMOOTH SCROLLING
-================================= */
+/* SMOOTH SCROLLING */
 
 #home,
 #about,
@@ -196,8 +188,7 @@ html {
 }
 
 /* ==========================================
-   FLOATING GLASS NAVIGATION
-   TABLETS AND MOBILE DEVICES
+   MOBILE AND TABLET GLASS NAVIGATION
 ============================================= */
 
 @media screen and (max-width: 1024px) {
@@ -226,7 +217,7 @@ html {
   }
 
   /* ==============================
-     GLOSSY GLASS BUBBLES
+     TRANSLUCENT GLASS BUBBLES
   ================================= */
 
   .axium-navbar .nav-logo,
@@ -238,19 +229,20 @@ html {
     border: 0;
     border-radius: 999px;
 
-    background-color: rgba(248, 250, 255, 0.54);
+    background-color: rgba(242, 246, 252, 0.48);
 
     background-image:
       radial-gradient(
         ellipse at 32% 0%,
-        rgba(255, 255, 255, 0.64),
-        transparent 58%
+        rgba(255, 255, 255, 0.48),
+        transparent 48%
       ),
       linear-gradient(
         165deg,
-        rgba(255, 255, 255, 0.18),
-        transparent 48%,
-        rgba(255, 255, 255, 0.15) 100%
+        rgba(255, 255, 255, 0.12),
+        transparent 45%,
+        rgba(12, 20, 36, 0.09) 82%,
+        rgba(255, 255, 255, 0.30) 100%
       );
 
     -webkit-backdrop-filter:
@@ -260,9 +252,9 @@ html {
       blur(28px) saturate(145%);
 
     box-shadow:
-      0 5px 12px rgba(12, 20, 36, 0.14),
-      inset 0 3px 5px rgba(255, 255, 255, 0.48),
-      inset 0 -4px 9px rgba(12, 20, 36, 0.08);
+      0 3px 8px rgba(12, 20, 36, 0.12),
+      0 1px 2px rgba(12, 20, 36, 0.10),
+      inset 0 -5px 8px rgba(12, 20, 36, 0.10);
 
     pointer-events: auto;
 
@@ -272,6 +264,37 @@ html {
       transform 0.18s ease;
 
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ==============================
+     GLOSSY CURVED GLASS REFLECTIONS
+     BRIGHT TOP AND BOTTOM EDGES
+  ================================= */
+
+  .axium-navbar .nav-logo::before,
+  .axium-navbar .nav-link::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+
+    box-shadow:
+      inset 0 2px 1.5px -0.5px
+        rgba(255, 255, 255, 0.98),
+
+      inset 0 -2px 1.5px -0.5px
+        rgba(255, 255, 255, 0.92),
+
+      inset 0 5px 7px -3px
+        rgba(255, 255, 255, 0.82),
+
+      inset 0 -5px 7px -3px
+        rgba(255, 255, 255, 0.70);
   }
 
   /* ==============================
@@ -290,7 +313,7 @@ html {
 
     filter: none;
 
-    background-color: rgba(49, 62, 79, 0.90);
+    background-color: rgba(49, 62, 79, 0.83);
 
     background-image:
       radial-gradient(
@@ -306,8 +329,8 @@ html {
       );
 
     box-shadow:
-      0 5px 12px rgba(12, 20, 36, 0.20),
-      inset 0 3px 6px rgba(255, 255, 255, 0.27),
+      0 3px 8px rgba(12, 20, 36, 0.19),
+      0 1px 2px rgba(12, 20, 36, 0.14),
       inset 0 -5px 10px rgba(12, 20, 36, 0.17);
   }
 
@@ -320,7 +343,7 @@ html {
     transform: scale(1.06);
   }
 
-  /* HIDE UNNECESSARY DESKTOP ITEMS */
+  /* HIDE DESKTOP ITEMS */
 
   .axium-navbar .nav-desktop-quote,
   .axium-navbar .nav-menu .nav-home-item {
@@ -344,7 +367,7 @@ html {
   }
 
   /* ==============================
-     CIRCULAR NAVIGATION BUTTONS
+     CIRCULAR GLASS BUTTONS
   ================================= */
 
   .axium-navbar .nav-link,
@@ -378,16 +401,16 @@ html {
     text-shadow: none;
   }
 
-  /* ==============================
-     MOBILE NAVIGATION ICONS
-  ================================= */
+  /* MOBILE ICONS */
 
   .axium-navbar .nav-section-icon {
     display: block;
+
     width: 21px;
     height: 21px;
 
     color: inherit;
+
     flex-shrink: 0;
     stroke-width: 1.9;
 
@@ -399,8 +422,7 @@ html {
   }
 
   /* ==============================
-     SELECTED GOLD GLASS BUBBLE
-     NO VISIBLE BORDER
+     SELECTED CHAMPAGNE GOLD GLASS
   ================================= */
 
   .axium-navbar .nav-link.active,
@@ -413,9 +435,9 @@ html {
       );
 
     box-shadow:
-      0 5px 12px rgba(12, 20, 36, 0.14),
-      inset 0 3px 6px rgba(255, 255, 255, 0.60),
-      inset 0 -5px 10px rgba(12, 20, 36, 0.08);
+      0 3px 8px rgba(12, 20, 36, 0.14),
+      0 1px 2px rgba(12, 20, 36, 0.10),
+      inset 0 -5px 8px rgba(12, 20, 36, 0.08);
   }
 
   /* ==============================
@@ -427,9 +449,7 @@ html {
     transform: scale(0.94);
   }
 
-  /* ==============================
-     SECTION SCROLL OFFSET
-  ================================= */
+  /* SECTION OFFSET */
 
   #home,
   #about,
@@ -501,7 +521,6 @@ html {
 
 /* ==========================================
    EXTRA SMALL SCREENS
-   PREVENT OVERLAPPING
 ============================================= */
 
 @media screen and (max-width: 299px) {

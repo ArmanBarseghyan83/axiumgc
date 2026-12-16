@@ -1,20 +1,26 @@
-/* ==============================
+
+/* =========================================
    AXIUM NAVBAR
-================================= */
+========================================= */
 
 .axium-navbar {
-  --navbar-gold: var(--color-primary, var(--color-primary));
+  --navbar-gold: var(--color-primary);
 
   position: fixed;
   top: 0;
   left: 0;
+
   width: 100%;
   height: 4rem;
   z-index: 1000;
 
   background: var(--color-background);
-  border-bottom: 1px solid color-mix(in srgb, var(--color-white) 15%, transparent);
-  box-shadow: 0 4px 20px color-mix(in srgb, var(--color-background) 12%, transparent);
+
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-white) 15%, transparent);
+
+  box-shadow: 0 4px 20px
+    color-mix(in srgb, var(--color-background) 12%, transparent);
 
   display: flex;
   align-items: center;
@@ -28,12 +34,14 @@
   width: 100%;
   max-width: 1600px;
   height: 100%;
+
   margin: 0 auto;
   padding: 0 3%;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   gap: 2rem;
 }
 
@@ -42,8 +50,10 @@
 .axium-navbar .nav-logo {
   width: 11rem;
   flex-shrink: 0;
+
   display: flex;
   align-items: center;
+
   filter: brightness(1.1);
 }
 
@@ -61,17 +71,21 @@
   justify-content: center;
 
   list-style: none;
+
   gap: clamp(1.4rem, 2.6vw, 3rem);
+
   margin: 0;
   padding: 0;
 }
 
 .axium-navbar .nav-link {
   position: relative;
+
   display: inline-flex;
   align-items: center;
 
   padding: 0.65rem 0;
+
   color: var(--color-white);
 
   font-size: 0.95rem;
@@ -82,10 +96,11 @@
   transition: color 0.25s ease;
 }
 
-/* ANIMATED UNDERLINE */
+/* DESKTOP ANIMATED UNDERLINE */
 
 .axium-navbar .nav-link::after {
   content: "";
+
   position: absolute;
   bottom: 0;
   left: 0;
@@ -98,10 +113,11 @@
 
   transform: scaleX(0);
   transform-origin: left;
+
   transition: transform 0.25s ease;
 }
 
-/* CURRENT ACTIVE SECTION */
+/* ACTIVE DESKTOP NAVIGATION */
 
 .axium-navbar .nav-link.active {
   color: var(--navbar-gold);
@@ -113,7 +129,8 @@
 
 /* DESKTOP HOVER */
 
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 1025px) {
+
   .axium-navbar .nav-link:hover {
     color: var(--navbar-gold);
   }
@@ -129,12 +146,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
 
+  gap: 0.65rem;
   padding: 0.7rem 1.2rem;
 
   background: var(--navbar-gold);
   color: var(--color-background);
+
   border: 1px solid var(--navbar-gold);
   border-radius: 5px;
 
@@ -143,8 +161,9 @@
   white-space: nowrap;
   text-decoration: none;
 
-  transition: background 0.25s ease,
-              color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .axium-navbar .nav-quote-btn:hover {
@@ -165,10 +184,9 @@
   outline-offset: 4px;
 }
 
-/* HIDE MOBILE ELEMENTS ON DESKTOP */
+/* HIDE MOBILE ICONS ON DESKTOP */
 
-.axium-navbar .nav-toggle,
-.axium-navbar .nav-mobile-quote {
+.axium-navbar .nav-section-icon {
   display: none;
 }
 
@@ -186,135 +204,261 @@ html {
   scroll-behavior: smooth;
 }
 
-/* ==============================
-   TABLET AND MOBILE NAVBAR
-================================= */
+/* =========================================
+   MOBILE AND TABLET
+   FLOATING FROSTED GLASS NAVIGATION
+========================================= */
 
 @media screen and (max-width: 1024px) {
 
-  .axium-navbar .nav-container {
-    padding: 0 5%;
-  }
-
-  .axium-navbar .nav-desktop-quote {
-    display: none;
-  }
-
-  /* HAMBURGER BUTTON */
-
-  .axium-navbar .nav-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 44px;
-    height: 44px;
+  .axium-navbar {
+    --nav-bubble: 54px;
+    --nav-gap: 7px;
 
     background: transparent;
     border: none;
-    color: var(--navbar-gold);
+    box-shadow: none;
 
-    font-size: 1.9rem;
-    cursor: pointer;
+    pointer-events: none;
   }
 
-  /* DROPDOWN MENU */
+  .axium-navbar .nav-container {
+    padding: 0 clamp(10px, 3vw, 28px);
+
+    gap: 10px;
+
+    pointer-events: none;
+  }
+
+  /* FROSTED GLASS BUBBLES */
+
+  .axium-navbar .nav-logo,
+  .axium-navbar .nav-link {
+    position: relative;
+
+    background-color: rgba(255, 255, 255, 0.48);
+
+    background-image: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.02) 55%,
+      rgba(255, 255, 255, 0.08)
+    );
+
+    -webkit-backdrop-filter:
+      blur(35px) saturate(160%);
+
+    backdrop-filter:
+      blur(35px) saturate(160%);
+
+    border: 1px solid rgba(15, 23, 42, 0.14);
+
+    border-radius: 999px;
+
+    box-shadow:
+      0 3px 12px rgba(0, 0, 0, 0.12),
+      inset 0 1px 2px rgba(255, 255, 255, 0.8),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.06);
+
+    pointer-events: auto;
+
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      transform 0.2s ease;
+  }
+
+  /* FLOATING LOGO CAPSULE */
+
+  .axium-navbar .nav-logo {
+    width: clamp(110px, 29vw, 176px);
+    min-width: 0;
+
+    flex: 0 1 auto;
+
+    height: var(--nav-bubble);
+
+    padding: 5px 10px;
+
+    justify-content: center;
+
+    filter: none;
+  }
+
+  .axium-navbar .nav-logo img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter: drop-shadow(
+      0 1px 1px rgba(0, 0, 0, 0.45)
+    );
+  }
+
+  /* HIDE DESKTOP QUOTE AND HOME LINKS */
+
+  .axium-navbar .nav-desktop-quote,
+  .axium-navbar .nav-menu .nav-home-item {
+    display: none;
+  }
+
+  /* MOBILE NAVIGATION CONTAINER */
 
   .axium-navbar .nav-menu {
-    display: none;
-
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-
-    background: var(--color-background);
-    padding: 1rem 5% 1.5rem;
-
-    border-top: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
-
-    box-shadow: 0 15px 25px color-mix(in srgb, var(--color-background) 25%, transparent);
-
-    max-height: calc(100dvh - 4rem);
-    overflow-y: auto;
-  }
-
-  .axium-navbar .nav-menu.open {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
 
-    animation: axiumMenuOpen 0.25s ease;
+    flex: 0 0 auto;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: var(--nav-gap);
   }
 
   .axium-navbar .nav-menu li {
-    width: 100%;
+    flex: 0 0 auto;
   }
+
+  /* INDIVIDUAL NAVIGATION BUBBLES */
 
   .axium-navbar .nav-link {
-    display: block;
-    width: 100%;
-    padding: 1rem;
+    display: flex;
+    flex-direction: column;
 
-    font-size: 1rem;
+    align-items: center;
+    justify-content: center;
 
-    border-bottom: 1px solid color-mix(in srgb, var(--color-white) 8%, transparent);
-    border-left: 3px solid transparent;
+    gap: 3px;
+
+    width: var(--nav-bubble);
+    height: var(--nav-bubble);
+
+    padding: 0;
+
+    color: var(--color-background);
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
   }
+
+  /* NAVIGATION ICONS */
+
+  .axium-navbar .nav-section-icon {
+    display: block;
+
+    width: 19px;
+    height: 19px;
+
+    color: inherit;
+
+    flex-shrink: 0;
+
+    stroke-width: 1.8;
+  }
+
+  /* REMOVE DESKTOP UNDERLINE */
 
   .axium-navbar .nav-link::after {
     display: none;
   }
 
+  /* ACTIVE GLASS BUBBLE */
+
+  .axium-navbar .nav-link.active,
+  .axium-navbar .nav-logo.active {
+    border-color: var(--navbar-gold);
+
+    box-shadow:
+      0 3px 12px rgba(0, 0, 0, 0.12),
+      inset 0 1px 2px rgba(255, 255, 255, 0.8),
+      inset 0 0 0 1px var(--navbar-gold);
+  }
+
   .axium-navbar .nav-link.active {
-    color: var(--navbar-gold);
-    background: color-mix(in srgb, var(--color-primary) 8%, transparent);
-    border-left-color: var(--navbar-gold);
+    color: var(--color-background);
   }
 
-  .axium-navbar .nav-mobile-quote {
-    display: block;
-    margin-top: 1.2rem;
+  /* TOUCH PRESS ANIMATION */
+
+  .axium-navbar .nav-logo:active,
+  .axium-navbar .nav-link:active {
+    transform: scale(0.94);
   }
 
-  .axium-navbar .nav-mobile-quote .nav-quote-btn {
-    width: 100%;
-    padding: 0.9rem;
+  /* POSITION HERO BEHIND GLASS NAVBAR */
+
+  main > #home {
+    margin-top: 0;
+  }
+
+  main > #home .axium-home-hero {
+    padding-top: 6.5rem;
   }
 }
 
-/* SMALL MOBILE DEVICES */
+/* =========================================
+   MOBILE PHONES
+========================================= */
 
 @media screen and (max-width: 480px) {
 
-  .axium-navbar .nav-logo {
-    width: 10rem;
+  .axium-navbar {
+    --nav-bubble: 48px;
+    --nav-gap: 5px;
   }
 
   .axium-navbar .nav-container {
-    padding: 0 4%;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .axium-navbar .nav-logo {
+    width: clamp(99px, 34vw, 150px);
+
+    padding-inline: 8px;
+  }
+
+  .axium-navbar .nav-link {
+    font-size: 9px;
   }
 }
 
-/* MENU ANIMATION */
+/* =========================================
+   SMALL MOBILE PHONES
+========================================= */
 
-@keyframes axiumMenuOpen {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
+@media screen and (max-width: 350px) {
+
+  .axium-navbar {
+    --nav-bubble: 44px;
+    --nav-gap: 4px;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .axium-navbar .nav-container {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+
+  .axium-navbar .nav-logo {
+    padding-inline: 6px;
+  }
+
+  .axium-navbar .nav-section-icon {
+    width: 17px;
+    height: 17px;
   }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }

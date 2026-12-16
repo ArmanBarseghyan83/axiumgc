@@ -1,14 +1,26 @@
+
 import React, { useState, useEffect } from "react";
 import Logo from "../../assets/logo6.PNG";
-import { FiMenu, FiX, FiArrowRight } from "react-icons/fi";
+import {
+  FiUser,
+  FiTool,
+  FiLayers,
+  FiPhone,
+  FiArrowRight,
+} from "react-icons/fi";
 import data from "./data";
 import "./navbar.css";
 
+const sectionIcons = {
+  "#about": FiUser,
+  "#services": FiTool,
+  "#projects": FiLayers,
+  "#contact": FiPhone,
+};
+
 function Navbar() {
   const [activeSection, setActiveSection] = useState("#home");
-  const [menuOpen, setMenuOpen] = useState(false);
 
-  // Detect the current section while scrolling
   useEffect(() => {
     const handleScroll = () => {
       const navbar = document.querySelector(".axium-navbar");
@@ -27,7 +39,6 @@ function Navbar() {
         }
       });
 
-      // Highlight Contact when reaching the bottom
       if (
         window.scrollY + window.innerHeight >=
         document.documentElement.scrollHeight - 5
@@ -52,26 +63,9 @@ function Navbar() {
     };
   }, []);
 
-  // Handle navigation clicks
   const handleNavigation = (link) => {
     setActiveSection(link);
-    setMenuOpen(false);
   };
-
-  // Close mobile menu with Escape
-  useEffect(() => {
-    const handleEscape = (e) => {
-      if (e.key === "Escape") {
-        setMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", handleEscape);
-
-    return () => {
-      window.removeEventListener("keydown", handleEscape);
-    };
-  }, []);
 
   return (
     <nav
@@ -83,7 +77,10 @@ function Navbar() {
         {/* AXIUM LOGO */}
         <a
           href="#home"
-          className="nav-logo"
+          className={`nav-logo ${
+            activeSection === "#home" ? "active" : ""
+          }`}
+          aria-label="Axium General Contracting — Home"
           onClick={() => handleNavigation("#home")}
         >
           <img
@@ -95,39 +92,48 @@ function Navbar() {
         {/* NAVIGATION LINKS */}
         <ul
           id="axium-nav-menu"
-          className={`nav-menu ${menuOpen ? "open" : ""}`}
+          className="nav-menu"
         >
-          {data.map((item) => (
-            <li key={item.id}>
-              <a
-                href={item.link}
+          {data.map((item) => {
+            const Icon = sectionIcons[item.link];
+
+            return (
+              <li
+                key={item.id}
                 className={
-                  activeSection === item.link
-                    ? "nav-link active"
-                    : "nav-link"
-                }
-                aria-current={
-                  activeSection === item.link
-                    ? "location"
+                  item.link === "#home"
+                    ? "nav-home-item"
                     : undefined
                 }
-                onClick={() => handleNavigation(item.link)}
               >
-                {item.title}
-              </a>
-            </li>
-          ))}
+                <a
+                  href={item.link}
+                  className={
+                    activeSection === item.link
+                      ? "nav-link active"
+                      : "nav-link"
+                  }
+                  aria-current={
+                    activeSection === item.link
+                      ? "location"
+                      : undefined
+                  }
+                  onClick={() =>
+                    handleNavigation(item.link)
+                  }
+                >
+                  {Icon && (
+                    <Icon
+                      className="nav-section-icon"
+                      aria-hidden="true"
+                    />
+                  )}
 
-          {/* MOBILE QUOTE BUTTON */}
-          <li className="nav-mobile-quote">
-            <a
-              href="#contact"
-              className="nav-quote-btn"
-              onClick={() => handleNavigation("#contact")}
-            >
-              Request a Quote <FiArrowRight />
-            </a>
-          </li>
+                  <span>{item.title}</span>
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         {/* DESKTOP QUOTE BUTTON */}
@@ -138,18 +144,6 @@ function Navbar() {
         >
           Request a Quote <FiArrowRight />
         </a>
-
-        {/* MOBILE MENU TOGGLE */}
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          aria-controls="axium-nav-menu"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? <FiX /> : <FiMenu />}
-        </button>
 
       </div>
     </nav>

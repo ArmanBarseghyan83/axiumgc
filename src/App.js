@@ -11,12 +11,6 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import ChatAssistant from "./components/ChatAssistant";
 
-// Installed pacages
-// npm install react-icons --save
-// npm install swiper --save, https://swiperjs.com/demos
-// npm install react-scrollspy --save, floating nav
-// npm install aos --save, for animating on scroll (check AOS for different effects)
-
 const App = () => {
   useEffect(() => {
     AOS.init({ duration: 1000, easing: "ease-out-cubic", offset: 45,

@@ -279,13 +279,14 @@ html {
     pointer-events: auto;
 
     transition:
+      background-color 0.25s ease,
       border-color 0.25s ease,
       box-shadow 0.25s ease,
       transform 0.2s ease;
   }
 
   /* =========================================
-     DARK NAVY LOGO CAPSULE
+     SOFT SLATE-NAVY LOGO CAPSULE
   ========================================= */
 
   .axium-navbar .nav-logo {
@@ -304,21 +305,21 @@ html {
 
     background-color: color-mix(
       in srgb,
-      var(--color-background) 92%,
-      transparent
+      var(--color-background) 72%,
+      var(--color-white) 28%
     );
 
     background-image: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.12),
+      rgba(255, 255, 255, 0.14),
       transparent 65%
     );
 
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.35);
 
     box-shadow:
-      0 3px 12px rgba(0, 0, 0, 0.16),
-      inset 0 1px 2px rgba(255, 255, 255, 0.30);
+      0 3px 12px rgba(0, 0, 0, 0.14),
+      inset 0 1px 2px rgba(255, 255, 255, 0.40);
   }
 
   /* AXIUM LOGO IMAGE */
@@ -428,10 +429,21 @@ html {
     display: none;
   }
 
-  /* ACTIVE GLASS BUBBLE */
+  /* =========================================
+     ACTIVE GOLD GLASS BUBBLE
+  ========================================= */
 
   .axium-navbar .nav-link.active,
-  .axium-navbar .nav-logo.active {
+  .axium-navbar .nav-link:active {
+
+    color: var(--navbar-gold);
+
+    background-color: color-mix(
+      in srgb,
+      var(--navbar-gold) 38%,
+      rgba(255, 255, 255, 0.18)
+    );
+
     border-color: var(--navbar-gold);
 
     box-shadow:
@@ -440,8 +452,16 @@ html {
       inset 0 0 0 1px var(--navbar-gold);
   }
 
-  .axium-navbar .nav-link.active {
-    color: var(--navbar-gold);
+  /* ACTIVE AXIUM LOGO */
+
+  .axium-navbar .nav-logo.active {
+
+    border-color: var(--navbar-gold);
+
+    box-shadow:
+      0 3px 12px rgba(0, 0, 0, 0.14),
+      inset 0 1px 2px rgba(255, 255, 255, 0.40),
+      inset 0 0 0 1px var(--navbar-gold);
   }
 
   /* TOUCH PRESS ANIMATION */

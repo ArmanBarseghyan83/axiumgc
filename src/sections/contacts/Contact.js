@@ -5,6 +5,7 @@ import {
   FiMapPin,
   FiMap,
   FiArrowRight,
+  FiArrowDown,
   FiPhone,
 } from 'react-icons/fi';
 
@@ -48,7 +49,9 @@ const Contact = () => {
 
       <div className="contact-main">
         <div className="contact-hero">
-          <div className="contact-label">CONTACT AXIUM</div>
+          <div className="contact-label">
+            CONTACT AXIUM
+          </div>
 
           <h2 data-aos="fade-in">
             Let's Build
@@ -60,13 +63,28 @@ const Contact = () => {
             quote. We work with homeowners, property owners, and businesses
             throughout Los Angeles.
           </p>
+
+          {/* SCROLL TO QUOTE FORM BUTTON */}
+
+          <a
+            href="#contact-quote-form"
+            className="contact-submit"
+            style={{
+              marginTop: '1.5rem',
+              textDecoration: 'none',
+            }}
+          >
+            Request a Quote
+            <FiArrowDown aria-hidden="true" />
+          </a>
         </div>
 
         <div className="contact-container">
 
-          {/* LEFT SIDE - CONTACT INFORMATION */}
+          {/* CONTACT INFORMATION */}
 
           <div className="contact-info">
+
             <div className="contact-info-item">
               <div className="contact-info-icon">
                 <FiPhone />
@@ -139,9 +157,14 @@ const Contact = () => {
             </p>
           </div>
 
-          {/* RIGHT SIDE - CONTACT FORM */}
+          {/* CONTACT FORM */}
 
-          <div className="contact-form-card" data-aos="fade-left">
+          <div
+            id="contact-quote-form"
+            className="contact-form-card"
+            data-aos="fade-left"
+            style={{ scrollMarginTop: '100px' }}
+          >
             <h3>Send Us a Message</h3>
 
             <p className="contact-form-description">
@@ -166,7 +189,9 @@ const Contact = () => {
               {/* CUSTOMER NAME */}
 
               <div className="contact-field">
-                <label htmlFor="contact-name">Full Name *</label>
+                <label htmlFor="contact-name">
+                  Full Name *
+                </label>
 
                 <input
                   id="contact-name"
@@ -181,7 +206,9 @@ const Contact = () => {
               {/* PHONE NUMBER */}
 
               <div className="contact-field">
-                <label htmlFor="contact-phone">Phone Number *</label>
+                <label htmlFor="contact-phone">
+                  Phone Number *
+                </label>
 
                 <input
                   id="contact-phone"
@@ -196,7 +223,9 @@ const Contact = () => {
               {/* EMAIL ADDRESS */}
 
               <div className="contact-field">
-                <label htmlFor="contact-email">Email Address *</label>
+                <label htmlFor="contact-email">
+                  Email Address *
+                </label>
 
                 <input
                   id="contact-email"
@@ -211,7 +240,9 @@ const Contact = () => {
               {/* PROJECT TYPE */}
 
               <div className="contact-field">
-                <label htmlFor="contact-project">Project Type *</label>
+                <label htmlFor="contact-project">
+                  Project Type *
+                </label>
 
                 <select
                   id="contact-project"

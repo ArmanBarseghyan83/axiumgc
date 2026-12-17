@@ -1,415 +1,207 @@
-/* ========================================
-   AXIUM ASSISTANT
-======================================== */
-
+/* AXIUM assistant — global brand variables are inherited from index.css. */
 .axium-chat {
-  --chat-border: color-mix(
-    in srgb,
-    var(--color-background) 13%,
-    transparent
-  );
-
+  --chat-border: color-mix(in srgb, var(--color-background) 13%, transparent);
   --chat-muted: var(--color-tone-60656d, #60656d);
-
-  --chat-gold-soft: color-mix(
-    in srgb,
-    var(--color-primary) 17%,
-    var(--color-white, #fff)
-  );
-
+  --chat-gold-soft: color-mix(in srgb, var(--color-primary) 17%, var(--color-white, #fff));
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 990;
-
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: .92rem;
   line-height: 1.5;
   color: var(--color-background);
 }
-
-.axium-chat *,
-.axium-chat *::before,
-.axium-chat *::after {
+.axium-chat *, .axium-chat *::before, .axium-chat *::after {
   box-sizing: border-box;
 }
-
-.axium-chat button,
-.axium-chat input {
-  font: inherit;
-}
-
-.axium-chat button {
-  cursor: pointer;
-}
-
+.axium-chat button, .axium-chat input { font: inherit; }
+.axium-chat button { cursor: pointer; }
 .axium-chat button:focus-visible,
 .axium-chat a:focus-visible,
 .axium-chat input:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
-
-
-/* ========================================
-   FLOATING ASSISTANT BUTTON
-======================================== */
-
 .axium-chat-launcher {
   display: grid;
   place-items: center;
-
   width: 58px;
   height: 58px;
-
   border-radius: 50%;
-
   background: var(--color-primary);
   color: var(--color-background);
-
-  box-shadow: 0 5px 22px
-    color-mix(
-      in srgb,
-      var(--color-background) 24%,
-      transparent
-    );
-
-  transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease;
+  box-shadow: 0 5px 22px color-mix(in srgb, var(--color-background) 24%, transparent);
+  transition: transform .25s ease, box-shadow .25s ease;
 }
+.axium-chat-launcher svg { font-size: 1.7rem; }
 
-.axium-chat-launcher svg {
-  font-size: 1.7rem;
-}
-
-
-/* ========================================
-   ASSISTANT MODAL
-======================================== */
-
+/* Native dialog sits above navigation, carousels and the launcher. */
 .axium-chat-panel {
   position: fixed;
-
-  inset:
-    auto
-    max(1.25rem, env(safe-area-inset-right))
-    max(1.25rem, env(safe-area-inset-bottom))
-    auto;
-
+  inset: auto max(1.25rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) auto;
   width: min(490px, calc(100vw - 2.5rem));
-
   height: min(720px, 88vh);
   height: min(720px, 88dvh);
-
   max-width: none;
   max-height: none;
-
   margin: 0;
   padding: 0;
-
   border: 1px solid var(--chat-border);
   border-radius: var(--border-radius-1, 1.2rem);
-
   background: var(--color-white, #fff);
   color: var(--color-background);
-
   overflow: hidden;
-
-  box-shadow: 0 22px 70px
-    color-mix(
-      in srgb,
-      var(--color-background) 30%,
-      transparent
-    );
+  box-shadow: 0 22px 70px color-mix(in srgb, var(--color-background) 30%, transparent);
 }
-
-.axium-chat-panel:not([open]) {
-  display: none;
-}
-
-.axium-chat-panel[open] {
-  animation: axiumChatEnter 0.25s ease both;
-}
-
+.axium-chat-panel:not([open]) { display: none; }
+.axium-chat-panel[open] { animation: axiumChatEnter .25s ease both; }
 .axium-chat-panel::backdrop {
-  background: color-mix(
-    in srgb,
-    var(--color-background) 30%,
-    transparent
-  );
-
+  background: color-mix(in srgb, var(--color-background) 30%, transparent);
   -webkit-backdrop-filter: blur(2.5px);
   backdrop-filter: blur(2.5px);
 }
-
 @keyframes axiumChatEnter {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+  from { opacity: 0; transform: translateY(12px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-
 .axium-chat-shell {
   width: 100%;
   height: 100%;
-
   display: flex;
   flex-direction: column;
-
   overflow: hidden;
 }
-
-
-/* ========================================
-   ASSISTANT HEADER
-======================================== */
-
 .axium-chat-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-
-  gap: 0.6rem;
+  gap: .6rem;
   padding: 1.05rem 1.1rem;
-
   background: var(--color-background);
   color: var(--color-light-text);
-
   border-bottom: 2px solid var(--color-primary);
-
   flex-shrink: 0;
 }
-
 .axium-chat-brand {
   display: flex;
   align-items: center;
-
-  gap: 0.75rem;
+  gap: .75rem;
   min-width: 0;
 }
-
 .axium-chat-avatar {
   width: 44px;
   height: 44px;
-
   display: grid;
   place-items: center;
-
   border: 1px solid var(--color-primary);
   border-radius: 50%;
-
-  background: color-mix(
-    in srgb,
-    var(--color-primary) 12%,
-    transparent
-  );
-
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
   color: var(--color-primary);
-
   flex-shrink: 0;
   font-size: 1.3rem;
 }
-
 .axium-chat-head h2 {
   color: var(--color-primary);
-
   font-size: 1.15rem;
   font-weight: 750;
   line-height: 1.25;
-
-  margin: 0 0 0.2rem;
+  margin: 0 0 .2rem;
   text-align: left;
 }
-
 .axium-chat-head p {
-  font-size: 0.74rem;
+  font-size: .74rem;
   color: var(--color-light-text);
-
   margin: 0;
   text-align: left;
 }
-
-.axium-chat-head-actions {
-  display: flex;
-  gap: 0.15rem;
-}
-
+.axium-chat-head-actions { display: flex; gap: .15rem; }
 .axium-chat-head-actions button {
   width: 44px;
   height: 44px;
-
   display: grid;
   place-items: center;
-
   background: transparent;
   color: var(--color-light-text);
-
   border-radius: 50%;
   font-size: 1.12rem;
 }
-
-.axium-chat-head-actions button:last-child {
-  font-size: 1.45rem;
-}
-
-
-/* ========================================
-   CONVERSATION AND FAQ TABS
-======================================== */
-
+.axium-chat-head-actions button:last-child { font-size: 1.45rem; }
 .axium-chat-tabs {
   flex-shrink: 0;
-
   display: grid;
   grid-template-columns: 1fr 1fr;
-
   background: var(--color-white, #fff);
-
   border-bottom: 1px solid var(--chat-border);
-
-  padding: 0 0.8rem;
+  padding: 0 .8rem;
 }
-
 .axium-chat-tabs button {
   min-height: 46px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
-  gap: 0.45rem;
-
+  gap: .45rem;
   background: transparent;
   color: var(--chat-muted);
-
-  font-size: 0.82rem;
+  font-size: .82rem;
   font-weight: 600;
-
   border-bottom: 2px solid transparent;
 }
-
 .axium-chat-tabs button.active {
   color: var(--color-background);
   border-bottom-color: var(--color-primary);
 }
-
-.axium-chat-tabs button.active svg {
-  color: var(--color-primary);
-}
-
-
-/* ========================================
-   CONVERSATION HISTORY
-======================================== */
-
+.axium-chat-tabs button.active svg { color: var(--color-primary); }
 .axium-chat-history {
   flex: 1 1 auto;
-
   min-height: 0;
-
   overflow-y: auto;
   overflow-x: hidden;
-
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   touch-action: pan-y;
-
   scrollbar-width: thin;
   scrollbar-color: var(--color-primary) transparent;
-
   padding: 1rem;
-
-  background: var(
-    --color-tone-f7f7f7,
-    var(--color-light-text)
-  );
+  background: var(--color-tone-f7f7f7, var(--color-light-text));
 }
-
 .axium-chat-message {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-
   margin-bottom: 1rem;
-  gap: 0.3rem;
+  gap: .3rem;
 }
-
-.axium-chat-message-user {
-  align-items: flex-end;
-}
-
+.axium-chat-message-user { align-items: flex-end; }
 .axium-chat-message-label {
-  padding: 0 0.25rem;
-
+  padding: 0 .25rem;
   color: var(--chat-muted);
-
-  font-size: 0.68rem;
+  font-size: .68rem;
   font-weight: 700;
 }
-
-.axium-chat-reply,
-.axium-chat-user {
+.axium-chat-reply, .axium-chat-user {
   max-width: 94%;
-
-  padding: 0.8rem 0.9rem;
-
-  border-radius: 0.85rem;
-
-  font-size: 0.89rem;
+  padding: .8rem .9rem;
+  border-radius: .85rem;
+  font-size: .89rem;
   line-height: 1.65;
-
   overflow-wrap: anywhere;
   text-align: left;
-
   margin: 0;
 }
-
 .axium-chat-reply {
   background: var(--color-white, #fff);
-
   border: 1px solid var(--chat-border);
-  border-top-left-radius: 0.25rem;
-
+  border-top-left-radius: .25rem;
   color: var(--color-background);
 }
+.axium-chat-reply p { margin: 0; text-align: left; }
 
-.axium-chat-reply p {
-  margin: 0;
-  text-align: left;
-}
-
-.axium-chat-user {
-  background: var(--chat-gold-soft);
-
-  border: 1px solid
-    color-mix(
-      in srgb,
-      var(--color-primary) 35%,
-      transparent
-    );
-
-  border-top-right-radius: 0.25rem;
-
-  color: var(--color-background);
-}
-
-
-/* ========================================
-   NEW THREE-DOT TYPING ANIMATION
-======================================== */
-
+/* Brief animated response indicator */
 .axium-chat-typing {
   display: inline-flex;
   align-items: center;
-
   gap: 5px;
-
   min-height: 43px;
   padding: 12px 15px;
 }
@@ -417,16 +209,9 @@
 .axium-chat-typing span {
   width: 7px;
   height: 7px;
-
   border-radius: 50%;
-
   background: var(--color-primary);
-
-  animation:
-    axium-chat-typing-dot
-    0.9s
-    ease-in-out
-    infinite;
+  animation: axium-chat-typing-dot 0.9s ease-in-out infinite;
 }
 
 .axium-chat-typing span:nth-child(2) {
@@ -438,9 +223,7 @@
 }
 
 @keyframes axium-chat-typing-dot {
-  0%,
-  60%,
-  100% {
+  0%, 60%, 100% {
     transform: translateY(0);
     opacity: 0.5;
   }
@@ -451,443 +234,240 @@
   }
 }
 
-
-/* ========================================
-   ANSWER LINKS
-======================================== */
-
-.axium-chat-source,
-.axium-chat-inline-cta {
-  display: flex;
-  align-items: center;
-
-  gap: 0.4rem;
-
-  margin-top: 0.7rem;
-  padding-top: 0.6rem;
-
-  border-top: 1px solid var(--chat-border);
-
-  color: var(--color-background);
-
-  font-size: 0.75rem;
-  font-weight: 600;
-
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.axium-chat-source svg,
-.axium-chat-inline-cta svg {
-  flex-shrink: 0;
-  color: var(--color-primary);
-}
-
-
-/* ========================================
-   POPULAR QUESTIONS
-======================================== */
-
-.axium-chat-start > p {
-  color: var(--color-background);
-
-  font-weight: 700;
-  font-size: 0.82rem;
-
-  margin-bottom: 0.6rem;
-}
-
-.axium-chat-faq-list {
-  display: grid;
-  gap: 0.45rem;
-}
-
-.axium-chat-faq-list button {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 0.6rem;
-
-  min-height: 44px;
-  width: 100%;
-
-  padding: 0.65rem 0.8rem;
-
-  background: var(--color-white, #fff);
-  color: var(--color-background);
-
-  border: 1px solid var(--chat-border);
-  border-radius: var(--border-radius-3);
-
-  font-size: 0.84rem;
-  text-align: left;
-
-  transition:
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
 .axium-chat-faq-list button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-.axium-chat-faq-list button svg {
-  flex-shrink: 0;
-  color: var(--color-primary);
+.axium-chat-user {
+  background: var(--chat-gold-soft);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  border-top-right-radius: .25rem;
+  color: var(--color-background);
 }
-
-.axium-chat-browse,
-.axium-chat-return {
+.axium-chat-source, .axium-chat-inline-cta {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin-top: .7rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--chat-border);
+  color: var(--color-primary);
+  font-size: .75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 200ms ease;
+}
+.axium-chat-source svg, .axium-chat-inline-cta svg {
+  flex-shrink: 0;
+  color: currentColor;
+}
+@media (hover: hover) and (pointer: fine) {
+  .axium-chat-source:hover, .axium-chat-inline-cta:hover {
+    color: color-mix(in srgb, var(--color-primary) 85%, var(--color-background));
+  }
+}
+.axium-chat-source:focus-visible, .axium-chat-inline-cta:focus-visible {
+  color: color-mix(in srgb, var(--color-primary) 85%, var(--color-background));
+}
+.axium-chat-source:active, .axium-chat-inline-cta:active {
+  color: color-mix(in srgb, var(--color-primary) 70%, var(--color-background));
+}
+.axium-chat-start > p {
+  color: var(--color-background);
+  font-weight: 700;
+  font-size: .82rem;
+  margin-bottom: .6rem;
+}
+.axium-chat-faq-list { display: grid; gap: .45rem; }
+.axium-chat-faq-list button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  min-height: 44px;
+  width: 100%;
+  padding: .65rem .8rem;
+  background: var(--color-white, #fff);
+  color: var(--color-background);
+  border: 1px solid var(--chat-border);
+  border-radius: var(--border-radius-3);
+  font-size: .84rem;
+  text-align: left;
+  transition: border-color .2s ease, background .2s ease;
+}
+.axium-chat-faq-list button svg { flex-shrink: 0; color: var(--color-primary); }
+.axium-chat-browse, .axium-chat-return {
   display: flex;
   align-items: center;
   justify-content: center;
-
-  gap: 0.5rem;
-
+  gap: .5rem;
   min-height: 44px;
   width: 100%;
-
-  margin-top: 0.75rem;
-
+  margin-top: .75rem;
   background: transparent;
   color: var(--color-background);
-
-  font-size: 0.82rem;
+  font-size: .82rem;
   font-weight: 700;
 }
-
-.axium-chat-browse svg,
-.axium-chat-return svg {
-  color: var(--color-primary);
-}
-
-
-/* ========================================
-   FAQ SEARCH AND CATEGORIES
-======================================== */
-
+.axium-chat-browse svg, .axium-chat-return svg { color: var(--color-primary); }
 .axium-chat-search {
   display: flex;
   align-items: center;
-
-  gap: 0.6rem;
-
-  padding: 0.6rem 0.8rem;
-
+  gap: .6rem;
+  padding: .6rem .8rem;
   background: var(--color-white, #fff);
-
   border: 1px solid var(--chat-border);
   border-radius: var(--border-radius-3);
-
   color: var(--chat-muted);
 }
-
 .axium-chat-search input {
   min-width: 0;
   width: 100%;
   min-height: 30px;
-
   background: transparent;
   color: var(--color-background);
-
   font-size: 16px;
 }
-
 .axium-chat-categories {
   display: flex;
   flex-wrap: wrap;
-
-  gap: 0.4rem;
-  margin: 0.8rem 0;
+  gap: .4rem;
+  margin: .8rem 0;
 }
-
 .axium-chat-categories button {
   min-height: 38px;
-
-  padding: 0.35rem 0.65rem;
-
+  padding: .35rem .65rem;
   background: var(--color-white, #fff);
   color: var(--color-background);
-
   border: 1px solid var(--chat-border);
   border-radius: 999px;
-
-  font-size: 0.72rem;
+  font-size: .72rem;
   font-weight: 600;
 }
-
 .axium-chat-categories button.active {
   background: var(--chat-gold-soft);
   border-color: var(--color-primary);
 }
-
-.axium-chat-count,
-.axium-chat-empty {
-  margin: 0.5rem 0;
-
+.axium-chat-count, .axium-chat-empty {
+  margin: .5rem 0;
   color: var(--chat-muted);
-  font-size: 0.78rem;
+  font-size: .78rem;
 }
-
-
-/* ========================================
-   MESSAGE INPUT AREA
-======================================== */
-
 .axium-chat-bottom {
   flex-shrink: 0;
-
   background: var(--color-white, #fff);
-
   border-top: 1px solid var(--chat-border);
-
-  padding: 0.75rem 0.9rem 0.85rem;
+  padding: .75rem .9rem .85rem;
 }
-
 .axium-chat-form {
   display: flex;
-  gap: 0.45rem;
+  gap: .45rem;
 }
-
 .axium-chat-form input {
   flex: 1;
-
   min-width: 0;
   height: 46px;
-
-  padding: 0.65rem 0.8rem;
-
+  padding: .65rem .8rem;
   border: 1px solid var(--chat-border);
   border-radius: var(--border-radius-3);
-
   background: var(--color-white, #fff);
-
   color: var(--color-background);
-
   font-size: 16px;
 }
-
 .axium-chat-form input:focus {
   border-color: var(--color-primary);
   outline: 1px solid var(--color-primary);
 }
-
 .axium-chat-form button {
   width: 46px;
   height: 46px;
-
   flex-shrink: 0;
-
   display: grid;
   place-items: center;
-
   border-radius: var(--border-radius-3);
-
   background: var(--color-primary);
   color: var(--color-background);
-
   font-size: 1.2rem;
 }
-
-.axium-chat-form button:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-
-/* ========================================
-   ASSISTANT DISCLAIMER
-======================================== */
-
+.axium-chat-form button:disabled { opacity: .45; cursor: default; }
 .axium-chat-disclaimer {
-  font-size: 0.67rem;
+  font-size: .67rem;
   line-height: 1.35;
-
   color: var(--chat-muted);
-
-  margin: 0.55rem 0 0.7rem;
-
+  margin: .55rem 0 .7rem;
   text-align: left;
 }
-
-
-/* ========================================
-   CONTACT BUTTONS
-======================================== */
-
 .axium-chat-contact-row {
   display: flex;
-  gap: 0.5rem;
+  gap: .5rem;
 }
-
 .axium-chat-contact-row > a {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-
-  gap: 0.55rem;
-
+  gap: .55rem;
   min-height: 44px;
   min-width: 44px;
-
   border: 1px solid var(--chat-border);
   border-radius: var(--border-radius-3);
-
   color: var(--color-background);
   background: transparent;
-
   font-size: 1.1rem;
   text-decoration: none;
 }
-
 .axium-chat-contact-row > .axium-chat-contact {
   flex: 1;
-
   border-color: var(--color-primary);
   background: var(--color-primary);
-
-  font-size: 0.85rem;
+  font-size: .85rem;
   font-weight: 750;
-
-  padding: 0.6rem 0.8rem;
+  padding: .6rem .8rem;
 }
-
-
-/* ========================================
-   DESKTOP HOVER EFFECTS
-======================================== */
-
 @media (hover: hover) and (pointer: fine) {
-  .axium-chat-launcher:hover {
-    transform: translateY(-3px);
-  }
-
+  .axium-chat-launcher:hover { transform: translateY(-3px); }
   .axium-chat-head-actions button:hover {
-    background: color-mix(
-      in srgb,
-      var(--color-light-text) 12%,
-      transparent
-    );
+    background: color-mix(in srgb, var(--color-light-text) 12%, transparent);
   }
-
   .axium-chat-faq-list button:hover,
   .axium-chat-contact-row > a:hover {
     border-color: var(--color-primary);
     background: var(--chat-gold-soft);
   }
 }
-
-
-/* ========================================
-   MOBILE RESPONSIVENESS
-======================================== */
-
 @media (max-width: 600px) {
   .axium-chat-panel {
     inset: 0;
     margin: auto;
-
     width: 94vw;
-
     height: 88vh;
     height: 88dvh;
-
-    max-height: calc(
-      100dvh -
-      env(safe-area-inset-top) -
-      env(safe-area-inset-bottom) -
-      12px
-    );
-
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 12px);
     border-radius: var(--border-radius-2);
   }
-
-  .axium-chat-head {
-    padding: 0.85rem 0.75rem;
-  }
-
-  .axium-chat-brand {
-    gap: 0.5rem;
-  }
-
-  .axium-chat-avatar {
-    width: 38px;
-    height: 38px;
-    font-size: 1.1rem;
-  }
-
-  .axium-chat-head h2 {
-    font-size: 1rem;
-  }
-
-  .axium-chat-head p {
-    font-size: 0.66rem;
-  }
-
-  .axium-chat-head-actions {
-    gap: 0;
-  }
-
-  .axium-chat-history {
-    padding: 0.8rem;
-  }
-
-  .axium-chat-reply,
-  .axium-chat-user {
-    font-size: 0.875rem;
-  }
-
-  .axium-chat-bottom {
-    padding: 0.65rem 0.75rem 0.75rem;
-  }
+  .axium-chat-head { padding: .85rem .75rem; }
+  .axium-chat-brand { gap: .5rem; }
+  .axium-chat-avatar { width: 38px; height: 38px; font-size: 1.1rem; }
+  .axium-chat-head h2 { font-size: 1rem; }
+  .axium-chat-head p { font-size: .66rem; }
+  .axium-chat-head-actions { gap: 0; }
+  .axium-chat-history { padding: .8rem; }
+  .axium-chat-reply, .axium-chat-user { font-size: .875rem; }
+  .axium-chat-bottom { padding: .65rem .75rem .75rem; }
 }
-
-
-/* ========================================
-   VERY SMALL PHONES
-======================================== */
-
 @media (max-width: 360px) {
-  .axium-chat-avatar {
-    display: none;
-  }
-
-  .axium-chat-head {
-    gap: 0.25rem;
-  }
+  .axium-chat-avatar { display: none; }
+  .axium-chat-head { gap: .25rem; }
 }
-
-
-/* ========================================
-   LANDSCAPE MODE
-======================================== */
-
 @media (max-height: 440px) {
-  .axium-chat-panel {
-    height: 96dvh;
-  }
-
-  .axium-chat-head {
-    padding-top: 0.35rem;
-    padding-bottom: 0.35rem;
-  }
-
-  .axium-chat-bottom {
-    padding-top: 0.4rem;
-    padding-bottom: 0.4rem;
-  }
+  .axium-chat-panel { height: 96dvh; }
+  .axium-chat-head { padding-top: .35rem; padding-bottom: .35rem; }
+  .axium-chat-bottom { padding-top: .4rem; padding-bottom: .4rem; }
 }
-
-
-/* ========================================
-   ACCESSIBILITY
-======================================== */
-
 @media (prefers-reduced-motion: reduce) {
-  .axium-chat *,
-  .axium-chat-panel[open] {
+  .axium-chat *, .axium-chat-panel[open] {
     animation: none !important;
     transition: none !important;
   }

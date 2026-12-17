@@ -158,7 +158,7 @@ const Portfolio = () => {
                     >
                       <img
                         src={project.image}
-                        alt={`Illustrative example: ${project.title}`}
+                        alt={`example: ${project.title}`}
                         loading="lazy"
                       />
 
@@ -173,7 +173,7 @@ const Portfolio = () => {
 
                         <div className="project-info">
                           <h3>{project.title}</h3>
-                          <p>{project.type} · Illustration</p>
+                          <p>{project.type} </p>
                         </div>
 
                       </div>

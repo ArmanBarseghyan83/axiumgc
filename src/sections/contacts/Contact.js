@@ -7,8 +7,10 @@ import {
   FiArrowRight,
   FiArrowDown,
   FiPhone,
+  FiArrowUp,
 } from 'react-icons/fi';
 
+import Logo from '../../assets/logo6.PNG';
 import './contact.css';
 
 const Contact = () => {
@@ -316,7 +318,8 @@ const Contact = () => {
 
                 <p className="contact-form-note">
                   We use the information you provide to respond to your project
-                  inquiry. Please do not include sensitive personal information.
+                  inquiry. Please do not include sensitive personal information.{' '}
+                  <a href="./privacy.html">Privacy Policy</a>.
                 </p>
               </div>
             </form>
@@ -326,10 +329,64 @@ const Contact = () => {
 
       {/* WEBSITE FOOTER */}
 
-      <footer className="contact-footer">
-        <p>© {currentYear} AXIUM General Contracting. All rights reserved.</p>
+      <footer className="contact-footer" aria-label="Site footer">
+        <div className="contact-footer-inner">
+          <div className="contact-footer-grid">
+            <div className="contact-footer-brand">
+              <a href="#home" className="contact-footer-logo">
+                <img src={Logo} alt="AXIUM General Contracting" />
+              </a>
+              <p>
+                Residential and commercial construction, with a focus on
+                careful planning, quality workmanship, and clear communication.
+              </p>
+            </div>
 
-        <a href="#home">Back to Top ↑</a>
+            <nav className="contact-footer-nav" aria-label="Footer navigation">
+              <h3>Explore AXIUM</h3>
+              <ul className="contact-footer-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Our Process</a></li>
+                <li><a href="#projects">Project Gallery</a></li>
+                <li><a href="#testimonials">What Sets Us Apart</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </nav>
+
+            <div className="contact-footer-connect">
+              <h3>Get in Touch</h3>
+              <ul className="contact-footer-contact">
+                <li>
+                  <FiPhone aria-hidden="true" />
+                  <a href="tel:+18182387558">(818) 238-7558</a>
+                </li>
+                <li>
+                  <FiMail aria-hidden="true" />
+                  <a href="mailto:axiumgc@gmail.com">axiumgc@gmail.com</a>
+                </li>
+                <li>
+                  <FiMapPin aria-hidden="true" />
+                  <span>Greater Los Angeles, CA</span>
+                </li>
+              </ul>
+              <a href="#contact-quote-form" className="contact-footer-quote">
+                Request a Quote <FiArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          <div className="contact-footer-bottom">
+            <p>© {currentYear} AXIUM General Contracting. All rights reserved.</p>
+            <div className="contact-footer-legal">
+              <a href="./privacy.html">Privacy Policy</a>
+              <a href="#home" className="contact-footer-top">
+                Back to Top <FiArrowUp aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
       </footer>
     </section>
   );

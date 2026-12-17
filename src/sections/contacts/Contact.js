@@ -44,14 +44,11 @@ const Contact = () => {
 
   return (
     <section id="contact">
-
       {/* HERO AND CONTACT INFORMATION */}
 
       <div className="contact-main">
         <div className="contact-hero">
-          <div className="contact-label">
-            CONTACT AXIUM
-          </div>
+          <div className="contact-label">CONTACT AXIUM</div>
 
           <h2 data-aos="fade-in">
             Let's Build
@@ -59,9 +56,9 @@ const Contact = () => {
           </h2>
 
           <p>
-            Have a project in mind? Reach out for a consultation and a detailed
-            quote. We work with homeowners, property owners, and businesses
-            throughout Los Angeles.
+            Have a project in mind? Tell us what you're planning. We work with
+            homeowners, property owners, and businesses across Greater Los
+            Angeles to discuss project scope and estimate requirements.
           </p>
 
           {/* SCROLL TO QUOTE FORM BUTTON */}
@@ -80,11 +77,9 @@ const Contact = () => {
         </div>
 
         <div className="contact-container">
-
           {/* CONTACT INFORMATION */}
 
           <div className="contact-info">
-
             <div className="contact-info-item">
               <div className="contact-info-icon">
                 <FiPhone />
@@ -93,9 +88,7 @@ const Contact = () => {
               <div>
                 <h3>Call Us</h3>
 
-                <a href="tel:+18182387558">
-                  (818) 238-7558
-                </a>
+                <a href="tel:+18182387558">(818) 238-7558</a>
               </div>
             </div>
 
@@ -107,9 +100,7 @@ const Contact = () => {
               <div>
                 <h3>Email Us</h3>
 
-                <a href="mailto:axiumgc@gmail.com">
-                  axiumgc@gmail.com
-                </a>
+                <a href="mailto:axiumgc@gmail.com">axiumgc@gmail.com</a>
               </div>
             </div>
 
@@ -165,10 +156,10 @@ const Contact = () => {
             data-aos="fade-left"
             style={{ scrollMarginTop: '100px' }}
           >
-            <h3>Send Us a Message</h3>
+            <h3>Tell Us About Your Project</h3>
 
             <p className="contact-form-description">
-              Tell us about your project and we'll be in touch.
+              Share a few details about your project, and we'll follow up to discuss the next steps.
             </p>
 
             <form
@@ -177,7 +168,6 @@ const Contact = () => {
               method="POST"
               onSubmit={handleSubmit}
             >
-
               {/* FORM SETTINGS */}
 
               <input
@@ -189,9 +179,7 @@ const Contact = () => {
               {/* CUSTOMER NAME */}
 
               <div className="contact-field">
-                <label htmlFor="contact-name">
-                  Full Name *
-                </label>
+                <label htmlFor="contact-name">Full Name *</label>
 
                 <input
                   id="contact-name"
@@ -206,9 +194,7 @@ const Contact = () => {
               {/* PHONE NUMBER */}
 
               <div className="contact-field">
-                <label htmlFor="contact-phone">
-                  Phone Number *
-                </label>
+                <label htmlFor="contact-phone">Phone Number *</label>
 
                 <input
                   id="contact-phone"
@@ -223,9 +209,7 @@ const Contact = () => {
               {/* EMAIL ADDRESS */}
 
               <div className="contact-field">
-                <label htmlFor="contact-email">
-                  Email Address *
-                </label>
+                <label htmlFor="contact-email">Email Address *</label>
 
                 <input
                   id="contact-email"
@@ -240,9 +224,7 @@ const Contact = () => {
               {/* PROJECT TYPE */}
 
               <div className="contact-field">
-                <label htmlFor="contact-project">
-                  Project Type *
-                </label>
+                <label htmlFor="contact-project">Project Type *</label>
 
                 <select
                   id="contact-project"
@@ -254,25 +236,15 @@ const Contact = () => {
                     Select project type
                   </option>
 
-                  <option value="New Construction">
-                    New Construction
-                  </option>
+                  <option value="New Construction">New Construction</option>
 
-                  <option value="Home Addition">
-                    Home Addition
-                  </option>
+                  <option value="Home Addition">Home Addition</option>
 
-                  <option value="ADU or JADU">
-                    ADU / JADU Construction
-                  </option>
+                  <option value="ADU or JADU">ADU / JADU Construction</option>
 
-                  <option value="Home Remodeling">
-                    Home Remodeling
-                  </option>
+                  <option value="Home Remodeling">Home Remodeling</option>
 
-                  <option value="Kitchen Remodeling">
-                    Kitchen Remodeling
-                  </option>
+                  <option value="Kitchen Remodeling">Kitchen Remodeling</option>
 
                   <option value="Bathroom Remodeling">
                     Bathroom Remodeling
@@ -282,18 +254,14 @@ const Contact = () => {
                     Commercial Construction
                   </option>
 
-                  <option value="Other">
-                    Other
-                  </option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
 
               {/* PROJECT DETAILS */}
 
               <div className="contact-field contact-field-full">
-                <label htmlFor="contact-message">
-                  Project Details *
-                </label>
+                <label htmlFor="contact-message">Project Details *</label>
 
                 <textarea
                   id="contact-message"
@@ -313,9 +281,7 @@ const Contact = () => {
                   className="contact-submit"
                   disabled={status === 'sending'}
                 >
-                  {status === 'sending'
-                    ? 'Sending...'
-                    : 'Request a Quote'}
+                  {status === 'sending' ? 'Sending...' : 'Request a Quote'}
 
                   <FiArrowRight />
                 </button>
@@ -351,9 +317,7 @@ const Contact = () => {
       {/* WEBSITE FOOTER */}
 
       <footer className="contact-footer">
-        <p>
-          © {currentYear} AXIUM General Contracting. All rights reserved.
-        </p>
+        <p>© {currentYear} AXIUM General Contracting. All rights reserved.</p>
 
         <a href="#home">Back to Top ↑</a>
       </footer>

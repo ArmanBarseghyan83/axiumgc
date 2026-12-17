@@ -778,7 +778,7 @@ const normalize = text =>
 
 const fallback = {
   answer:
-    'I can help with general construction questions, but our team is best placed to answer your specific question. Please contact AXIUM for a project-specific response.',
+    "I don't have a specific answer to that question. For guidance tailored to your project, please contact the AXIUM team.",
 
   contact: true
 };

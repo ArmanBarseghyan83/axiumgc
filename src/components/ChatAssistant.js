@@ -34,7 +34,7 @@ export { getAnswer } from './chatKnowledge';
 const REPLY_DELAY = 2000;
 
 const WELCOME =
-  'Welcome to AXIUM. How can we help with your construction project? Ask a question or explore a topic below.';
+  'Welcome to AXIUM. Have a question about construction, remodeling, or planning your project? Ask a question or browse our frequently asked questions.';
 
 export default function ChatAssistant() {
   const [open, setOpen] = useState(false);
@@ -591,8 +591,7 @@ export default function ChatAssistant() {
               </form>
 
               <p className="axium-chat-disclaimer">
-                Automated FAQ guidance, not a live AI or
-                professional site assessment.
+                Automated FAQ assistant. General information only; not a site assessment, estimate, or professional advice.
               </p>
 
               <div className="axium-chat-contact-row">

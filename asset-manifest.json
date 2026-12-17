@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.516f7b30.css",
-    "main.js": "/static/js/main.8e7b1aa8.js",
+    "main.js": "/static/js/main.905c007a.js",
     "static/media/project-foundation.png": "/static/media/project-foundation.07811740eea00fb0bff2.png",
     "static/media/service-adu.png": "/static/media/service-adu.9356b7ee87877bfb098d.png",
     "static/media/project-construction.png": "/static/media/project-construction.d66f0457622cdf472e0a.png",
@@ -19,13 +19,27 @@
     "static/media/service-remodeling.png": "/static/media/service-remodeling.63283d064af7390a19e1.png",
     "static/media/about-team.png": "/static/media/about-team.0e0c5564843af4773594.png",
     "static/media/logo6.PNG": "/static/media/logo6.8e919ecaeb61868fbdd1.PNG",
+    "static/media/project-adu-detached-modern.webp": "/static/media/project-adu-detached-modern.b5663d984a3e0412c3b1.webp",
+    "static/media/project-new-modern-farmhouse.webp": "/static/media/project-new-modern-farmhouse.cf770445b633fa20bc43.webp",
+    "static/media/project-addition-second-story.webp": "/static/media/project-addition-second-story.ff2ad9b2827a6f504699.webp",
+    "static/media/project-remodel-exterior.webp": "/static/media/project-remodel-exterior.ae174bfb54ba970e7a13.webp",
+    "static/media/project-addition-family-room.webp": "/static/media/project-addition-family-room.1b020259e3cefc4fd3ed.webp",
+    "static/media/project-adu-garage-conversion.webp": "/static/media/project-adu-garage-conversion.ceb7e5de3008261a6b24.webp",
+    "static/media/project-new-hillside-home.webp": "/static/media/project-new-hillside-home.b1350625800c260e96fb.webp",
+    "static/media/project-remodel-living-room.webp": "/static/media/project-remodel-living-room.3eb448a8acaba6e5585f.webp",
+    "static/media/project-commercial-office.webp": "/static/media/project-commercial-office.8ca09fa835cb2469a99b.webp",
+    "static/media/project-commercial-medical.webp": "/static/media/project-commercial-medical.4dd825d3fda3cd6a86ac.webp",
+    "static/media/project-remodel-bathroom.webp": "/static/media/project-remodel-bathroom.703a4c91469cc83fa108.webp",
+    "static/media/project-commercial-cafe.webp": "/static/media/project-commercial-cafe.7535adf0cfa75a03bd79.webp",
+    "static/media/project-remodel-staircase.webp": "/static/media/project-remodel-staircase.90fc8c1f58437caceec0.webp",
+    "static/media/project-commercial-retail.webp": "/static/media/project-commercial-retail.de2ee9d77d50ef7b4e3d.webp",
     "static/media/about-blueprint.webp": "/static/media/about-blueprint.262d14cdffa01234dc5b.webp",
     "index.html": "/index.html",
     "main.516f7b30.css.map": "/static/css/main.516f7b30.css.map",
-    "main.8e7b1aa8.js.map": "/static/js/main.8e7b1aa8.js.map"
+    "main.905c007a.js.map": "/static/js/main.905c007a.js.map"
   },
   "entrypoints": [
     "static/css/main.516f7b30.css",
-    "static/js/main.8e7b1aa8.js"
+    "static/js/main.905c007a.js"
   ]
 }

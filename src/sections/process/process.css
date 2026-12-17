@@ -1,0 +1,243 @@
+/* AXIUM — OUR PROCESS */
+
+#process {
+    width: 100%;
+    margin: 0;
+    padding: 4rem 6% 4.2rem;
+    background: var(--color-white);
+    color: var(--color-background);
+    font-family: inherit;
+    scroll-margin-top: 5rem;
+}
+
+#process .process-inner {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+}
+
+#process .process-heading {
+    max-width: 780px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+}
+
+#process .process-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-bottom: 0.8rem;
+    color: var(--color-primary);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+#process .process-label::before,
+#process .process-label::after {
+    content: "";
+    width: 2rem;
+    height: 1px;
+    background: var(--color-primary);
+}
+
+#process .process-heading h2 {
+    margin: 0 0 0.75rem;
+    color: var(--color-background);
+    font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+}
+
+#process .process-heading h2 span {
+    color: var(--color-primary);
+}
+
+#process .process-heading p {
+    margin: 0;
+    color: var(--color-tone-46505e);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* FOUR STEPS */
+
+#process .process-steps {
+    --step-size: 62px;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Connect the center of the first and last markers. */
+#process .process-steps::before {
+    content: "";
+    position: absolute;
+    top: calc(var(--step-size) / 2);
+    left: calc((100% - 4.2rem) / 8);
+    right: calc((100% - 4.2rem) / 8);
+    height: 1px;
+    background: var(--color-primary);
+    pointer-events: none;
+}
+
+#process .process-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    min-width: 0;
+    text-align: center;
+}
+
+#process .process-number {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--step-size);
+    height: var(--step-size);
+    border: 1px solid var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-primary);
+    box-shadow: 0 0 0 7px var(--color-white);
+    color: var(--color-background);
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+#process .process-step-content {
+    flex: 1;
+    width: 100%;
+    padding: 0 0.35rem;
+}
+
+#process .process-step h3 {
+    margin: 0 0 0.65rem;
+    color: var(--color-background);
+    font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+#process .process-step p {
+    margin: 0;
+    color: var(--color-tone-46505e);
+    font-size: 0.91rem;
+    font-weight: 400;
+    line-height: 1.75;
+}
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+    #process {
+        padding: 3.3rem 6%;
+    }
+
+    #process .process-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 2rem;
+        row-gap: 2rem;
+    }
+
+    #process .process-steps::before {
+        display: none;
+    }
+
+    #process .process-step-content {
+        max-width: 380px;
+    }
+}
+
+/* MOBILE — VERTICAL TIMELINE */
+
+@media (max-width: 640px) {
+    #process {
+        padding: 2.8rem 6% 3rem;
+    }
+
+    #process .process-heading {
+        margin-bottom: 1.9rem;
+    }
+
+    #process .process-heading p {
+        font-size: 0.9rem;
+    }
+
+    #process .process-steps {
+        --step-size: 48px;
+        --step-gap: 1.5rem;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--step-gap);
+    }
+
+    #process .process-step {
+        display: grid;
+        grid-template-columns: var(--step-size) minmax(0, 1fr);
+        align-items: start;
+        gap: 1.05rem;
+        text-align: left;
+    }
+
+    /* Each segment connects to the next step, regardless of text height. */
+    #process .process-step:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        top: calc(var(--step-size) / 2);
+        bottom: calc(-1 * (var(--step-gap) + var(--step-size) / 2));
+        left: calc(var(--step-size) / 2);
+        width: 1px;
+        background: var(--color-primary);
+        pointer-events: none;
+    }
+
+    #process .process-number {
+        font-size: 1.1rem;
+        box-shadow: 0 0 0 5px var(--color-white);
+    }
+
+    #process .process-step-content {
+        max-width: none;
+        padding: 0.1rem 0 0;
+    }
+
+    #process .process-step h3 {
+        margin-bottom: 0.4rem;
+        font-size: 1.05rem;
+    }
+
+    #process .process-step p {
+        font-size: 0.86rem;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 360px) {
+    #process .process-steps {
+        --step-size: 42px;
+    }
+
+    #process .process-step {
+        gap: 0.85rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #process [data-aos] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}

@@ -6,6 +6,7 @@ import Services from "./sections/services/Services";
 import Contact from "./sections/contacts/Contact";
 import Testimonials from "./sections/testimonials/Testimonials";
 import Portfolio from "./sections/projects/Portfolio";
+import Process from "./sections/process/Process";
 import { useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -26,6 +27,7 @@ const App = () => {
       <About />
       <Testimonials />
       <Services />
+      <Process />
       <Portfolio />
       <Contact />
       <ChatAssistant />

@@ -1,82 +1,88 @@
-import React, { useRef, useState } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation, Pagination, A11y } from 'swiper/modules';
+import React, { useRef, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
 
-import { FaStar, FaQuoteLeft } from 'react-icons/fa';
-import { FiPause, FiPlay } from 'react-icons/fi';
+import {
+  Autoplay,
+  Navigation,
+  Pagination,
+  A11y,
+  Keyboard,
+} from "swiper/modules";
 
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
+import {
+  FiCheckCircle,
+  FiMessageCircle,
+  FiClipboard,
+  FiFileText,
+  FiShield,
+  FiPlay,
+  FiPause,
+} from "react-icons/fi";
 
-import './testimonials.css';
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
-const testimonials = [
+import "./testimonials.css";
+
+const commitments = [
   {
     id: 1,
-    name: 'Michael R.',
-    initials: 'MR',
-    location: 'Sherman Oaks, CA',
-    project: 'Home Remodeling',
-    review:
-      'Excellent communication and attention to detail throughout the entire remodeling process. The team was professional and reliable.',
-    rating: 5,
+    Icon: FiCheckCircle,
+    title: "Quality Workmanship",
+    description:
+      "We focus on careful material selection, precise construction details, and workmanship aligned with approved plans.",
   },
   {
     id: 2,
-    name: 'Sarah M.',
-    initials: 'SM',
-    location: 'Glendale, CA',
-    project: 'Kitchen Renovation',
-    review:
-      'Professional, reliable, and dedicated to quality. The entire process was smooth from start to finish.',
-    rating: 5,
+    Icon: FiMessageCircle,
+    title: "Clear Communication",
+    description:
+      "We aim to keep clients informed about project progress, important decisions, and changes throughout construction.",
   },
   {
     id: 3,
-    name: 'David L.',
-    initials: 'DL',
-    location: 'Los Angeles, CA',
-    project: 'Residential Construction',
-    review:
-      "The team demonstrated exceptional craftsmanship and professionalism. We couldn't be happier with the results.",
-    rating: 5,
+    Icon: FiClipboard,
+    title: "Professional Project Coordination",
+    description:
+      "We approach each project with organized planning, thoughtful scheduling, and coordination of materials and trades.",
   },
   {
     id: 4,
-    name: 'Jessica A.',
-    initials: 'JA',
-    location: 'Pasadena, CA',
-    project: 'ADU Construction',
-    review:
-      'A wonderful experience from the initial consultation to the final walkthrough. Everything was handled with care.',
-    rating: 5,
+    Icon: FiFileText,
+    title: "Integrity & Transparency",
+    description:
+      "We emphasize clear expectations, transparent proposals, and written communication about changes to the agreed scope.",
   },
   {
     id: 5,
-    name: 'Robert K.',
-    initials: 'RK',
-    location: 'Burbank, CA',
-    project: 'Home Addition',
-    review:
-      'Great attention to detail, clear communication, and quality workmanship throughout the project.',
-    rating: 5,
+    Icon: FiShield,
+    title: "Safety & Responsibility",
+    description:
+      "We prioritize responsible site practices, respect for your property, and attention to applicable construction requirements.",
   },
 ];
 
 const Testimonials = () => {
   const swiperRef = useRef(null);
 
-  const [isPaused, setIsPaused] = useState(
+  const [reduceMotion] = useState(
     () =>
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches
   );
+
+  const [isPaused, setIsPaused] = useState(reduceMotion);
 
   const toggleAutoplay = () => {
     const swiper = swiperRef.current;
 
-    if (!swiper || swiper.destroyed) return;
+    if (!swiper || swiper.destroyed || !swiper.autoplay) {
+      return;
+    }
 
     if (isPaused) {
       swiper.autoplay.start();
@@ -88,43 +94,68 @@ const Testimonials = () => {
   };
 
   return (
-    <section id="testimonials" className="axium-testimonials">
+    <section
+      id="testimonials"
+      className="axium-testimonials"
+      aria-labelledby="axium-approach-heading"
+    >
       {/* SECTION HEADING */}
 
-      <div className="testimonials-heading" data-aos="fade-up">
-        <div className="testimonials-label">Testimonials</div>
+      <div
+        className="testimonials-heading"
+        data-aos="fade-up"
+      >
+        <div className="testimonials-label">
+          The AXIUM Approach
+        </div>
 
-        <h2>
-          What Our <span>Clients Say</span>
+        <h2 id="axium-approach-heading">
+          What Sets Us <span>Apart</span>
         </h2>
 
         <p>
-          Quality craftsmanship. Trusted relationships. Built on a commitment to
-          excellence.
+          Our commitment to quality, integrity, and thoughtful
+          project management guides our approach to every project.
         </p>
       </div>
 
-      {/* TESTIMONIAL CAROUSEL */}
+      {/* CAROUSEL */}
 
-      <div className="testimonials-slider" data-aos="fade-in">
+      <div
+        className="testimonials-slider"
+        data-aos="fade-in"
+      >
         <Swiper
-          modules={[Autoplay, Navigation, Pagination, A11y]}
+          modules={[
+            Autoplay,
+            Navigation,
+            Pagination,
+            A11y,
+            Keyboard,
+          ]}
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
           }}
           slidesPerView={1}
-          spaceBetween={20}
+          spaceBetween={16}
           centeredSlides={true}
           loop={true}
-          speed={700}
+          speed={reduceMotion ? 0 : 650}
           grabCursor={true}
           navigation={true}
           pagination={{
             clickable: true,
           }}
+          keyboard={{
+            enabled: true,
+            onlyInViewport: true,
+          }}
+          a11y={{
+            enabled: true,
+          }}
           autoplay={{
-            enabled: !isPaused,
-            delay: 2700,
+            enabled: !reduceMotion,
+            delay: 5500,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}
@@ -144,68 +175,54 @@ const Testimonials = () => {
           }}
           className="testimonials-swiper"
         >
-          {testimonials.map((item) => (
-            <SwiperSlide key={item.id}>
-              <article className="testimonial-card">
-                {/* CARD TOP */}
+          {commitments.map(
+            ({ id, Icon, title, description }) => (
+              <SwiperSlide key={id}>
+                <article className="approach-card">
 
-                <div className="testimonial-top">
-                  <FaQuoteLeft
-                    className="testimonial-quote"
+                  {/* CARD ICON */}
+
+                  <div
+                    className="approach-icon"
+                    aria-hidden="true"
+                  >
+                    <Icon />
+                  </div>
+
+                  {/* CARD TITLE */}
+
+                  <h3>{title}</h3>
+
+                  <div
+                    className="approach-accent"
                     aria-hidden="true"
                   />
 
-                  <div
-                    className="testimonial-stars"
-                    aria-label={`${item.rating} out of 5 stars`}
-                  >
-                    {Array.from({ length: item.rating }, (_, index) => (
-                      <FaStar key={index} aria-hidden="true" />
-                    ))}
-                  </div>
-                </div>
+                  {/* CARD DESCRIPTION */}
 
-                {/* REVIEW TEXT */}
+                  <p>{description}</p>
 
-                <blockquote className="testimonial-review">
-                  {item.review}
-                </blockquote>
-
-                {/* DIVIDER */}
-
-                <div className="testimonial-divider" />
-
-                {/* CLIENT INFORMATION */}
-
-                <div className="testimonial-client">
-                  <div className="testimonial-avatar" aria-hidden="true">
-                    {item.initials}
-                  </div>
-
-                  <div className="testimonial-client-info">
-                    <h3>{item.name}</h3>
-
-                    <p>{item.location}</p>
-
-                    <span className="testimonial-project">{item.project}</span>
-                  </div>
-                </div>
-              </article>
-            </SwiperSlide>
-          ))}
+                </article>
+              </SwiperSlide>
+            )
+          )}
         </Swiper>
       </div>
 
-      {/* SLIDESHOW CONTROL */}
+      {/* PLAY / PAUSE CONTROL */}
 
       <button
         type="button"
         className="testimonials-toggle"
         onClick={toggleAutoplay}
       >
-        {isPaused ? <FiPlay /> : <FiPause />}
+        {isPaused ? (
+          <FiPlay aria-hidden="true" />
+        ) : (
+          <FiPause aria-hidden="true" />
+        )}
 
-        {isPaused ? 'Play slideshow' : 'Pause slideshow'}
+        {isPaused ? "Play slideshow" : "Pause slideshow"}
       </button>
     </section>
   );

@@ -188,12 +188,15 @@ html {
 /* AXIUM FLOATING NAVIGATION — TABLET AND MOBILE */
 @media screen and (max-width: 1024px) {
   .axium-navbar {
-    --nav-height: 56px;
+    --nav-height: 50px;
+    --nav-safe-top: env(safe-area-inset-top, 0px);
     --nav-surface: color-mix(in srgb, var(--color-background) 86%, transparent);
     --nav-edge: color-mix(in srgb, var(--color-white) 20%, transparent);
     --nav-shadow: color-mix(in srgb, var(--color-background) 15%, transparent);
 
-    height: calc(var(--nav-height) + 16px);
+    box-sizing: border-box;
+    height: calc(var(--nav-height) + 6px + var(--nav-safe-top));
+    padding-top: var(--nav-safe-top);
     background: transparent;
     border: 0;
     box-shadow: none;
@@ -235,7 +238,7 @@ html {
   .axium-navbar .nav-logo.active {
     width: 100%;
     max-width: 180px;
-    padding: 3px clamp(3px, 0.7vw, 5px);
+    padding: 0 clamp(3px, 0.7vw, 5px);
     justify-content: center;
     background-color: var(--color-background);
     background-color: var(--nav-surface);
@@ -263,7 +266,7 @@ html {
     align-items: stretch;
     justify-content: stretch;
     gap: 2px;
-    padding: 4px;
+    padding: 3px 4px;
     width: 100%;
     background-color: var(--color-background);
     background-color: var(--nav-surface);
@@ -287,7 +290,7 @@ html {
     min-width: 0;
     width: 100%;
     height: 100%;
-    padding: 3px 1px;
+    padding: 2px 1px;
     border-radius: 999px;
     background: transparent;
     color: var(--color-light-text);
@@ -345,7 +348,7 @@ html {
   }
 
   #home, #about, #services, #projects, #contact {
-    scroll-margin-top: var(--mobile-nav-offset, 80px);
+    scroll-margin-top: calc(var(--mobile-nav-offset, 68px) + env(safe-area-inset-top, 0px));
   }
 
   main > #home {
@@ -359,10 +362,6 @@ html {
 
 /* Smaller phones: maintain readable labels and generous tap areas. */
 @media screen and (max-width: 350px) {
-  .axium-navbar {
-    --nav-height: 54px;
-  }
-
   .axium-navbar .nav-container {
     grid-template-columns: minmax(0, 1fr) 196px;
     gap: 6px;
@@ -378,7 +377,7 @@ html {
 /* Extra narrow windows: stack the logo above the navigation if necessary. */
 @media screen and (max-width: 299px) {
   .axium-navbar {
-    height: 116px;
+    height: calc(116px + var(--nav-safe-top));
   }
 
   .axium-navbar .nav-container {
@@ -393,6 +392,7 @@ html {
     width: 136px;
     max-width: 100%;
     height: 40px;
+    padding-block: 3px;
   }
 
   .axium-navbar .nav-menu {
@@ -400,7 +400,7 @@ html {
   }
 
   #home, #about, #services, #projects, #contact {
-    scroll-margin-top: 124px;
+    scroll-margin-top: calc(124px + env(safe-area-inset-top, 0px));
   }
 
   main > #home .axium-home-hero {

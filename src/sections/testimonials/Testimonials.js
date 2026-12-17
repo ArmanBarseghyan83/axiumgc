@@ -140,7 +140,7 @@ const Testimonials = () => {
           spaceBetween={16}
           centeredSlides={true}
           loop={true}
-          speed={reduceMotion ? 0 : 650}
+          speed={reduceMotion ? 0 : 700}
           grabCursor={true}
           navigation={true}
           pagination={{
@@ -155,7 +155,7 @@ const Testimonials = () => {
           }}
           autoplay={{
             enabled: !reduceMotion,
-            delay: 5500,
+            delay: 2700,
             disableOnInteraction: false,
             pauseOnMouseEnter: true,
           }}

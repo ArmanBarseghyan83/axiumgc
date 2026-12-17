@@ -100,11 +100,6 @@ const Portfolio = () => {
 
         </div>
 
-        <p className="projects-gallery-note">
-          Images are for inspiration only and do not
-          represent completed AXIUM projects.
-        </p>
-
         {/* PROJECT CARDS */}
 
         {filteredProjects.length > 0 && (

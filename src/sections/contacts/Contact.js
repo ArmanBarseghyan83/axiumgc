@@ -5,7 +5,7 @@ import {
   FiMapPin,
   FiMap,
   FiArrowRight,
-  FiArrowDown,
+  // FiArrowDown,
   FiPhone,
 } from 'react-icons/fi';
 
@@ -63,7 +63,7 @@ const Contact = () => {
 
           {/* SCROLL TO QUOTE FORM BUTTON */}
 
-          <a
+          {/* <a
             href="#contact-quote-form"
             className="contact-submit"
             style={{
@@ -73,7 +73,7 @@ const Contact = () => {
           >
             Request a Quote
             <FiArrowDown aria-hidden="true" />
-          </a>
+          </a> */}
         </div>
 
         <div className="contact-container">

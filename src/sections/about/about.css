@@ -1,18 +1,11 @@
-/* =====================================
-   GENERAL ABOUT SECTION
-===================================== */
 
 #about {
     --about-navy: var(--color-tone-0c1927);
 
     width: 100%;
-
     margin: 0;
     padding: 0;
-
-    border: none;
-
-    background: var(--color-background);
+    background: var(--color-tone-f7f7f7);
     color: var(--about-navy);
 }
 
@@ -20,105 +13,59 @@
     box-sizing: border-box;
 }
 
-
-/* =====================================
-   SECTION LABELS
-===================================== */
+/* SECTION LABELS */
 
 .about-label {
     display: flex;
     align-items: center;
-
     gap: 1rem;
-
     color: var(--color-primary);
-
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.16rem;
-
     margin-bottom: 0.4rem;
 }
 
 .about-label::after {
     content: "";
-
     width: 3.5rem;
     height: 2px;
-
     background: var(--color-primary);
 }
 
-
-/* =====================================
-   ABOUT HERO
-===================================== */
+/* HERO */
 
 .about-hero {
-    position: relative;
-
     width: 100%;
     min-height: 35rem;
-
     display: flex;
     align-items: center;
 
-    border: none;
-
     background-image:
-
-        linear-gradient(
-            to bottom,
-            var(--color-background) 0%,
-            color-mix(
-                in srgb,
-                var(--color-background) 75%,
-                transparent
-            ) 3%,
-            color-mix(
-                in srgb,
-                var(--color-background) 25%,
-                transparent
-            ) 8%,
-            transparent 15%
-        ),
-
-        linear-gradient(
-            90deg,
-            var(--color-background) 0%,
-            var(--color-background) 10%,
-            color-mix(
-                in srgb,
-                var(--color-background) 75%,
-                transparent
-            ) 30%,
-            color-mix(
-                in srgb,
-                var(--color-background) 25%,
-                transparent
-            ) 55%,
-            color-mix(
-                in srgb,
-                var(--color-background) 5%,
-                transparent
-            ) 80%
-        ),
-
-        url('../../assets/about-hero.png');
+    linear-gradient(
+    to bottom,
+    var(--color-background) 0%,
+    color-mix(in srgb, var(--color-background) 75%, transparent) 3%,
+    color-mix(in srgb, var(--color-background) 25%, transparent) 8%,
+    transparent 15%
+),
+    linear-gradient(
+        90deg,
+        var(--color-background) 0%,
+        var(--color-background) 10%,
+        color-mix(in srgb, var(--color-background) 75%, transparent) 30%,
+        color-mix(in srgb, var(--color-background) 25%, transparent) 55%,
+        color-mix(in srgb, var(--color-background) 5%, transparent) 80%
+    ),
+    url('../../assets/about-hero.png');
 
     background-size: cover;
     background-position: center;
-
     padding: 2rem 7.5%;
 }
 
 .about-hero-content {
-    position: relative;
-
-    z-index: 1;
-
     max-width: 36rem;
-
     color: var(--color-white);
 }
 
@@ -129,11 +76,8 @@
 .about-hero h1 {
     font-size: 4rem;
     font-weight: 700;
-
     line-height: 1.1;
-
     color: var(--color-white);
-
     margin: 0.6rem 0;
 }
 
@@ -143,27 +87,18 @@
 
 .about-hero p {
     color: var(--color-light-text);
-
     font-size: 1.2rem;
     line-height: 1.5;
-
     margin: 0;
 }
 
-
-/* =====================================
-   OUR STORY
-===================================== */
+/* OUR STORY */
 
 .about-story {
     display: grid;
-
     grid-template-columns: 57% 43%;
-
-    align-items: center;
-
     padding: 1.8rem 7.5%;
-
+    align-items: center;
     background: var(--color-tone-f7f7f7);
 }
 
@@ -174,312 +109,79 @@
 .about-story h2 {
     font-size: 2.5rem;
     font-weight: 700;
-
     line-height: 1.15;
-
     margin: 0 0 0.7rem;
-
     color: var(--about-navy);
-
     text-align: left;
 }
 
 .about-story-text p {
     font-size: 1.05rem;
-
     line-height: 1.5;
-
     color: var(--color-tone-20252b);
-
     margin: 0;
 }
 
-
-/* =====================================
-   COMPANY FEATURES
-===================================== */
+/* FEATURES */
 
 .about-features {
     display: flex;
     flex-direction: column;
-
     gap: 1.2rem;
-
-    border-left: 1px solid
-        var(--color-tone-d8d8d8);
-
+    border-left: 1px solid var(--color-tone-d8d8d8);
     padding-left: 3rem;
 }
 
 .about-feature {
     display: flex;
     align-items: center;
-
     gap: 1.4rem;
 }
 
 .about-feature-icon {
     color: var(--color-primary);
-
     font-size: 2.6rem;
-
     line-height: 1;
-
     flex-shrink: 0;
-
     width: 3rem;
-
     text-align: center;
 }
 
 .about-feature h3 {
     font-size: 1.2rem;
     font-weight: 700;
-
     color: var(--about-navy);
-
     margin: 0;
 }
 
 .about-feature p {
     font-size: 1rem;
-
-    line-height: 1.4;
-
     color: var(--color-tone-20252b);
-
+    line-height: 1.4;
     margin: 0;
 }
 
-
-/* =====================================
-   AXIUM IN NUMBERS
-===================================== */
-
-#about .about-stats {
-    position: relative;
-
-    isolation: isolate;
-    overflow: hidden;
-
-    padding: 3.2rem 7.5% 3.5rem;
-
-    background: var(--color-white, #fff);
-
-    border-top: 1px solid
-        var(--color-tone-e2e2e2, #e2e2e2);
-}
-
-.about-stats-inner {
-    position: relative;
-
-    z-index: 1;
-
-    max-width: 1350px;
-
-    margin-inline: auto;
-}
-
-
-/* =====================================
-   ARCHITECTURAL BACKGROUND IMAGE
-===================================== */
-
-.about-blueprint {
-    position: absolute;
-
-    inset: 0;
-
-    z-index: -1;
-
-    pointer-events: none;
-
-    background-image:
-        url('../../assets/about-blueprint.webp');
-
-    background-repeat: no-repeat;
-
-    background-position: right center;
-
-    background-size: auto 170%;
-
-    opacity: 0.30;
-
-    -webkit-mask-image: linear-gradient(
-        90deg,
-        transparent 5%,
-        black 62%
-    );
-
-    mask-image: linear-gradient(
-        90deg,
-        transparent 5%,
-        black 62%
-    );
-}
-
-
-/* =====================================
-   STATISTICS HEADING
-===================================== */
-
-.about-stats-heading .about-label {
-    justify-content: center;
-
-    margin-bottom: 1.5rem;
-}
-
-.about-stats-heading .about-label::before {
-    content: "";
-
-    width: 3.5rem;
-    height: 2px;
-
-    background: var(--color-primary);
-}
-
-.about-stats-preview {
-    text-align: center;
-
-    font-size: 0.8rem;
-
-    color: var(--color-tone-60656d, #60656d);
-
-    margin: -0.75rem 0 1.2rem;
-}
-
-
-/* =====================================
-   STATISTICS GRID
-===================================== */
-
-.about-stats-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-
-    align-items: stretch;
-}
-
-.about-stat {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-    justify-content: center;
-
-    padding: 0.7rem 1rem 1rem;
-
-    text-align: center;
-}
-
-.about-stat + .about-stat {
-    border-left: 1px solid
-        color-mix(
-            in srgb,
-            var(--color-primary) 55%,
-            transparent
-        );
-}
-
-
-/* =====================================
-   ANIMATED NUMBERS
-===================================== */
-
-.about-stat-number {
-    color: var(--color-background);
-
-    font-size: clamp(3rem, 6vw, 5.2rem);
-
-    font-weight: 750;
-
-    font-variant-numeric: tabular-nums;
-
-    letter-spacing: -0.045em;
-
-    line-height: 1.05;
-
-    white-space: nowrap;
-}
-
-.about-stat-number span {
-    color: var(--color-primary);
-
-    font-size: 0.64em;
-
-    margin-left: 0.1em;
-}
-
-.about-stat-label {
-    color: var(--color-background);
-
-    font-weight: 600;
-
-    font-size: clamp(
-        0.9rem,
-        1.4vw,
-        1.15rem
-    );
-
-    margin-top: 0.65rem;
-}
-
-
-/* ACCESSIBILITY */
-
-.about-stat-sr {
-    position: absolute;
-
-    width: 1px;
-    height: 1px;
-
-    padding: 0;
-    margin: -1px;
-
-    overflow: hidden;
-
-    clip-path: inset(50%);
-
-    white-space: nowrap;
-}
-
-
-/* =====================================
-   OUR TEAM AND VALUES
-===================================== */
+/* OUR TEAM AND VALUES */
 
 .about-team {
     display: grid;
-
     grid-template-columns: 47% 25% 28%;
-
     min-height: 13rem;
-
     align-items: center;
-
     padding: 2rem 5.5%;
 
     background-image:
-
         linear-gradient(
             90deg,
             var(--color-tone-ededed) 0%,
             var(--color-tone-ededed) 60%,
             transparent 85%
         ),
-
         url('../../assets/about-team.png');
 
     background-size: 100% 100%, 50% auto;
-
     background-position: center, right center;
-
     background-repeat: no-repeat;
-
     background-color: var(--color-tone-ededed);
 }
 
@@ -489,77 +191,85 @@
 
 .about-team h2 {
     font-size: 2rem;
-
-    font-weight: 700;
-
     line-height: 1.2;
-
+    font-weight: 700;
     color: var(--about-navy);
-
     margin: 0.5rem 0;
-
     text-align: left;
 }
 
 .about-team p {
     font-size: 1rem;
-
     line-height: 1.5;
-
     color: var(--color-tone-20252b);
-
     margin: 0;
 }
 
 .about-values {
-    border-left: 1px solid
-        var(--color-tone-d8d8d8);
-
+    border-left: 1px solid var(--color-tone-d8d8d8);
     padding-left: 2rem;
 }
 
 .about-values ul {
     padding: 0;
-
     margin: 0.6rem 0 0;
-
     list-style: none;
 }
 
 .about-values li {
     display: flex;
-
     align-items: center;
-
     gap: 0.8rem;
-
     font-size: 1rem;
-
     color: var(--about-navy);
-
     margin-bottom: 0.5rem;
 }
 
 .about-values li::before {
     content: "✓";
-
     color: var(--color-primary);
-
     font-size: 1.4rem;
-
     font-weight: bold;
 }
 
+.about-hero {
+    position: relative;
+}
 
-/* =====================================
-   TABLET RESPONSIVENESS
-===================================== */
+.about-hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+#about {
+    margin-top: 0;
+    padding-top: 0;
+    border: none;
+    background-color: var(--color-background);
+}
+
+.about-hero {
+    position: relative;
+    border: none;
+}
+
+.about-hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* TABLET RESPONSIVENESS */
 
 @media screen and (max-width: 1024px) {
 
     .about-hero {
         min-height: 22rem;
-
         padding: 2rem 5%;
     }
 
@@ -569,7 +279,6 @@
 
     .about-story {
         padding: 1.8rem 5%;
-
         grid-template-columns: 55% 45%;
     }
 
@@ -589,7 +298,7 @@
         gap: 0.8rem;
     }
 
-    .about-team {
+.about-team {
         padding: 1.5rem 5%;
     }
 
@@ -603,9 +312,7 @@
 }
 
 
-/* =====================================
-   MOBILE RESPONSIVENESS
-===================================== */
+/* MOBILE RESPONSIVENESS */
 
 @media screen and (max-width: 768px) {
 
@@ -613,7 +320,6 @@
 
     .about-hero {
         padding: 2rem 6%;
-
         background-position: 65% center;
     }
 
@@ -623,7 +329,6 @@
 
     .about-hero p {
         font-size: 1rem;
-
         max-width: 22rem;
     }
 
@@ -631,14 +336,11 @@
         font-size: 0.85rem;
     }
 
-
     /* OUR STORY */
 
     .about-story {
         grid-template-columns: 1fr;
-
         padding: 2rem 6%;
-
         gap: 1.5rem;
     }
 
@@ -654,17 +356,12 @@
         font-size: 1rem;
     }
 
-
     /* FEATURES */
 
     .about-features {
         border-left: none;
-
-        border-top: 1px solid
-            var(--color-tone-d8d8d8);
-
+        border-top: 1px solid var(--color-tone-d8d8d8);
         padding: 1.5rem 0 0;
-
         gap: 1.2rem;
     }
 
@@ -681,29 +378,23 @@
     }
 
 
-    /* OUR TEAM AND VALUES */
+/* OUR TEAM AND VALUES */
 
     .about-team {
         grid-template-columns: 1fr;
-
         gap: 1.5rem;
-
         padding: 2rem 6% 14rem;
 
         background-image:
-
             linear-gradient(
                 180deg,
                 var(--color-tone-ededed) 0%,
                 transparent 45%
             ),
-
             url('../../assets/about-team.png');
 
         background-size: 100% 14rem, auto 14rem;
-
         background-position: bottom, right bottom;
-
         background-repeat: no-repeat;
     }
 
@@ -717,116 +408,12 @@
 
     .about-values {
         border-left: none;
-
         padding-left: 0;
     }
 }
 
 
-/* =====================================
-   MOBILE STATISTICS
-===================================== */
-
-@media screen and (max-width: 600px) {
-
-    #about .about-stats {
-        padding: 2rem 6% 2.3rem;
-    }
-
-    .about-stats-heading .about-label {
-        margin-bottom: 1.1rem;
-
-        font-size: 0.78rem;
-
-        gap: 0.65rem;
-    }
-
-    .about-stats-heading .about-label::before,
-    .about-stats-heading .about-label::after {
-        width: 2rem;
-    }
-
-    .about-stats-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-stat {
-        flex-direction: row;
-
-        justify-content: flex-start;
-
-        gap: 1.3rem;
-
-        padding: 1rem 0;
-
-        text-align: left;
-    }
-
-    .about-stat + .about-stat {
-        border-left: none;
-
-        border-top: 1px solid
-            color-mix(
-                in srgb,
-                var(--color-primary) 55%,
-                transparent
-            );
-    }
-
-    .about-stat-number {
-        width: 43%;
-
-        flex-shrink: 0;
-
-        padding-right: 0.4rem;
-
-        font-size: clamp(
-            2.6rem,
-            11vw,
-            3.5rem
-        );
-
-        text-align: right;
-    }
-
-    .about-stat-label {
-        flex: 1;
-
-        margin-top: 0;
-
-        font-size: 0.95rem;
-
-        line-height: 1.35;
-    }
-
-
-    /* MOBILE ARCHITECTURAL IMAGE */
-
-    .about-blueprint {
-        background-size: auto 120%;
-
-        background-position: 78% center;
-
-        opacity: 0.30;
-
-        -webkit-mask-image: linear-gradient(
-            90deg,
-            transparent,
-            black 55%
-        );
-
-        mask-image: linear-gradient(
-            90deg,
-            transparent,
-            black 55%
-        );
-    }
-}
-
-
-/* =====================================
-   SMALL MOBILE DEVICES
-===================================== */
+/* SMALL MOBILE DEVICES */
 
 @media screen and (max-width: 480px) {
 
@@ -844,5 +431,196 @@
 
     .about-hero p {
         font-size: 0.95rem;
+    }
+}
+
+/* ==============================
+   OUR TEAM EXPERIENCE
+============================== */
+
+#about .about-stats {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 3.2rem 7.5% 3.5rem;
+    background: var(--color-white, #fff);
+    border-top: 1px solid var(--color-tone-e2e2e2, #e2e2e2);
+}
+
+.about-stats-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1350px;
+    margin-inline: auto;
+}
+
+.about-stats-heading .about-label {
+    justify-content: center;
+    margin: 0 0 1.5rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+.about-stats-heading .about-label::before {
+    content: "";
+    width: 3.5rem;
+    height: 2px;
+    background: var(--color-primary);
+}
+
+.about-stats-note {
+    max-width: 720px;
+    margin: 1.35rem auto 0;
+    color: var(--color-tone-60656d);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    text-align: center;
+}
+
+.about-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.about-stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1rem 1rem;
+    text-align: center;
+}
+
+.about-stat + .about-stat {
+    border-left: 1px solid
+        color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+
+.about-stat-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.05em;
+    color: var(--color-background);
+    font-size: clamp(3rem, 6vw, 5.2rem);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    white-space: nowrap;
+}
+
+.about-stat-digits {
+    display: block;
+    line-height: 1.05;
+}
+
+.about-stat-plus {
+    display: block;
+    flex-shrink: 0;
+    color: var(--color-primary);
+    font-size: 0.64em;
+    line-height: 1;
+    letter-spacing: 0;
+    /* Correct optical centering of the plus glyph beside the digits. */
+    transform: translateY(-0.02em);
+}
+
+.about-stat-label {
+    color: var(--color-background);
+    font-weight: 600;
+    font-size: clamp(0.9rem, 1.4vw, 1.15rem);
+    margin-top: 0.65rem;
+}
+
+.about-stat-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Architectural drawing background image */
+.about-blueprint {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url('../../assets/about-blueprint.webp');
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-size: auto 170%;
+    opacity: 0.46;
+    -webkit-mask-image: linear-gradient(90deg, transparent 5%, black 62%);
+    mask-image: linear-gradient(90deg, transparent 5%, black 62%);
+}
+
+@media screen and (max-width: 600px) {
+    #about .about-stats {
+        padding: 2rem 6% 2.3rem;
+    }
+
+    .about-stats-heading .about-label {
+        margin-bottom: 1.1rem;
+        font-size: 0.78rem;
+        gap: 0.65rem;
+    }
+
+    .about-stats-heading .about-label::before,
+    .about-stats-heading .about-label::after {
+        width: 2rem;
+    }
+
+    .about-stats-note {
+        margin-top: 0.9rem;
+        font-size: 0.73rem;
+    }
+
+    .about-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-stat {
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 1.3rem;
+        padding: 1rem 0;
+        text-align: left;
+    }
+
+    .about-stat + .about-stat {
+        border-left: none;
+        border-top: 1px solid
+            color-mix(in srgb, var(--color-primary) 55%, transparent);
+    }
+
+    .about-stat-number {
+        width: 43%;
+        flex-shrink: 0;
+        padding-right: 0.4rem;
+        font-size: clamp(2.6rem, 11vw, 3.5rem);
+        justify-content: flex-end;
+        text-align: right;
+    }
+
+    .about-stat-label {
+        flex: 1;
+        margin-top: 0;
+        font-size: 0.95rem;
+        line-height: 1.35;
+    }
+
+    .about-blueprint {
+        background-size: auto 120%;
+        background-position: 78% center;
+        opacity: 0.40;
+        -webkit-mask-image: linear-gradient(90deg, transparent, black 55%);
+        mask-image: linear-gradient(90deg, transparent, black 55%);
     }
 }

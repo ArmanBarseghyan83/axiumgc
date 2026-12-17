@@ -1,250 +1,214 @@
 import { useEffect, useRef, useState } from 'react';
 import './about.css';
 
-/* =====================================
-   COMPANY STATISTICS
-===================================== */
-
-// const STATS_VERIFIED = false;
-
+// Team members' professional experience, including work before AXIUM was established.
 const STATS = [
-  { value: 324, suffix: '+', label: 'Projects Completed' },
-  { value: 250, suffix: '+', label: 'Satisfied Clients' },
-  { value: 12, suffix: '+', label: 'Years of Experience' },
+    { value: 324, suffix: '+', label: 'Projects Worked On' },
+    { value: 250, suffix: '+', label: 'Clients Served' },
+    { value: 12, suffix: '+', label: 'Years of Trade Experience' },
 ];
 
-/* =====================================
-   ANIMATED COUNTER
-===================================== */
-
+// Each counter starts only when its own number is clearly visible.
 const AnimatedStat = ({ value, suffix, label }) => {
-  const numberRef = useRef(null);
-  const [count, setCount] = useState(0);
+    const numberRef = useRef(null);
+    const [count, setCount] = useState(0);
 
-  useEffect(() => {
-    const element = numberRef.current;
+    useEffect(() => {
+        const element = numberRef.current;
+        if (!element) return;
 
-    if (!element) return;
-
-    if (
-      !window.IntersectionObserver ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      setCount(value);
-      return;
-    }
-
-    let frame = 0;
-    let started = false;
-
-    const duration = 1400;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) {
-          cancelAnimationFrame(frame);
-
-          started = false;
-          setCount(0);
-
-          return;
+        if (!window.IntersectionObserver ||
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setCount(value);
+            return;
         }
 
-        if (entry.intersectionRatio < 0.2 || started) {
-          return;
-        }
+        let frame = 0;
+        let started = false;
+        const duration = 1400;
 
-        started = true;
+        const observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) {
+                cancelAnimationFrame(frame);
+                started = false;
+                setCount(0);
+                return;
+            }
 
-        let start = null;
+            if (entry.intersectionRatio < 0.65 || started) return;
+            started = true;
 
-        const animate = (now) => {
-          if (!started) return;
+            let start = null;
 
-          if (start === null) {
-            start = now;
-          }
+            const animate = (now) => {
+                if (!started) return;
+                if (start === null) start = now;
+                const progress = Math.min((now - start) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 2);
+                setCount(Math.round(value * eased));
 
-          const progress = Math.min((now - start) / duration, 1);
+                if (progress < 1) {
+                    frame = requestAnimationFrame(animate);
+                }
+            };
 
-          const eased = 1 - Math.pow(1 - progress, 2);
-
-          setCount(Math.round(value * eased));
-
-          if (progress < 1) {
             frame = requestAnimationFrame(animate);
-          }
+        }, {
+            root: null,
+            rootMargin: '-80px 0px -16px 0px',
+            threshold: [0, 0.65],
+        });
+
+        observer.observe(element);
+
+        return () => {
+            observer.disconnect();
+            started = false;
+            cancelAnimationFrame(frame);
         };
+    }, [value]);
 
-        frame = requestAnimationFrame(animate);
-      },
-      {
-        root: null,
-        rootMargin: '-80px 0px -16px 0px',
-        threshold: [0, 0.2],
-      },
+    return (
+        <div className="about-stat">
+            <div className="about-stat-number" ref={numberRef}
+                aria-hidden="true">
+                <span className="about-stat-digits">{count.toLocaleString('en-US')}</span>
+                <span className="about-stat-plus">{suffix}</span>
+            </div>
+            <div className="about-stat-label">
+                <span className="about-stat-sr">{value}{suffix}{' '}</span>
+                {label}
+            </div>
+        </div>
     );
-
-    observer.observe(element);
-
-    return () => {
-      observer.disconnect();
-      started = false;
-      cancelAnimationFrame(frame);
-    };
-  }, [value]);
-
-  return (
-    <div className="about-stat">
-      <div className="about-stat-number" ref={numberRef} aria-hidden="true">
-        {count.toLocaleString('en-US')}
-        <span>{suffix}</span>
-      </div>
-
-      <div className="about-stat-label">
-        <span className="about-stat-sr">
-          {value}
-          {suffix}{' '}
-        </span>
-
-        {label}
-      </div>
-    </div>
-  );
 };
 
-/* =====================================
-   AXIUM IN NUMBERS
-===================================== */
-
 const AboutStats = () => (
-  <div className="about-stats">
-    {/* ARCHITECTURAL BACKGROUND */}
+    <div className="about-stats" aria-labelledby="about-stats-title">
+        <div className="about-blueprint" aria-hidden="true" />
 
-    <div className="about-blueprint" aria-hidden="true" />
+        <div className="about-stats-inner">
+            <div className="about-stats-heading">
+                <h2 className="about-label" id="about-stats-title">
+                    OUR TEAM'S EXPERIENCE
+                </h2>
+            </div>
 
-    <div className="about-stats-inner">
-      <div className="about-stats-heading">
-        <div className="about-label">AXIUM IN NUMBERS</div>
-      </div>
-
-      <div className="about-stats-grid">
-        {STATS.map((stat) => (
-          <AnimatedStat key={stat.label} {...stat} />
-        ))}
-      </div>
+            <div className="about-stats-grid">
+                {STATS.map(stat => (
+                    <AnimatedStat key={stat.label} {...stat} />
+                ))}
+            </div>
+        </div>
     </div>
-  </div>
 );
 
-/* =====================================
-   ABOUT PAGE
-===================================== */
-
 const About = () => {
-  return (
-    <section id="about">
-      {/* HERO */}
+    return (
+        <section id="about">
 
-      <div className="about-hero">
-        <div className="about-hero-content" data-aos="fade-in">
-          <div className="about-label">ABOUT AXIUM</div>
+            {/* HERO */}
+            <div className="about-hero">
+                <div className="about-hero-content" data-aos="fade-in">
+                    <div className="about-label">
+                        ABOUT AXIUM
+                    </div>
 
-          <h1>
-            Who <span>We Are</span>
-          </h1>
+                    <h1>Who <span>We Are</span></h1>
 
-          <p>
-            A Los Angeles-based general contracting company built on quality,
-            integrity, and lasting results.
-          </p>
-        </div>
-      </div>
-
-      {/* OUR STORY */}
-
-      <div className="about-story">
-        <div className="about-story-text" data-aos="fade-right">
-          <div className="about-label">OUR STORY</div>
-
-          <h2>Building More Than Structures</h2>
-
-          <p>
-            AXIUM General Contracting was founded with a commitment to quality
-            workmanship, honest communication, and a well-organized construction
-            experience. Serving residential and commercial clients throughout
-            Greater Los Angeles, we approach each project with attention to
-            detail, respect for the property, and a focus on long-term value.
-          </p>
-        </div>
-
-        {/* COMPANY FEATURES */}
-
-        <div className="about-features" data-aos="fade-left">
-          <div className="about-feature">
-            <span className="about-feature-icon">✓</span>
-
-            <div>
-              <h3>Professional Construction</h3>
-
-              <p>Committed to high standards</p>
+                    <p>
+                        A Los Angeles-based general contracting company
+                        built on quality, integrity, and lasting results.
+                    </p>
+                </div>
             </div>
-          </div>
 
-          <div className="about-feature">
-            <span className="about-feature-icon">✓</span>
+            {/* OUR STORY */}
+            <div className="about-story">
 
-            <div>
-              <h3>Client-Focused</h3>
+                <div className="about-story-text" data-aos="fade-right">
+                    <div className="about-label">
+                        OUR STORY
+                    </div>
 
-              <p>Clear communication and reliable service</p>
+                    <h2>Building More Than Structures</h2>
+
+                    <p>
+                        AXIUM General Contracting was founded with a
+                        simple goal: to deliver high-quality construction
+                        services with professionalism, transparency,
+                        and a commitment to our clients. Our focus is on
+                        residential and commercial construction
+                        throughout Los Angeles, with an emphasis on
+                        craftsmanship, safety, and long-term value.
+                    </p>
+                </div>
+
+                <div className="about-features" data-aos="fade-left">
+
+                    <div className="about-feature">
+                        <span className="about-feature-icon">✓</span>
+                        <div>
+                            <h3>Professional Construction</h3>
+                            <p>Committed to high standards</p>
+                        </div>
+                    </div>
+
+                    <div className="about-feature">
+                        <span className="about-feature-icon">✓</span>
+                        <div>
+                            <h3>Client-Focused</h3>
+                            <p>Clear communication and reliable service</p>
+                        </div>
+                    </div>
+
+                    <div className="about-feature">
+                        <span className="about-feature-icon">✓</span>
+                        <div>
+                            <h3>Quality-Driven</h3>
+                            <p>Built to code, built to last</p>
+                        </div>
+                    </div>
+
+                </div>
             </div>
-          </div>
 
-          <div className="about-feature">
-            <span className="about-feature-icon">✓</span>
+            {/* ANIMATED EXPERIENCE STATISTICS */}
+            <AboutStats />
 
-            <div>
-              <h3>Quality-Driven</h3>
+            {/* OUR TEAM AND VALUES */}
+            <div className="about-team">
 
-              <p>Built to code, built to last</p>
+                <div className="about-team-text" data-aos="fade-right">
+                    <div className="about-label">
+                        OUR TEAM
+                    </div>
+
+                    <h2>Experienced. Reliable. Hands-On.</h2>
+
+                    <p>
+                        Our approach combines hands-on construction,
+                        attention to detail, and a commitment to
+                        delivering projects that meet high standards.
+                    </p>
+                </div>
+
+                <div className="about-values" data-aos="fade-in">
+                    <div className="about-label">
+                        OUR VALUES
+                    </div>
+
+                    <ul>
+                        <li>Integrity in every project</li>
+                        <li>Quality workmanship</li>
+                        <li>Strong client relationships</li>
+                    </ul>
+                </div>
+
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* ANIMATED STATISTICS */}
-
-      <AboutStats />
-
-      {/* OUR TEAM AND VALUES */}
-
-      <div className="about-team">
-        <div className="about-team-text" data-aos="fade-right">
-          <div className="about-label">OUR TEAM</div>
-
-          <h2>Experienced. Reliable. Hands-On.</h2>
-
-          <p>
-            Our approach combines hands-on construction, attention to detail,
-            and a commitment to delivering projects that meet high standards.
-          </p>
-        </div>
-
-        <div className="about-values" data-aos="fade-in">
-          <div className="about-label">OUR VALUES</div>
-
-          <ul>
-            <li>Integrity in every project</li>
-
-            <li>Quality workmanship</li>
-
-            <li>Strong client relationships</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 };
 
 export default About;

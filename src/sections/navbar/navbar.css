@@ -190,7 +190,6 @@ html {
   .axium-navbar {
     --nav-height: 56px;
     --nav-surface: color-mix(in srgb, var(--color-background) 90%, transparent);
-    --nav-logo-surface: color-mix(in srgb, var(--color-tone-46505e) 90%, transparent);
     --nav-edge: color-mix(in srgb, var(--color-white) 24%, transparent);
     --nav-shadow: color-mix(in srgb, var(--color-background) 20%, transparent);
 
@@ -231,15 +230,15 @@ html {
     pointer-events: auto;
   }
 
-  /* Original AXIUM logo on a stable, medium slate surface. */
+  /* Original AXIUM logo on the same navy glass as the navigation. */
   .axium-navbar .nav-logo,
   .axium-navbar .nav-logo.active {
     width: 100%;
     max-width: 180px;
     padding: 6px clamp(6px, 1.6vw, 12px);
     justify-content: center;
-    background-color: var(--color-tone-46505e);
-    background-color: var(--nav-logo-surface);
+    background-color: var(--color-background);
+    background-color: var(--nav-surface);
     filter: none;
     -webkit-tap-highlight-color: transparent;
     transition: transform 160ms ease;
@@ -318,7 +317,7 @@ html {
     stroke-width: 1.7;
   }
 
-  /* The mobile active state uses a fill instead of the desktop underline. */
+  /* Active mobile links use gold text and icons only. */
   .axium-navbar .nav-link::after {
     display: none;
   }
@@ -326,14 +325,13 @@ html {
   .axium-navbar .nav-link.active,
   .axium-navbar .nav-link[aria-current="location"],
   .axium-navbar .nav-link:active {
-    background: var(--navbar-gold);
-    color: var(--color-background);
+    background: transparent;
+    color: var(--navbar-gold);
   }
 
   @media (hover: hover) {
-    .axium-navbar .nav-link:not(.active):hover {
-      background-color: color-mix(in srgb, var(--color-white) 12%, transparent);
-      color: var(--color-white);
+    .axium-navbar .nav-link:hover {
+      color: var(--navbar-gold);
     }
   }
 

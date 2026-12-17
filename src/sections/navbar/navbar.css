@@ -271,7 +271,7 @@ html {
   }
 
   /* ==============================
-     ULTRA-THIN SHARP GLASS EDGES
+     CRISP GLASS REFLECTIVE EDGES
   ================================= */
 
   .axium-navbar .nav-logo::before,
@@ -289,16 +289,16 @@ html {
     opacity: 0.88;
 
     box-shadow:
-      inset 0 0.9px 0.55px -0.2px
+      inset 0 0.9px 0.48px -0.2px
         rgba(255, 255, 255, 0.98),
 
-      inset 0 -0.9px 0.55px -0.2px
+      inset 0 -0.9px 0.48px -0.2px
         rgba(255, 255, 255, 0.92),
 
-      inset 0 2px 2.5px -1.4px
+      inset 0 2px 2.15px -1.4px
         rgba(255, 255, 255, 0.62),
 
-      inset 0 -2px 2.5px -1.4px
+      inset 0 -2px 2.15px -1.4px
         rgba(255, 255, 255, 0.54);
   }
 

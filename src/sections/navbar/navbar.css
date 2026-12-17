@@ -189,14 +189,15 @@ html {
 @media screen and (max-width: 1024px) {
   .axium-navbar {
     --nav-height: 50px;
-    --nav-safe-top: env(safe-area-inset-top, 0px);
     --nav-surface: color-mix(in srgb, var(--color-background) 86%, transparent);
     --nav-edge: color-mix(in srgb, var(--color-white) 20%, transparent);
     --nav-shadow: color-mix(in srgb, var(--color-background) 15%, transparent);
 
+    /* Float the whole navbar below the viewport edge instead of
+       creating a fixed transparent strip that touches Safari chrome. */
+    top: 3px;
     box-sizing: border-box;
-    height: calc(var(--nav-height) + 6px + var(--nav-safe-top));
-    padding-top: var(--nav-safe-top);
+    height: var(--nav-height);
     background: transparent;
     border: 0;
     box-shadow: none;
@@ -348,7 +349,7 @@ html {
   }
 
   #home, #about, #services, #projects, #contact {
-    scroll-margin-top: calc(var(--mobile-nav-offset, 68px) + env(safe-area-inset-top, 0px));
+    scroll-margin-top: var(--mobile-nav-offset, 68px);
   }
 
   main > #home {
@@ -377,7 +378,7 @@ html {
 /* Extra narrow windows: stack the logo above the navigation if necessary. */
 @media screen and (max-width: 299px) {
   .axium-navbar {
-    height: calc(116px + var(--nav-safe-top));
+    height: 110px;
   }
 
   .axium-navbar .nav-container {
@@ -400,7 +401,7 @@ html {
   }
 
   #home, #about, #services, #projects, #contact {
-    scroll-margin-top: calc(124px + env(safe-area-inset-top, 0px));
+    scroll-margin-top: 124px;
   }
 
   main > #home .axium-home-hero {

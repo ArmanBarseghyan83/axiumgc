@@ -1,16 +1,20 @@
-/* ========================================
+
+/* ============================
    CONTACT SECTION
-======================================== */
+============================ */
 
 #contact {
+  --contact-navy: var(--color-background);
+  --contact-gold: var(--color-primary);
+
   width: 100%;
   padding: 0;
   margin: 0;
 
-  background-color: var(--color-background);
-  color: var(--color-light-text);
+  background-color: var(--contact-navy);
+  color: var(--color-white);
 
-  font-family: inherit;
+  font-family: 'Montserrat', sans-serif;
 
   scroll-margin-top: 4rem;
 }
@@ -20,18 +24,18 @@
 }
 
 
-/* ========================================
-   CONTACT BACKGROUND
-======================================== */
+/* ============================
+   MAIN BACKGROUND AND HERO
+============================ */
 
-#contact .contact-main {
+.contact-main {
   position: relative;
   isolation: isolate;
 
-  padding: 3.5rem 6% 3rem;
+  padding: 3rem 6% 2.5rem;
 }
 
-#contact .contact-main::before {
+.contact-main::before {
   content: '';
 
   position: absolute;
@@ -45,30 +49,14 @@
     linear-gradient(
       to bottom,
       transparent 30%,
-      color-mix(
-        in srgb,
-        var(--color-background) 30%,
-        transparent
-      ) 55%,
+      color-mix(in srgb, var(--color-background) 30%, transparent) 55%,
       var(--color-background) 100%
     ),
     linear-gradient(
       90deg,
-      color-mix(
-        in srgb,
-        var(--color-background) 95%,
-        transparent
-      ) 0%,
-      color-mix(
-        in srgb,
-        var(--color-background) 75%,
-        transparent
-      ) 25%,
-      color-mix(
-        in srgb,
-        var(--color-background) 15%,
-        transparent
-      ) 60%,
+      color-mix(in srgb, var(--color-background) 95%, transparent) 0%,
+      color-mix(in srgb, var(--color-background) 75%, transparent) 25%,
+      color-mix(in srgb, var(--color-background) 15%, transparent) 60%,
       transparent 100%
     ),
     url('../../assets/contact-hero.png');
@@ -81,38 +69,39 @@
   z-index: -1;
 }
 
-
-/* ========================================
-   CONTACT HERO
-======================================== */
-
-#contact .contact-hero {
+.contact-hero {
   max-width: 38rem;
-  margin-bottom: 2.8rem;
+  margin-bottom: 3rem;
 }
 
-#contact .contact-label {
+
+/* HERO LABEL */
+
+.contact-label {
   display: flex;
   align-items: center;
 
   gap: 1rem;
   margin-bottom: 1rem;
 
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 3px;
 
-  color: var(--color-primary);
+  color: var(--contact-gold);
 }
 
-#contact .contact-label::after {
+.contact-label::after {
   content: '';
 
   width: 5rem;
   height: 1px;
 
-  background-color: var(--color-primary);
+  background-color: var(--contact-gold);
 }
+
+
+/* HERO HEADING */
 
 #contact .contact-hero h2 {
   font-size: clamp(2.8rem, 5vw, 4.5rem);
@@ -122,12 +111,12 @@
   margin: 0 0 1rem;
 
   text-align: left;
-  color: var(--color-light-text);
+  color: var(--color-white);
 }
 
-#contact .contact-hero h2 span {
+.contact-hero h2 span {
   display: block;
-  color: var(--color-primary);
+  color: var(--contact-gold);
 }
 
 #contact .contact-hero p {
@@ -136,258 +125,110 @@
 
   margin: 0;
 
-  color: var(--color-light-text);
+  color: var(--color-tone-eeeeee);
   text-align: left;
 }
 
 
-/* ========================================
-   MOBILE REQUEST A QUOTE BUTTON
-======================================== */
+/* ============================
+   TWO-COLUMN CONTACT AREA
+============================ */
 
-#contact .contact-quote-button {
-  display: none;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 1rem;
-
-  width: 100%;
-  min-height: 48px;
-
-  padding: 0.9rem 1.4rem;
-  margin-top: 1.5rem;
-
-  border: 1px solid var(--color-primary);
-  border-radius: var(--border-radius-3);
-
-  background-color: var(--color-primary);
-  color: var(--color-background);
-
-  font-size: 0.95rem;
-  font-weight: 700;
-  text-decoration: none;
-
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
-}
-
-#contact .contact-quote-button svg {
-  font-size: 1.2rem;
-  flex-shrink: 0;
-}
-
-#contact .contact-quote-button:active {
-  transform: scale(0.98);
-}
-
-
-/* ========================================
-   CONTACT LAYOUT
-======================================== */
-
-#contact .contact-container {
+.contact-container {
   display: grid;
 
   grid-template-columns:
     minmax(0, 0.85fr)
     minmax(0, 1.3fr);
 
-  grid-template-rows: auto 1fr;
-
-  grid-template-areas:
-    "quick form"
-    "info form";
-
-  column-gap: 3rem;
-  row-gap: 1.5rem;
-
-  align-items: start;
-
-  max-width: 1450px;
-  margin: 0 auto;
+  gap: 3rem;
+  align-items: stretch;
 }
 
 
-/* ========================================
-   PHONE AND EMAIL
-======================================== */
-
-#contact .contact-quick-links {
-  grid-area: quick;
-
-  display: flex;
-  flex-direction: column;
-
-  gap: 1.3rem;
-
-  padding-top: 0.5rem;
-
-  min-width: 0;
-}
-
-#contact .contact-quick-link {
-  display: flex;
-  align-items: center;
-
-  gap: 1.3rem;
-
-  min-width: 0;
-
-  color: var(--color-light-text);
-  text-decoration: none;
-
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-#contact .contact-quick-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 4.5rem;
-  min-height: 3.2rem;
-
-  padding-right: 1.3rem;
-
-  border-right: 1px solid var(--color-primary);
-
-  color: var(--color-primary);
-  font-size: 2rem;
-
-  flex-shrink: 0;
-}
-
-#contact .contact-quick-text {
-  display: flex;
-  flex-direction: column;
-
-  gap: 0.2rem;
-
-  flex: 1;
-  min-width: 0;
-}
-
-#contact .contact-quick-text span {
-  font-size: 1.15rem;
-  font-weight: 700;
-
-  color: var(--color-light-text);
-}
-
-#contact .contact-quick-text strong {
-  font-size: 0.95rem;
-  font-weight: 500;
-
-  color: var(--color-light-text);
-
-  overflow-wrap: anywhere;
-
-  transition: color 0.3s ease;
-}
-
-#contact .contact-quick-arrow {
-  display: none;
-
-  color: var(--color-primary);
-
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-
-/* ========================================
+/* ============================
    CONTACT INFORMATION
-======================================== */
+============================ */
 
-#contact .contact-info {
-  grid-area: info;
-
+.contact-info {
   display: flex;
   flex-direction: column;
 
   gap: 1.3rem;
-
-  min-width: 0;
+  padding-top: 1rem;
 }
 
-#contact .contact-info-item {
+.contact-info-item {
   display: flex;
   align-items: center;
 
   gap: 1.3rem;
 }
 
-#contact .contact-info-icon {
+.contact-info-icon {
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
 
   width: 4.5rem;
   min-height: 3.2rem;
+  flex-shrink: 0;
 
   padding-right: 1.3rem;
 
-  border-right: 1px solid var(--color-primary);
+  border-right: 1px solid var(--contact-gold);
 
-  color: var(--color-primary);
+  color: var(--contact-gold);
   font-size: 2.1rem;
-
-  flex-shrink: 0;
 }
 
 #contact .contact-info-item h3 {
-  margin: 0 0 0.3rem;
-
-  color: var(--color-light-text);
+  color: var(--color-white);
 
   font-size: 1.15rem;
   font-weight: 700;
 
+  margin: 0 0 0.3rem;
+
   text-align: left;
 }
 
-#contact .contact-info-item p {
-  margin: 0;
-
-  color: var(--color-light-text);
+#contact .contact-info-item p,
+#contact .contact-info-item a {
+  color: var(--color-tone-eeeeee);
 
   font-size: 0.95rem;
-  line-height: 1.6;
+  line-height: 1.5;
+
+  margin: 0;
 
   text-align: left;
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
+#contact .contact-info-item a:hover {
+  color: var(--contact-gold);
+}
 
-/* ========================================
-   GOOGLE MAP
-======================================== */
 
-#contact .contact-map {
+/* ============================
+   SERVICE AREA MAP
+============================ */
+
+.contact-map {
   width: 100%;
   height: 13rem;
 
   margin-top: 0.5rem;
 
-  border: 1px solid
-    color-mix(
-      in srgb,
-      var(--color-light-text) 25%,
-      transparent
-    );
-
-  border-radius: var(--border-radius-2);
+  border: 1px solid color-mix(in srgb, var(--color-white) 30%, transparent);
+  border-radius: 12px;
 
   overflow: hidden;
 }
 
-#contact .contact-map iframe {
+.contact-map iframe {
   display: block;
 
   width: 100%;
@@ -397,107 +238,86 @@
 }
 
 #contact .contact-map-caption {
-  margin: -0.6rem 0 0;
-
-  color: color-mix(
-    in srgb,
-    var(--color-light-text) 75%,
-    transparent
-  );
-
+  color: var(--color-tone-c0c7d1);
   font-size: 0.75rem;
-  line-height: 1.5;
 
+  margin: -0.6rem 0 0;
   text-align: left;
 }
 
 
-/* ========================================
+/* ============================
    CONTACT FORM CARD
-======================================== */
+============================ */
 
-#contact .contact-form-card {
-  grid-area: form;
-
-  min-width: 0;
+.contact-form-card {
   padding: 2.2rem;
 
-  border: 1px solid
-    color-mix(
-      in srgb,
-      var(--color-light-text) 30%,
-      transparent
-    );
+  border: 1px solid color-mix(in srgb, var(--color-white) 45%, transparent);
+  border-radius: 12px;
 
-  border-radius: var(--border-radius-2);
+  background-color: color-mix(in srgb, var(--color-background) 94%, transparent);
 
-  background-color: color-mix(
-    in srgb,
-    var(--color-background) 94%,
-    transparent
-  );
-
-  scroll-margin-top: 5rem;
+  min-width: 0;
+  scroll-margin-top: 110px;
 }
 
 #contact .contact-form-card h3 {
-  margin: 0 0 0.5rem;
-
   font-size: clamp(1.6rem, 2.5vw, 2.2rem);
   font-weight: 700;
   line-height: 1.2;
 
-  color: var(--color-light-text);
+  color: var(--color-white);
 
+  margin: 0 0 0.5rem;
   text-align: left;
 }
 
 #contact .contact-form-description {
-  margin: 0 0 1.6rem;
-
   font-size: 0.95rem;
   line-height: 1.5;
 
-  color: color-mix(
-    in srgb,
-    var(--color-light-text) 85%,
-    transparent
-  );
+  color: var(--color-tone-dddddd);
 
+  margin: 0 0 1.6rem;
   text-align: left;
 }
 
 
-/* ========================================
+/* ============================
    FORM FIELDS
-======================================== */
+============================ */
 
-#contact .axium-contact-form {
+.axium-contact-form {
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 1.2rem;
 }
 
-#contact .contact-field {
+.contact-field {
   display: flex;
   flex-direction: column;
 
   gap: 0.5rem;
-
   min-width: 0;
 }
 
-#contact .contact-field-full {
+.contact-field-full {
   grid-column: 1 / -1;
 }
 
-#contact .contact-field label {
-  color: var(--color-light-text);
+.contact-field label {
+  color: var(--color-tone-eeeeee);
 
   font-size: 0.85rem;
   font-weight: 500;
+}
+
+.contact-field label span {
+  color: var(--color-tone-c0c7d1);
+  font-size: 0.75rem;
+  font-weight: 400;
 }
 
 #contact .contact-field input,
@@ -508,48 +328,31 @@
 
   padding: 0.9rem 1rem;
 
-  background-color: color-mix(
-    in srgb,
-    var(--color-light-text) 5%,
-    transparent
-  );
+  background-color: color-mix(in srgb, var(--color-white) 4%, transparent);
 
-  color: var(--color-light-text);
+  color: var(--color-white);
 
-  border: 1px solid
-    color-mix(
-      in srgb,
-      var(--color-light-text) 35%,
-      transparent
-    );
-
-  border-radius: var(--border-radius-3);
+  border: 1px solid color-mix(in srgb, var(--color-white) 45%, transparent);
+  border-radius: 6px;
 
   font-family: inherit;
   font-size: 0.9rem;
 
   outline: none;
 
-  transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: border-color 0.25s ease;
 }
 
 #contact .contact-field input::placeholder,
 #contact .contact-field textarea::placeholder {
-  color: color-mix(
-    in srgb,
-    var(--color-light-text) 65%,
-    transparent
-  );
+  color: var(--color-tone-aeb7c4);
 }
 
 #contact .contact-field input:focus,
 #contact .contact-field select:focus,
 #contact .contact-field textarea:focus {
-  border-color: var(--color-primary);
-
-  box-shadow: 0 0 0 1px var(--color-primary);
+  border-color: var(--contact-gold);
+  box-shadow: 0 0 0 1px var(--contact-gold);
 }
 
 #contact .contact-field select {
@@ -558,8 +361,8 @@
 }
 
 #contact .contact-field select option {
-  background-color: var(--color-background);
-  color: var(--color-light-text);
+  background-color: var(--color-tone-172335);
+  color: var(--color-white);
 }
 
 #contact .contact-field textarea {
@@ -568,25 +371,23 @@
 }
 
 
-/* ========================================
-   SUBMIT BUTTON
-======================================== */
+/* ============================
+   REQUEST A QUOTE BUTTON
+============================ */
 
-#contact .contact-submit {
+.contact-submit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
   gap: 1rem;
 
-  min-height: 48px;
-
   padding: 1rem 2rem;
 
-  border: 1px solid var(--color-primary);
-  border-radius: var(--border-radius-3);
+  border: none;
+  border-radius: 6px;
 
-  background-color: var(--color-primary);
+  background-color: var(--contact-gold);
   color: var(--color-background);
 
   font-family: inherit;
@@ -595,93 +396,45 @@
 
   cursor: pointer;
 
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease,
-    transform 0.3s ease;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-#contact .contact-submit svg {
+.contact-hero-cta {
+  margin-top: 1.5rem;
+  text-decoration: none;
+}
+
+.contact-submit svg {
   font-size: 1.3rem;
   flex-shrink: 0;
 }
 
-#contact .contact-submit:active {
-  transform: scale(0.98);
+.contact-submit:not(:disabled):hover {
+  background-color: var(--color-primary);
+  box-shadow: 0 3px 14px color-mix(in srgb, var(--color-primary) 22%, transparent);
 }
 
-#contact .contact-submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.contact-submit:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 4px;
 }
 
 #contact .contact-form-note {
-  margin: 0.9rem 0 0;
-
-  color: color-mix(
-    in srgb,
-    var(--color-light-text) 70%,
-    transparent
-  );
+  color: var(--color-tone-c0c7d1);
 
   font-size: 0.72rem;
   line-height: 1.5;
 
+  margin: 0.8rem 0 0;
   text-align: left;
 }
 
 
-/* ========================================
-   SUCCESS AND ERROR MESSAGES
-======================================== */
+/* ============================
+   COPYRIGHT FOOTER
+============================ */
 
-#contact .contact-success {
-  padding: 1.5rem;
-  margin-top: 1rem;
-
-  background-color: color-mix(
-    in srgb,
-    var(--color-primary) 8%,
-    transparent
-  );
-
-  border: 1px solid var(--color-primary);
-  border-radius: var(--border-radius-3);
-
-  text-align: center;
-  color: var(--color-light-text);
-}
-
-#contact .contact-success h4 {
-  margin-bottom: 0.5rem;
-
-  color: var(--color-primary);
-  font-size: 1.5rem;
-}
-
-#contact .contact-success p {
-  color: var(--color-light-text);
-  line-height: 1.6;
-}
-
-#contact .contact-error {
-  margin-top: 1rem;
-  padding: 1rem;
-
-  color: var(--color-tone-ff9b9b);
-
-  border: 1px solid var(--color-tone-ff9b9b);
-  border-radius: var(--border-radius-3);
-
-  font-size: 0.9rem;
-}
-
-
-/* ========================================
-   FOOTER
-======================================== */
-
-#contact .contact-footer {
+.contact-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -691,34 +444,20 @@
 
   padding: 1.5rem 6%;
 
-  background-color: color-mix(
-    in srgb,
-    var(--color-background) 85%,
-    black
-  );
+  background-color: var(--color-tone-080f1c);
 
-  border-top: 1px solid
-    color-mix(
-      in srgb,
-      var(--color-light-text) 10%,
-      transparent
-    );
+  border-top: 1px solid color-mix(in srgb, var(--color-white) 10%, transparent);
 }
 
 #contact .contact-footer p {
-  margin: 0;
-
-  color: color-mix(
-    in srgb,
-    var(--color-light-text) 75%,
-    transparent
-  );
+  color: var(--color-tone-b8c0cc);
 
   font-size: 0.8rem;
+  margin: 0;
 }
 
-#contact .contact-footer a {
-  color: var(--color-primary);
+.contact-footer a {
+  color: var(--contact-gold);
 
   font-size: 0.8rem;
   font-weight: 600;
@@ -726,299 +465,173 @@
   text-decoration: none;
 }
 
+.contact-footer a:hover {
+  color: var(--color-white);
+}
 
-/* ========================================
-   DESKTOP HOVER EFFECTS
-======================================== */
+.contact-success {
+  grid-column: 1 / -1;
+  padding: 1.5rem;
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--color-white);
+  margin-top: 1rem;
+}
 
-@media (hover: hover) and (pointer: fine) {
+.contact-success h4 {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
 
-  #contact .contact-quick-link:hover
-  .contact-quick-text strong {
-    color: var(--color-primary);
-  }
+.contact-success p {
+  color: var(--color-white);
+  line-height: 1.6;
+}
 
-  #contact .contact-submit:not(:disabled):hover,
-  #contact .contact-quote-button:hover {
-    background-color: transparent;
-    color: var(--color-primary);
-  }
+.contact-error {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  color: var(--color-tone-ff9b9b);
+  border: 1px solid var(--color-tone-ff9b9b);
+  border-radius: 8px;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
 
-  #contact .contact-footer a:hover {
-    color: var(--color-light-text);
-  }
+.contact-error a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.axium-contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 
-/* ========================================
-   KEYBOARD ACCESSIBILITY
-======================================== */
-
-#contact a:focus-visible,
-#contact button:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 4px;
-}
-
-
-/* ========================================
+/* ============================
    TABLET RESPONSIVENESS
-======================================== */
+============================ */
 
 @media screen and (max-width: 1024px) {
 
-  #contact .contact-main {
+  .contact-main {
     padding: 3rem 4%;
   }
 
-  #contact .contact-container {
-    column-gap: 1.5rem;
+  .contact-container {
+    gap: 1.5rem;
   }
 
-  #contact .contact-form-card {
+  .contact-form-card {
     padding: 1.5rem;
   }
 
-  #contact .contact-info-icon,
-  #contact .contact-quick-icon {
+  .contact-info-icon {
     width: 3.5rem;
     font-size: 1.8rem;
     padding-right: 1rem;
   }
+
+
+
 }
 
 
-/* ========================================
-   SMALL TABLETS AND MOBILE LAYOUT
-======================================== */
+/* ============================
+   SMALL TABLETS
+============================ */
 
 @media screen and (max-width: 768px) {
 
-  #contact .contact-container {
+  .contact-container {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-
-    grid-template-areas:
-      "quick"
-      "form"
-      "info";
-
-    gap: 1.5rem;
+    gap: 2rem;
   }
 
-  #contact .contact-hero {
-    max-width: 100%;
-    margin-bottom: 1.2rem;
+  .contact-hero {
+    margin-bottom: 2rem;
   }
 
-  #contact .contact-quote-button {
-    display: flex;
+  .contact-main::before {
+    background-position: 65% center;
   }
 
-  #contact .contact-quick-links {
-    padding: 0;
-
-    gap: 0;
-
-    border: 1px solid
-      color-mix(
-        in srgb,
-        var(--color-light-text) 25%,
-        transparent
-      );
-
-    border-radius: var(--border-radius-3);
-
-    background-color: color-mix(
-      in srgb,
-      var(--color-background) 75%,
-      transparent
-    );
-
-    overflow: hidden;
-  }
-
-  #contact .contact-quick-link {
-    gap: 0.9rem;
-
-    padding: 0.8rem 1rem;
-
-    min-height: 64px;
-  }
-
-  #contact .contact-quick-link + .contact-quick-link {
-    border-top: 1px solid
-      color-mix(
-        in srgb,
-        var(--color-light-text) 15%,
-        transparent
-      );
-  }
-
-  #contact .contact-quick-icon {
-    width: 2rem;
-    min-height: auto;
-
-    padding: 0;
-    border: none;
-
-    font-size: 1.45rem;
-  }
-
-  #contact .contact-quick-text {
-    gap: 0;
-  }
-
-  #contact .contact-quick-text span {
-    color: color-mix(
-      in srgb,
-      var(--color-light-text) 75%,
-      transparent
-    );
-
-    font-size: 0.72rem;
-    font-weight: 500;
-  }
-
-  #contact .contact-quick-text strong {
-    color: var(--color-light-text);
-
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-
-  #contact .contact-quick-arrow {
-    display: block;
-  }
-
-  #contact .contact-quick-link:active {
-    background-color: color-mix(
-      in srgb,
-      var(--color-primary) 10%,
-      transparent
-    );
-  }
-
-  #contact .contact-info {
-    padding-top: 0.5rem;
-    gap: 1.3rem;
-  }
-
-  #contact .contact-map {
+  .contact-map {
     height: 15rem;
   }
 
-  #contact .contact-main::before {
-    background-position: 65% center;
-  }
+
 }
 
 
-/* ========================================
+/* ============================
    MOBILE RESPONSIVENESS
-======================================== */
+============================ */
 
 @media screen and (max-width: 600px) {
 
-  #contact .contact-main {
-    padding: 1.8rem 5% 2rem;
+  .contact-main {
+    padding: 2.5rem 5%;
   }
 
-  #contact .contact-main::before {
-    height: 30rem;
+  .contact-main::before {
+    height: 28rem;
 
     background-position: 65% center;
 
     background-image:
-      linear-gradient(
+    linear-gradient(
         to bottom,
-        color-mix(
-          in srgb,
-          var(--color-background) 20%,
-          transparent
-        ) 0%,
-        color-mix(
-          in srgb,
-          var(--color-background) 65%,
-          transparent
-        ) 65%,
-        var(--color-background) 100%
+        color-mix(in srgb, var(--color-background) 30%, transparent),
+        var(--color-background) 120%
       ),
       linear-gradient(
-        90deg,
-        var(--color-background) 0%,
-        color-mix(
-          in srgb,
-          var(--color-background) 65%,
-          transparent
-        ) 45%,
-        color-mix(
-          in srgb,
-          var(--color-background) 15%,
-          transparent
-        ) 100%
-      ),
+      90deg,
+      var(--color-background) 0%,
+      color-mix(in srgb, var(--color-background) 95%, transparent) 10%,
+      color-mix(in srgb, var(--color-background) 75%, transparent) 25%,
+      color-mix(in srgb, var(--color-background) 25%, transparent) 45%,
+      color-mix(in srgb, var(--color-background) 5%, transparent) 100%
+    ),
       url('../../assets/contact-hero.png');
   }
 
-  #contact .contact-label {
-    margin-bottom: 0.7rem;
-
-    font-size: 0.72rem;
+  .contact-label {
+    font-size: 0.75rem;
     letter-spacing: 2px;
   }
 
-  #contact .contact-label::after {
+  .contact-label::after {
     width: 2.5rem;
   }
 
   #contact .contact-hero h2 {
-    margin-bottom: 0.8rem;
-
-    font-size: clamp(2.1rem, 10vw, 2.6rem);
-    line-height: 1.1;
+    font-size: 2.6rem;
   }
 
   #contact .contact-hero p {
-    font-size: 0.88rem;
-    line-height: 1.6;
-  }
-
-  #contact .contact-quote-button {
-    margin-top: 1.2rem;
-    padding: 0.85rem 1rem;
-
     font-size: 0.9rem;
   }
 
-  #contact .contact-container {
-    gap: 1.4rem;
+  .contact-info {
+    gap: 1.2rem;
   }
 
-  #contact .contact-quick-link {
-    min-height: 60px;
-    padding: 0.65rem 0.9rem;
+  .contact-info-item {
+    gap: 0.9rem;
   }
 
-  #contact .contact-form-card {
-    padding: 1.25rem;
-
-    scroll-margin-top: 4.8rem;
+  .contact-form-card {
+    padding: 1.3rem;
   }
 
-  #contact .contact-form-card h3 {
-    font-size: 1.5rem;
-  }
-
-  #contact .contact-form-description {
-    margin-bottom: 1.3rem;
-
-    font-size: 0.85rem;
-  }
-
-  #contact .axium-contact-form {
+  .axium-contact-form {
     grid-template-columns: minmax(0, 1fr);
-
     gap: 1rem;
   }
 
@@ -1026,123 +639,27 @@
   #contact .contact-field select,
   #contact .contact-field textarea {
     font-size: 16px;
-    padding: 0.8rem 0.9rem;
   }
 
-  #contact .contact-submit {
+  .contact-submit {
     width: 100%;
-
-    padding: 0.9rem 1.2rem;
-
     font-size: 0.95rem;
-  }
-
-  #contact .contact-info-item {
-    gap: 0.9rem;
-  }
-
-  #contact .contact-info-icon {
-    width: 3rem;
-    min-height: 2.6rem;
-
-    padding-right: 0.9rem;
-
-    font-size: 1.6rem;
-  }
-
-  #contact .contact-info-item h3 {
-    font-size: 1rem;
-    margin-bottom: 0.2rem;
-  }
-
-  #contact .contact-info-item p {
-    font-size: 0.85rem;
-  }
-
-  #contact .contact-map {
-    height: 12rem;
-  }
-
-  #contact .contact-footer {
-    flex-direction: column;
-
-    gap: 0.75rem;
-
-    padding: 1.4rem 8%;
-
-    text-align: center;
-  }
-
-  #contact .contact-footer p {
-    font-size: 0.72rem;
-  }
-}
-
-
-/* ========================================
-   EXTRA SMALL MOBILE DEVICES
-======================================== */
-
-@media screen and (max-width: 360px) {
-
-  #contact .contact-main {
-    padding-left: 4%;
-    padding-right: 4%;
-  }
-
-  #contact .contact-quick-text strong {
-    font-size: 0.85rem;
-  }
-
-  #contact .contact-quick-link {
-    gap: 0.65rem;
-  }
-
-  #contact .contact-form-card {
     padding: 1rem;
   }
+
+
+
+
+  .contact-footer {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
-
-/* ========================================
-   REDUCED MOTION ACCESSIBILITY
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
 
   #contact * {
-    transition: none !important;
-  }
-
-  #contact [data-aos] {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  #contact .contact-submit:active,
-  #contact .contact-quote-button:active {
-    transform: none;
-  }
-}
-
-/* MOBILE INTERACTIVE MAP FIX */
-
-@media screen and (max-width: 768px) {
-  #contact .contact-map {
-    width: 100%;
-    height: 280px !important;
-    min-height: 280px;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  #contact .contact-map iframe {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 280px;
-    border: none;
-    pointer-events: auto;
-    touch-action: auto;
+    transition: none;
   }
 }

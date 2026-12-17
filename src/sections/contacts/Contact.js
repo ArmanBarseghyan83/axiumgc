@@ -5,7 +5,7 @@ import {
   FiMapPin,
   FiMap,
   FiArrowRight,
-  // FiArrowDown,
+  FiArrowDown,
   FiPhone,
 } from 'react-icons/fi';
 
@@ -18,6 +18,8 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (status === 'sending') return;
 
     const form = e.currentTarget;
     setStatus('sending');
@@ -56,33 +58,26 @@ const Contact = () => {
           </h2>
 
           <p>
-            Have a project in mind? Tell us what you're planning. We work with
-            homeowners, property owners, and businesses across Greater Los
-            Angeles to discuss project scope and estimate requirements.
+            Whether you're planning new construction, an addition, a renovation,
+            or a commercial improvement, let's discuss your goals, project
+            requirements, and next steps.
           </p>
 
-          {/* SCROLL TO QUOTE FORM BUTTON */}
-
-          {/* <a
+          <a
             href="#contact-quote-form"
-            className="contact-submit"
-            style={{
-              marginTop: '1.5rem',
-              textDecoration: 'none',
-            }}
+            className="contact-submit contact-hero-cta"
           >
-            Request a Quote
-            <FiArrowDown aria-hidden="true" />
-          </a> */}
+            Request a Quote <FiArrowDown aria-hidden="true" />
+          </a>
         </div>
 
         <div className="contact-container">
-          {/* CONTACT INFORMATION */}
+          {/* LEFT SIDE - CONTACT INFORMATION */}
 
           <div className="contact-info">
             <div className="contact-info-item">
               <div className="contact-info-icon">
-                <FiPhone />
+                <FiPhone aria-hidden="true" />
               </div>
 
               <div>
@@ -94,7 +89,7 @@ const Contact = () => {
 
             <div className="contact-info-item">
               <div className="contact-info-icon">
-                <FiMail />
+                <FiMail aria-hidden="true" />
               </div>
 
               <div>
@@ -106,7 +101,7 @@ const Contact = () => {
 
             <div className="contact-info-item">
               <div className="contact-info-icon">
-                <FiMapPin />
+                <FiMapPin aria-hidden="true" />
               </div>
 
               <div>
@@ -117,7 +112,7 @@ const Contact = () => {
 
             <div className="contact-info-item">
               <div className="contact-info-icon">
-                <FiMap />
+                <FiMap aria-hidden="true" />
               </div>
 
               <div>
@@ -131,7 +126,7 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* INTERACTIVE SERVICE AREA MAP */}
+            {/* SERVICE AREA MAP */}
 
             <div className="contact-map">
               <iframe
@@ -144,22 +139,22 @@ const Contact = () => {
             </div>
 
             <p className="contact-map-caption">
-              Proudly serving Greater Los Angeles and surrounding communities.
+              Map shows the general service area, not an office location.
             </p>
           </div>
 
-          {/* CONTACT FORM */}
+          {/* RIGHT SIDE - CONTACT FORM */}
 
           <div
             id="contact-quote-form"
             className="contact-form-card"
-            data-aos="fade-left"
-            style={{ scrollMarginTop: '100px' }}
+            data-aos="fade-up"
           >
             <h3>Tell Us About Your Project</h3>
 
             <p className="contact-form-description">
-              Share a few details about your project, and we'll follow up to discuss the next steps.
+              Share a few details about your plans. We'll review your inquiry and
+              follow up to discuss your project.
             </p>
 
             <form
@@ -167,6 +162,7 @@ const Contact = () => {
               action="https://formspree.io/f/xdezanwy"
               method="POST"
               onSubmit={handleSubmit}
+              aria-busy={status === 'sending'}
             >
               {/* FORM SETTINGS */}
 
@@ -194,15 +190,14 @@ const Contact = () => {
               {/* PHONE NUMBER */}
 
               <div className="contact-field">
-                <label htmlFor="contact-phone">Phone Number *</label>
+                <label htmlFor="contact-phone">Phone Number <span>(optional)</span></label>
 
                 <input
                   id="contact-phone"
                   type="tel"
                   name="phone"
-                  placeholder="(818) 000-0000"
+                  placeholder="Your phone number"
                   autoComplete="tel"
-                  required
                 />
               </div>
 
@@ -221,9 +216,25 @@ const Contact = () => {
                 />
               </div>
 
-              {/* PROJECT TYPE */}
+              {/* PROJECT CITY */}
 
               <div className="contact-field">
+                <label htmlFor="contact-city">
+                  Project City <span>(optional)</span>
+                </label>
+
+                <input
+                  id="contact-city"
+                  type="text"
+                  name="Project City"
+                  placeholder="e.g., Burbank"
+                  maxLength="100"
+                />
+              </div>
+
+              {/* PROJECT TYPE */}
+
+              <div className="contact-field contact-field-full">
                 <label htmlFor="contact-project">Project Type *</label>
 
                 <select
@@ -254,7 +265,7 @@ const Contact = () => {
                     Commercial Construction
                   </option>
 
-                  <option value="Other">Other</option>
+                  <option value="Other">Other / Not Sure Yet</option>
                 </select>
               </div>
 
@@ -266,7 +277,7 @@ const Contact = () => {
                 <textarea
                   id="contact-message"
                   name="Project Details"
-                  placeholder="Tell us about your project, location, timeline, and what you are looking to build..."
+                  placeholder="Describe the work you have in mind, your preferred timeline, and whether you have plans or drawings."
                   rows="5"
                   maxLength="5000"
                   required
@@ -282,31 +293,30 @@ const Contact = () => {
                   disabled={status === 'sending'}
                 >
                   {status === 'sending' ? 'Sending...' : 'Request a Quote'}
-
-                  <FiArrowRight />
+                  <FiArrowRight aria-hidden="true" />
                 </button>
 
                 {status === 'success' && (
                   <div className="contact-success" role="status">
                     <h4>Thank You!</h4>
-
                     <p>
-                      Your request has been successfully submitted. Our team
-                      will be in touch with you shortly.
+                      We've received your inquiry. Our team will follow up to
+                      discuss your project and the next steps.
                     </p>
                   </div>
                 )}
 
                 {status === 'error' && (
                   <div className="contact-error" role="alert">
-                    Something went wrong. Please try again or email us at
-                    axiumgc@gmail.com.
+                    We couldn't submit your inquiry. Please try again or email
+                    us at{' '}
+                    <a href="mailto:axiumgc@gmail.com">axiumgc@gmail.com</a>.
                   </div>
                 )}
 
                 <p className="contact-form-note">
-                  Your information will be used to respond to your project
-                  inquiry.
+                  We use the information you provide to respond to your project
+                  inquiry. Please do not include sensitive personal information.
                 </p>
               </div>
             </form>

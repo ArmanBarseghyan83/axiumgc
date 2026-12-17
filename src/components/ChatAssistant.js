@@ -2,7 +2,7 @@ import React, {
   useLayoutEffect,
   useEffect,
   useRef,
-  useState
+  useState,
 } from 'react';
 
 import {
@@ -17,19 +17,21 @@ import {
   FiMail,
   FiExternalLink,
   FiSearch,
-  FiArrowLeft
+  FiArrowLeft,
 } from 'react-icons/fi';
 
 import {
   faqs,
   categories,
   popular,
-  getReply
+  getReply,
 } from './chatKnowledge';
 
 import './chatAssistant.css';
 
 export { getAnswer } from './chatKnowledge';
+
+const REPLY_DELAY = 2000;
 
 const WELCOME =
   'Welcome to AXIUM. How can we help with your construction project? Ask a question or explore a topic below.';
@@ -46,8 +48,19 @@ export default function ChatAssistant() {
   const launcher = useRef(null);
   const history = useRef(null);
   const releaseScroll = useRef(null);
+  const replyTimer = useRef(null);
 
-  // Lock background scrolling, including iOS Safari.
+  const isTyping = messages.some(
+    message => message.reply === null
+  );
+
+  // CLEAN UP PENDING RESPONSE
+
+  useEffect(() => {
+    return () => window.clearTimeout(replyTimer.current);
+  }, []);
+
+  // MODAL AND BACKGROUND SCROLL PROTECTION
 
   useLayoutEffect(() => {
     if (!open) return;
@@ -63,7 +76,7 @@ export default function ChatAssistant() {
       top: body.style.top,
       left: body.style.left,
       width: body.style.width,
-      overflow: body.style.overflow
+      overflow: body.style.overflow,
     };
 
     const previousRoot = root.style.overflow;
@@ -74,7 +87,6 @@ export default function ChatAssistant() {
     body.style.left = '-' + x + 'px';
     body.style.width = '100%';
     body.style.overflow = 'hidden';
-
     root.style.overflow = 'hidden';
 
     let released = false;
@@ -96,18 +108,21 @@ export default function ChatAssistant() {
 
     releaseScroll.current = unlock;
 
-    if (!modal.open) modal.showModal();
+    if (!modal.open) {
+      modal.showModal();
+    }
 
     return () => {
-      if (modal.open) modal.close();
+      if (modal.open) {
+        modal.close();
+      }
 
       unlock();
-
       releaseScroll.current = null;
     };
   }, [open]);
 
-  // Scroll to newest message.
+  // AUTOMATIC CONVERSATION SCROLLING
 
   useEffect(() => {
     if (open && !browse && history.current) {
@@ -117,45 +132,75 @@ export default function ChatAssistant() {
     }
   }, [open, messages, browse]);
 
+  // CLOSE ASSISTANT
+
   function close() {
     if (dialog.current?.open) {
       dialog.current.close();
     }
 
     releaseScroll.current?.();
-
     setOpen(false);
 
     launcher.current?.focus({
-      preventScroll: true
+      preventScroll: true,
     });
   }
+
+  // SEND QUESTION AND DISPLAY TYPING INDICATOR
 
   function ask(value) {
     const question = value.trim();
 
-    if (!question) return;
+    if (!question || replyTimer.current !== null) {
+      return;
+    }
+
+    const reply = getReply(question);
+
+    // Show customer's question immediately
 
     setMessages(previous => [
       ...previous,
       {
         question,
-        reply: getReply(question)
-      }
+        reply: null,
+      },
     ]);
+
+    // Display three animated dots before answering
+
+    replyTimer.current = window.setTimeout(() => {
+      replyTimer.current = null;
+
+      setMessages(previous =>
+        previous.map(message =>
+          message.reply === null
+            ? { ...message, reply }
+            : message
+        )
+      );
+    }, REPLY_DELAY);
 
     setDraft('');
     setBrowse(false);
     setFilter('');
   }
 
+  // RESET CONVERSATION
+
   function reset() {
+    window.clearTimeout(replyTimer.current);
+    replyTimer.current = null;
+
     setMessages([]);
     setDraft('');
     setBrowse(false);
     setCategory('All topics');
     setFilter('');
   }
+
+  // CONTACT NAVIGATION
 
   function goToContact(event) {
     event.preventDefault();
@@ -175,19 +220,22 @@ export default function ChatAssistant() {
         window.location.hash = hash;
       } else {
         target.scrollIntoView({
-          block: 'start'
+          block: 'start',
         });
       }
     });
   }
 
-  const visibleFaqs = faqs.filter(
-    item =>
-      (category === 'All topics' ||
-        item.category === category) &&
-      item.question
-        .toLowerCase()
-        .includes(filter.toLowerCase().trim())
+  // FILTER FAQ QUESTIONS
+
+  const visibleFaqs = faqs.filter(item =>
+    (
+      category === 'All topics' ||
+      item.category === category
+    ) &&
+    item.question
+      .toLowerCase()
+      .includes(filter.toLowerCase().trim())
   );
 
   return (
@@ -195,6 +243,9 @@ export default function ChatAssistant() {
       className="axium-chat"
       aria-label="AXIUM virtual assistant"
     >
+
+      {/* ASSISTANT LAUNCHER */}
+
       <button
         ref={launcher}
         className="axium-chat-launcher"
@@ -206,6 +257,8 @@ export default function ChatAssistant() {
       >
         <FiMessageCircle aria-hidden="true" />
       </button>
+
+      {/* ASSISTANT PANEL */}
 
       <dialog
         ref={dialog}
@@ -221,13 +274,15 @@ export default function ChatAssistant() {
           }
         }}
       >
+
         {open && (
           <div className="axium-chat-shell">
 
-            {/* HEADER */}
+            {/* ASSISTANT HEADER */}
 
             <header className="axium-chat-head">
               <div className="axium-chat-brand">
+
                 <div
                   className="axium-chat-avatar"
                   aria-hidden="true"
@@ -247,6 +302,7 @@ export default function ChatAssistant() {
               </div>
 
               <div className="axium-chat-head-actions">
+
                 <button
                   type="button"
                   title="New chat"
@@ -263,10 +319,11 @@ export default function ChatAssistant() {
                 >
                   <FiX />
                 </button>
+
               </div>
             </header>
 
-            {/* NAVIGATION TABS */}
+            {/* CONVERSATION AND FAQ TABS */}
 
             <div
               className="axium-chat-tabs"
@@ -293,9 +350,10 @@ export default function ChatAssistant() {
               </button>
             </div>
 
-            {/* FAQ BROWSER */}
-
             {browse ? (
+
+              /* FAQ BROWSER */
+
               <div className="axium-chat-history axium-chat-browser">
 
                 <div className="axium-chat-search">
@@ -305,30 +363,24 @@ export default function ChatAssistant() {
                     aria-label="Search frequent questions"
                     placeholder="Search questions..."
                     value={filter}
-                    onChange={e =>
-                      setFilter(e.target.value)
-                    }
+                    onChange={e => setFilter(e.target.value)}
                   />
                 </div>
 
                 <div className="axium-chat-categories">
-                  {['All topics', ...categories].map(
-                    name => (
-                      <button
-                        key={name}
-                        type="button"
-                        aria-pressed={category === name}
-                        className={
-                          category === name
-                            ? 'active'
-                            : ''
-                        }
-                        onClick={() => setCategory(name)}
-                      >
-                        {name}
-                      </button>
-                    )
-                  )}
+                  {['All topics', ...categories].map(name => (
+                    <button
+                      key={name}
+                      type="button"
+                      aria-pressed={category === name}
+                      className={
+                        category === name ? 'active' : ''
+                      }
+                      onClick={() => setCategory(name)}
+                    >
+                      {name}
+                    </button>
+                  ))}
                 </div>
 
                 <p className="axium-chat-count">
@@ -340,6 +392,7 @@ export default function ChatAssistant() {
                     <button
                       key={item.question}
                       type="button"
+                      disabled={isTyping}
                       onClick={() => ask(item.question)}
                     >
                       <span>{item.question}</span>
@@ -349,8 +402,8 @@ export default function ChatAssistant() {
 
                   {!visibleFaqs.length && (
                     <p className="axium-chat-empty">
-                      No matching questions. Try another
-                      word or ask in the chat.
+                      No matching questions. Try another word
+                      or ask in the chat.
                     </p>
                   )}
                 </div>
@@ -363,10 +416,12 @@ export default function ChatAssistant() {
                   <FiArrowLeft />
                   Back to conversation
                 </button>
+
               </div>
+
             ) : (
 
-              /* CONVERSATION */
+              /* CONVERSATION HISTORY */
 
               <div
                 className="axium-chat-history"
@@ -374,6 +429,7 @@ export default function ChatAssistant() {
                 role="log"
                 aria-live="polite"
               >
+
                 <div className="axium-chat-message">
                   <span className="axium-chat-message-label">
                     AXIUM
@@ -386,6 +442,7 @@ export default function ChatAssistant() {
 
                 {!messages.length && (
                   <div className="axium-chat-start">
+
                     <p>Popular questions</p>
 
                     <div className="axium-chat-faq-list">
@@ -393,13 +450,11 @@ export default function ChatAssistant() {
                         <button
                           key={question}
                           type="button"
+                          disabled={isTyping}
                           onClick={() => ask(question)}
                         >
                           <span>{question}</span>
-
-                          <FiChevronRight
-                            aria-hidden="true"
-                          />
+                          <FiChevronRight aria-hidden="true" />
                         </button>
                       ))}
                     </div>
@@ -413,29 +468,56 @@ export default function ChatAssistant() {
                       Explore all {faqs.length} FAQs
                       <FiArrowRight />
                     </button>
+
                   </div>
                 )}
 
-                {messages.map(
-                  ({ question, reply }, index) => (
-                    <React.Fragment key={index}>
+                {messages.map(({ question, reply }, index) => (
 
-                      <div className="axium-chat-message axium-chat-message-user">
-                        <span className="axium-chat-message-label">
-                          You
-                        </span>
+                  <React.Fragment key={index}>
 
-                        <p className="axium-chat-user">
-                          {question}
-                        </p>
-                      </div>
+                    {/* CUSTOMER MESSAGE */}
 
-                      <div className="axium-chat-message">
-                        <span className="axium-chat-message-label">
-                          AXIUM
-                        </span>
+                    <div className="axium-chat-message axium-chat-message-user">
+
+                      <span className="axium-chat-message-label">
+                        You
+                      </span>
+
+                      <p className="axium-chat-user">
+                        {question}
+                      </p>
+
+                    </div>
+
+                    {/* AXIUM RESPONSE */}
+
+                    <div className="axium-chat-message">
+
+                      <span className="axium-chat-message-label">
+                        AXIUM
+                      </span>
+
+                      {reply === null ? (
+
+                        /* ANIMATED THREE-DOT INDICATOR */
+
+                        <div
+                          className="axium-chat-reply axium-chat-typing"
+                          role="status"
+                          aria-label="Preparing response"
+                        >
+                          <span aria-hidden="true" />
+                          <span aria-hidden="true" />
+                          <span aria-hidden="true" />
+                        </div>
+
+                      ) : (
+
+                        /* COMPLETED ANSWER */
 
                         <div className="axium-chat-reply">
+
                           <p>{reply.answer}</p>
 
                           {reply.source && (
@@ -447,9 +529,7 @@ export default function ChatAssistant() {
                             >
                               {reply.source[0]}
 
-                              <FiExternalLink
-                                aria-hidden="true"
-                              />
+                              <FiExternalLink aria-hidden="true" />
                             </a>
                           )}
 
@@ -463,18 +543,25 @@ export default function ChatAssistant() {
                               <FiArrowRight />
                             </a>
                           )}
-                        </div>
-                      </div>
 
-                    </React.Fragment>
-                  )
-                )}
+                        </div>
+
+                      )}
+
+                    </div>
+
+                  </React.Fragment>
+
+                ))}
+
               </div>
+
             )}
 
-            {/* MESSAGE INPUT AND CONTACT */}
+            {/* MESSAGE INPUT AND CONTACT BUTTONS */}
 
             <div className="axium-chat-bottom">
+
               <form
                 className="axium-chat-form"
                 onSubmit={event => {
@@ -482,6 +569,7 @@ export default function ChatAssistant() {
                   ask(draft);
                 }}
               >
+
                 <input
                   aria-label="Your question"
                   placeholder="Ask a construction question..."
@@ -494,19 +582,21 @@ export default function ChatAssistant() {
 
                 <button
                   type="submit"
-                  disabled={!draft.trim()}
+                  disabled={!draft.trim() || isTyping}
                   aria-label="Send question"
                 >
                   <FiSend />
                 </button>
+
               </form>
 
               <p className="axium-chat-disclaimer">
-                Automated FAQ guidance, not a live AI
-                or professional site assessment.
+                Automated FAQ guidance, not a live AI or
+                professional site assessment.
               </p>
 
               <div className="axium-chat-contact-row">
+
                 <a
                   href="tel:+18182387558"
                   aria-label="Call AXIUM"
@@ -531,11 +621,13 @@ export default function ChatAssistant() {
                   Request a Quote
                   <FiArrowRight />
                 </a>
+
               </div>
             </div>
 
           </div>
         )}
+
       </dialog>
     </aside>
   );

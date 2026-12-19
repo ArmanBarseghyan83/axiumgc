@@ -25,7 +25,7 @@ const AnimatedStat = ({ value, suffix, label }) => {
 
         let frame = 0;
         let started = false;
-        const duration = 1400;
+        const duration = 1000;
 
         const observer = new IntersectionObserver(([entry]) => {
             if (!entry.isIntersecting) {
@@ -35,7 +35,7 @@ const AnimatedStat = ({ value, suffix, label }) => {
                 return;
             }
 
-            if (entry.intersectionRatio < 0.65 || started) return;
+            if (entry.intersectionRatio < 0.1 || started) return;
             started = true;
 
             let start = null;
@@ -56,7 +56,7 @@ const AnimatedStat = ({ value, suffix, label }) => {
         }, {
             root: null,
             rootMargin: '-80px 0px -16px 0px',
-            threshold: [0, 0.65],
+            threshold: [0, 0.1],
         });
 
         observer.observe(element);

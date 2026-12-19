@@ -4,7 +4,6 @@ const LADBS = ['Los Angeles Building & Safety – permit guidance', 'https://dbs
 const PERMITS = ['LADBS – permit process', 'https://dbs.lacity.gov/node/2337'];
 const INSPECTIONS = ['LADBS – inspections', 'https://dbs.lacity.gov/node/2354'];
 const CSLB = ['California CSLB – contracts', 'https://cslb.ca.gov/Consumers/Hire_a_Contractor/Contracts_And_Binding_Agreements.aspx'];
-const LICENSE = ['CSLB – check a license', 'https://www2.cslb.ca.gov/onlineservices/CheckLicenseII/CheckLicense.aspx'];
 const ENERGY = ['California Energy Commission – energy standards', 'https://www.energy.ca.gov/programs-and-topics/programs/building-energy-efficiency-standards/2025-building-energy-efficiency'];
 const ZONING = ['LA City Planning – zoning search', 'https://planning.lacity.gov/zoning/zoning-search'];
 const ADA = ['U.S. Department of Justice – accessibility guidance', 'https://www.ada.gov/resources/title-iii-primer/'];
@@ -27,12 +26,6 @@ export const faqs = [
   // Company, project preparation and common owner questions.
   faq('AXIUM', 'How does the AXIUM construction process work?', /\b(our process|axium process|your process|how do you work|working with axium|what sets (you|axium) apart|steps (to|of) (working|getting started))\b/,
     'Our process begins with a discussion of your goals, followed by planning and a written proposal, coordination of the agreed construction work, and a final walkthrough. See Our Process on the website. The exact steps depend on the project.'),
-  faq('AXIUM', 'Are your project gallery images actual AXIUM projects?', /\b(gallery|images?|pictures?|photos?|portfolio)\b.*\b(real|actual|completed|illustrat\w*|ai.generated|stock)\b|\b(real|actual|completed|illustrat\w*|ai.generated|stock)\b.*\b(gallery|images?|pictures?|photos?|portfolio)\b/,
-    'The gallery contains illustrative examples of construction and design possibilities, not a record of completed AXIUM projects. Ask the team about documented experience relevant to your plans.'),
-  faq('AXIUM', 'How can I read customer reviews?', /\b(review\w*|testimonial\w*|ratings?|stars?|customer feedback)\b/,
-    'Our What Sets Us Apart section describes the standards we aim to bring to each project; it is not a collection of customer reviews. Verified customer reviews and project references may be added as they become available.'),
-  faq('AXIUM', 'What does the team experience section mean?', /\b(team experience|years of experience|trade experience|projects worked on|clients served|experience numbers|experience stats)\b/,
-    'The experience section describes the team’s trade experience, including work performed before AXIUM was established. It does not represent projects completed or clients served by AXIUM as a company.'),
   faq('AXIUM', 'Is this a live AI chat or a person?', /\b(live chat|live ai|real person|chatbot|ai assistant|automated assistant|who are you|are you (a |an )?(robot|bot|person|ai))\b/,
     'I am AXIUM’s automated FAQ assistant. I use predefined information and do not provide live AI or project-specific professional advice. To speak with the team, use the contact options below.'),
   faq('AXIUM', 'Can I send plans or photos?', /\b(send|upload|attach|share|email)\b.*\b(plans|drawings|blueprints|photos|pictures|files|documents)\b/,
@@ -122,14 +115,8 @@ export const faqs = [
     'Use the contact form or call us to discuss your project and arrange the next steps. The team will confirm availability and any consultation arrangements.'),
   faq('AXIUM', 'What are your business hours?', /\b(business hours|office hours|open today|weekends|hours of operation)\b/,
     'Please call (818) 238-7558 or email axiumgc@gmail.com to confirm current business hours and availability.'),
-  faq('AXIUM', 'What is your contractor license number?', /\b(licen[sc]e number|licensed|licen[sc]e status|have (a |your )?licen[sc]e|contractor licen[sc]e|cslb|licen[sc]e verify|check.*licen[sc]e|verify.*licen[sc]e)\b/,
-    'AXIUM’s California contractor license is pending. We will publish the verified license number once issued and active. Work requiring a contractor license must not be offered or undertaken before the applicable license is active. Verify license status with CSLB.', LICENSE),
-  faq('AXIUM', 'Are you insured and bonded?', /\b(insur\w*|bonded|bond number|workers compensation|workers comp)\b/,
-    'Please request current bonding and insurance documentation from our team before entering a construction agreement. Coverage and applicable requirements must be verified; the assistant cannot confirm policy details.', LICENSE),
   faq('AXIUM', 'Do you offer warranties?', /\b(warrant\w*|guarantee\w*)\b/,
     'Warranty terms depend on the work, materials, manufacturer coverage and written contract. Ask the team to explain the applicable warranty and exclusions before signing.'),
-  faq('AXIUM', 'Can I see examples of your work?', /\b(portfolio|examples? of (your )?work|past projects|photos|references|reviews|testimonials)\b/,
-    'Explore the Project Gallery for illustrative construction and design examples. These are not presented as completed AXIUM projects. Contact our team about documented trade experience relevant to your proposed work.'),
 
   // Estimates, schedules and contracts
   faq('Planning & Budget', 'How can I request a quote?', /\b(request|get|need|want|provide|send)\b.*\b(quote|estimate|bid|proposal)\b|\b(free estimate|free quote)\b/,
@@ -263,9 +250,7 @@ export const faqs = [
 
   // General
   faq('AXIUM', 'What services do you offer?', /\b(what services|services do|what do you do|services|what kind of projects|general contractor)\b/,
-    'AXIUM’s website describes new construction, home additions and remodeling, ADU and JADU construction, and commercial tenant improvements. Confirm the applicable license and project scope before arranging construction.'),
-  faq('AXIUM', 'Do you work on residential and commercial projects?', /\b(residential|commercial)\b/,
-    'The website describes residential and commercial construction project types. Please confirm the applicable license, scope and availability before arranging work.'),
+    'AXIUM offers home additions and remodeling, ADU and JADU construction, and commercial tenant improvements.'),
 ];
 
 export const categories = [
@@ -287,7 +272,7 @@ const normalize = text => text.toLowerCase()
   .replace(/\s+/g, ' ').trim();
 
 const fallback = {
-  answer: 'I don\'t have a specific FAQ answer for that question. Please contact the AXIUM team for information tailored to your project.',
+  answer: 'I don\'t have a specific answer for that question. Please contact the AXIUM team for information tailored to your project.',
   contact: true
 };
 
@@ -309,7 +294,6 @@ export function getReply(question) {
   // Explicit questions about deposits, financing, scope, ADU permit timing,
   // etc. must take precedence over generic price, schedule or permit matches.
   const priority = [
-    'What is your contractor license number?',
     'Are you insured and bonded?',
     'How much is the down payment?',
     'Can I cancel a home improvement contract?',
@@ -319,9 +303,7 @@ export function getReply(question) {
     'Can I request a quote without finished plans?',
     'Can I send plans or photos?',
     'Is my information private?',
-    'How can I read customer reviews?',
     'What does the team experience section mean?',
-    'Are your project gallery images actual AXIUM projects?',
     'Can I start construction before permits are issued?',
     'Can I open my business before final inspections?',
     'Can I build an ADU on a multifamily property?',

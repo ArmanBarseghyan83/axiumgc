@@ -334,7 +334,7 @@ const Contact = () => {
           <div className="contact-footer-grid">
             <div className="contact-footer-brand">
               <a href="#home" className="contact-footer-logo">
-                <img src={Logo} alt="AXIUM General Contracting" />
+                <img src={Logo} alt="AXIUM" />
               </a>
               <p>
                 Residential and commercial construction, with a focus on
@@ -378,7 +378,7 @@ const Contact = () => {
           </div>
 
           <div className="contact-footer-bottom">
-            <p>© {currentYear} AXIUM General Contracting. All rights reserved.</p>
+            <p>© {currentYear} AXIUM. All rights reserved.</p>
             <div className="contact-footer-legal">
               <a href="./privacy.html">Privacy Policy</a>
               <a href="#home" className="contact-footer-top">

@@ -142,12 +142,12 @@ function Navbar() {
         <a
           href="#home"
           className={`nav-logo ${activeSection === "#home" ? "active" : ""}`}
-          aria-label="Axium General Contracting — Home"
+          aria-label="Axium — Home"
           onClick={(event) => handleNavigation(event, "#home")}
         >
           <img
             src={Logo}
-            alt="AXIUM General Contracting"
+            alt="AXIUM"
           />
         </a>
 

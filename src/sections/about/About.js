@@ -134,7 +134,7 @@ const About = () => {
                     <h2>Building More Than Structures</h2>
 
                     <p>
-                        AXIUM General Contracting was founded with a
+                        AXIUM was founded with a
                         simple goal: to deliver high-quality construction
                         services with professionalism, transparency,
                         and a commitment to our clients. Our focus is on

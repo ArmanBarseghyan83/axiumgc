@@ -41,7 +41,7 @@ const Header = () => {
           <div className="home-hero-content" data-aos="fade-in">
             <div className="home-eyebrow">
               <span />
-              AXIUM GENERAL CONTRACTING
+              AXIUM - GENERAL CONTRACTING
             </div>
 
             <h1>
@@ -51,7 +51,7 @@ const Header = () => {
             </h1>
 
             <p className="home-hero-description">
-              AXIUM General Contracting brings residential and commercial
+              AXIUM brings residential and commercial
               construction projects to life across Greater Los Angeles, with
               careful planning, quality craftsmanship, and clear communication
               from start to finish.

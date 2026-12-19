@@ -64,7 +64,7 @@ const Header = () => {
               </a>
 
               <a href="#projects" className="home-projects-btn">
-                View Projects
+                Project Gallery
               </a>
             </div>
 

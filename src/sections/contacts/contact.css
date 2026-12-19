@@ -786,8 +786,8 @@
     background-image:
     linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--color-background) 30%, transparent),
-        var(--color-background) 120%
+        color-mix(in srgb, var(--color-background) 10%, transparent),
+        var(--color-background) 100%
       ),
       linear-gradient(
       90deg,
@@ -856,5 +856,16 @@
 
   #contact * {
     transition: none;
+  }
+}
+
+
+/* Full-width footer description on mobile and tablet */
+
+@media screen and (max-width: 900px) {
+  #contact .contact-footer-brand p {
+    width: 100%;
+    max-width: none;
+    text-align: left;
   }
 }

@@ -467,12 +467,12 @@
         ) 0%,
         color-mix(
           in srgb,
-          var(--color-background) 78%,
+          var(--color-background) 68%,
           transparent
         ) 50%,
         color-mix(
           in srgb,
-          var(--color-background) 45%,
+          var(--color-background) 35%,
           transparent
         ) 100%
       ),
